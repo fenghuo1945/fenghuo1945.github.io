@@ -780,6 +780,9 @@ input[type="range"]::-moz-range-thumb {
 .title-actions { display: flex; gap: 12px; justify-content: center; }
 .title-actions .btn.big { padding: 10px 30px; }
 .title-foot { margin-top: 8px; font-size: 10.5px; letter-spacing: .12em; color: rgba(236, 226, 200, .3); }
+.title-url { margin: 7px 0 0; font-size: 10px; letter-spacing: .12em; color: rgba(216, 185, 95, .5); }
+.title-url a { color: rgba(240, 220, 154, .82); text-decoration: none; border-bottom: 1px solid rgba(216, 185, 95, .32); }
+.title-url a:hover { color: #fff3c4; border-color: rgba(240, 220, 154, .7); }
 
 /* ---------------- 說明 ---------------- */
 .rules-card { text-align: left; width: min(640px, 96%); }
@@ -1163,6 +1166,7 @@ input[type="range"]::-moz-range-thumb {
 .is-mobile .title-actions .btn.big { width: 100%; padding: 13px 20px; }
 .is-mobile .title-actions .btn.ghost { width: 100%; }
 .is-mobile .title-foot { font-size: 9.5px; line-height: 1.6; margin-top: 10px; }
+.is-mobile .title-url { margin-top: 6px; font-size: 9px; }
 
 /* 手機橫向限定：直向時以全螢幕提示蓋住遊戲 */
 #rotateGate { display: none; }
@@ -1306,6 +1310,7 @@ html.is-mobile.portrait-blocked #rotateGate {
   .is-mobile .title-actions .btn.big,
   .is-mobile .title-actions .btn.ghost { width: auto; flex: 1; padding: 9px 12px; }
   .is-mobile .title-foot { display: none; }
+  .is-mobile .title-url { margin-top: 4px; font-size: 8.5px; }
 }
 
 /* ============================================================
@@ -2084,6 +2089,7 @@ html.reduce-motion *::after {
           <span class="desktop-only">建議使用鍵盤遊玩 · 也可以點擊對話選項</span>
           <span class="mobile-only">手機版僅支援橫向遊玩 · 請將裝置轉為橫向</span>
         </div>
+        <p class="title-url">官方網址：<a href="https://fenghuo1945.github.io/" target="_blank" rel="noopener">fenghuo1945.github.io</a></p>
       </div>
     </div>
 
@@ -5567,8 +5573,8 @@ const OUTFIT_DEFS = {
   ultra: {
     name: '奧特曼',
     tag: '傳說造型',
-    price: 99999,
-    desc: '銀紅相間的光之戰士。胸前計時器會隨著戰鬥脈動發亮；傳說只有玩遍每一條支線的人，才存得到這筆金幣。',
+    price: 29999,
+    desc: '銀紅相間的光之戰士。胸前計時器會隨著戰鬥脈動發亮；存夠金幣，就能把這道傳說穿上身。',
     base: { h: '#cfd6dd', s: '#e1e8ee', e: '#1a3a4a', c: '#c3ccd4', t: '#d63a2f', p: '#b8c2ca', o: '#8e1f1a' }
   }
 };
