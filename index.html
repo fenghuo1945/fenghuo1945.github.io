@@ -1395,6 +1395,7 @@ html.is-mobile.portrait-blocked #rotateGate {
 .account-msg.bad { color: #ff9b8f; }
 .account-msg.good { color: #b9e6a2; }
 .account-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 2px; }
+.account-actions .btn:disabled { opacity: .42; cursor: not-allowed; }
 .account-current {
   padding: 12px 14px;
   margin-bottom: 12px;
@@ -12306,8 +12307,13 @@ function updateAccountModal() {
     const st = $('#accountSaveState');
     const rec = getAccountRecord();
     if (n) n.textContent = ACCOUNT.user.name;
+    const passBtn = $('#btnChangePass');
+    if (passBtn) {
+      passBtn.disabled = !!ACCOUNT.demo;
+      passBtn.title = ACCOUNT.demo ? '測試帳號的密碼固定為 20240920，不可修改' : '';
+    }
     if (st) {
-      if (ACCOUNT.demo) st.textContent = '全破測試帳號：造型全開、金幣 99999、購買不扣款。';
+      if (ACCOUNT.demo) st.textContent = '全破測試帳號：造型全開、金幣 99999、購買不扣款；密碼固定為 20240920，不可修改。';
       else if (rec && rec.updatedAt) {
         const d = new Date(rec.updatedAt);
         const stamp = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -13611,6 +13617,12 @@ function handleSaveFile(file) {
 
 /* ---------------- 帳號管理 ---------------- */
 function showAccountPane(which) {
+  if (which === 'pass' && ACCOUNT.demo) {
+    const msg = $('#accountPassMsg');
+    if (msg) { msg.textContent = '測試帳號的密碼固定為 20240920，不可修改。'; msg.className = 'account-msg bad'; }
+    addToast('測試帳號密碼固定為 20240920，不可修改。', 'bad');
+    return;
+  }
   const panes = { pass: '#accountPassPane', backup: '#accountBackupPane', delete: '#accountDeletePane' };
   Object.keys(panes).forEach(k => {
     const el = $(panes[k]);
