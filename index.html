@@ -12309,7 +12309,7 @@ function updateAccountModal() {
     if (n) n.textContent = ACCOUNT.user.name;
     const passBtn = $('#btnChangePass');
     if (passBtn) {
-      passBtn.disabled = !!ACCOUNT.demo;
+      passBtn.disabled = false;
       passBtn.title = ACCOUNT.demo ? '測試帳號的密碼固定為 20240920，不可修改' : '';
     }
     if (st) {
