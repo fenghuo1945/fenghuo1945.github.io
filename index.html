@@ -90,7 +90,7 @@ body {
   display: block;
   z-index: 4;
   background: #081019;
-  touch-action: manipulation;
+  touch-action: none;
 }
 
 .hidden { display: none !important; }
@@ -941,17 +941,10 @@ input[type="range"]::-moz-range-thumb {
   z-index: 24;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 10px calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
   pointer-events: none;
   background: linear-gradient(to top, rgba(4, 8, 12, .9), rgba(4, 8, 12, .42) 55%, transparent);
-}
-#touchControls .dpad {
-  display: grid;
-  grid-template-columns: repeat(3, 48px);
-  grid-template-rows: repeat(2, 48px);
-  gap: 6px;
-  pointer-events: none;
 }
 #touchControls .tbtn {
   pointer-events: auto;
@@ -972,11 +965,6 @@ input[type="range"]::-moz-range-thumb {
   border-color: rgba(240, 220, 154, .85);
   transform: scale(.95);
 }
-#touchControls .dir { font-size: 16px; }
-#touchControls .up { grid-column: 2; grid-row: 1; }
-#touchControls .left { grid-column: 1; grid-row: 2; }
-#touchControls .down { grid-column: 2; grid-row: 2; }
-#touchControls .right { grid-column: 3; grid-row: 2; }
 #touchControls .touch-right { display: flex; align-items: flex-end; gap: 12px; }
 #touchControls .round {
   width: 66px;
@@ -1279,11 +1267,6 @@ html.is-mobile.portrait-blocked #rotateGate {
   .is-mobile #mapActions .close { flex: 0 0 118px; font-size: 12px; }
   .is-mobile #touchControls {
     padding: 6px calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
-  }
-  .is-mobile #touchControls .dpad {
-    grid-template-columns: repeat(3, 42px);
-    grid-template-rows: repeat(2, 42px);
-    gap: 5px;
   }
   .is-mobile #touchControls .round { width: 58px; height: 58px; font-size: 18px; }
   .is-mobile #touchControls .round small { font-size: 8px; }
@@ -2010,12 +1993,6 @@ html.reduce-motion *::after {
 
     <!-- 手機觸控操作 -->
     <div id="touchControls" class="hidden" aria-label="觸控操作">
-      <div class="dpad">
-        <button class="tbtn dir up" data-move="up" aria-label="向上移動">▲</button>
-        <button class="tbtn dir left" data-move="left" aria-label="向左移動">◀</button>
-        <button class="tbtn dir down" data-move="down" aria-label="向下移動">▼</button>
-        <button class="tbtn dir right" data-move="right" aria-label="向右移動">▶</button>
-      </div>
       <div class="touch-right">
         <button id="touchMap" class="tbtn round" aria-label="戰略地圖"><span id="touchMapKey">M</span><small>地圖</small></button>
         <button id="touchAct" class="tbtn round action" aria-label="互動"><span id="touchActKey">E</span><small>互動</small></button>
@@ -2071,7 +2048,7 @@ html.reduce-motion *::after {
         <p class="title-desc">
           你是一個剛從中學畢業的年輕人。抗戰勝利了，但新的戰爭正在醞釀。<br />
           <span class="desktop-only">用 <b>WASD</b> 在地圖上走動，找人物說話，做出選擇；按 <b>M</b> 隨時查看戰略大地圖。</span>
-          <span class="mobile-only">手機版僅支援橫向遊玩：請將手機轉橫，左下方向鍵移動，右下 <b>E</b> 互動、<b>M</b> 看地圖，點對話可加速。</span><br />
+          <span class="mobile-only">手機版僅支援橫向遊玩：請將手機轉橫，滑動螢幕移動，右下 <b>E</b> 互動、<b>M</b> 看地圖，點對話可加速。</span><br />
           加入國民政府或中國共產黨，走完屬於你的歷史篇章。<br />
           有些命運，會在最後一刻把你帶到海峽的另一邊。<br />
           <span class="save-hint">登入後可保存服裝與進度；不登入也能玩，但無法保存紀錄。</span>
@@ -2100,7 +2077,7 @@ html.reduce-motion *::after {
         <h2>遊戲說明</h2>
         <ul>
           <li class="desktop-only"><b>移動：</b>WASD 或方向鍵，靠近人物按 <b>E</b> 交談。</li>
-          <li class="mobile-only"><b>手機／平板：</b>本遊戲僅支援橫向遊玩，請將裝置轉為橫向。已自動啟用觸控介面：左下方向鍵移動，右下 <b>E</b> 互動、<b>M</b> 開戰略地圖；點對話框可加速，選項直接點選。</li>
+          <li class="mobile-only"><b>手機／平板：</b>本遊戲僅支援橫向遊玩，請將裝置轉為橫向。已自動啟用觸控介面：按住畫面往任意方向滑動即可移動，右下 <b>E</b> 互動、<b>M</b> 開戰略地圖；點對話框可加速，選項直接點選。</li>
           <li><b>劇情：</b>每章會遇到一位關鍵人物，你的選擇會影響民心、兵力與控制省份。</li>
           <li><b>新手指南：</b>第一次按「開始遊戲」會顯示四頁指南，帶你認識移動、支線、金幣、服裝與存檔。之後可從「遊戲說明」或設定重新查看。</li>
           <li><b>隱藏支線：</b>走動時留意場景裡的鄉親、老兵或可疑角落，靠近才會發現支線。接下後需到各處找線索、完成選擇，左側會顯示進度；完成可獲得民心、兵力、金幣（每條 +150）或關鍵旗標。</li>
@@ -2118,7 +2095,7 @@ html.reduce-motion *::after {
           <li><b>簡化戰爭：</b>在大地圖走到自己的城市可按 E 徵兵；走到敵方城市可按 E 進攻。勝負會直接改變控制區。</li>
           <li><b>親自出擊：</b>進攻敵方城市時，可選擇親自駕駛戰機或坦克。戰機要擊落敵機與王牌；坦克要擊毀敵軍裝甲排與指揮車。操作取勝可拿下城市，撤退或戰敗會打擊民心。</li>
           <li class="desktop-only"><b>戰鬥操作：</b>WASD／方向鍵移動，<b>空白鍵</b>射擊，<b>E</b> 使用炸彈或煙幕，<b>F</b> 切換 1×／2×／3× 戰鬥速度，<b>Esc</b> 撤退。坦克的砲塔會跟著滑鼠瞄準；戰機需按住射擊鍵開火。</li>
-          <li class="mobile-only"><b>戰鬥操作：</b>左下方向鍵移動，右下「射擊」按住開火，「炸彈／煙幕」按鈕使用特殊武器；右上可切換戰鬥速度或撤退。</li>
+          <li class="mobile-only"><b>戰鬥操作：</b>滑動螢幕移動，右下「射擊」按住開火，「炸彈／煙幕」按鈕使用特殊武器；右上可切換戰鬥速度或撤退。</li>
           <li><b>結局：</b>所有章節結束後，依最終戰局、關鍵城市與你的選擇，走向不同結局。兩邊都有勝利路線，也可能在最後出現隱藏篇章。</li>
         </ul>
         <button id="btnCloseRules" class="btn primary">知道了</button>
@@ -5400,6 +5377,23 @@ const S = {
 
 const keys = {};
 
+/* 手機觸控滑動：以手指按下處為中心，往拖曳方向移動。 */
+const TOUCH_MOVE = { active: false, x: 0, y: 0, id: null, sx: 0, sy: 0, moved: false };
+let swipeClickGuardUntil = 0;
+function swipeClickBlocked() {
+  return swipeClickGuardUntil > 0 && performance.now() < swipeClickGuardUntil;
+}
+
+function readMoveInput() {
+  let dx = 0, dy = 0;
+  if (keys['w'] || keys['arrowup']) dy -= 1;
+  if (keys['s'] || keys['arrowdown']) dy += 1;
+  if (keys['a'] || keys['arrowleft']) dx -= 1;
+  if (keys['d'] || keys['arrowright']) dx += 1;
+  if (TOUCH_MOVE.active) { dx = TOUCH_MOVE.x; dy = TOUCH_MOVE.y; }
+  return { dx, dy };
+}
+
 /* ---------------- 2.0 設定 ---------------- */
 const SETTINGS_KEY = 'fenghuo_settings_v1';
 const GUIDE_KEY = 'fenghuo_guide_v2';
@@ -5760,12 +5754,17 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     for (let rx = 0; rx < row.length; rx++) {
       const ch = row[rx];
       if (ch === '.') continue;
+      /* 奧特曼的發光眼另外畫；先把整個眼位補成臉部底色，避免側面與背面留下破洞。 */
+      if (ch === 'e' && styleId === 'ultra') {
+        g.fillStyle = p.s;
+        g.fillRect(px + rx * scale, py + ry * scale, scale, scale);
+        continue;
+      }
       if (ch === 'e' && dir === 'up') continue;
       let ox = 0;
       if (ch === 'e' && dir === 'left') ox = -1;
       if (ch === 'e' && dir === 'right') ox = 1;
-      /* 奧特曼的眼睛改用下方的對稱發光眼，先把原始眼位補成臉部底色，避免中間破洞。 */
-      g.fillStyle = (ch === 'e' && styleId === 'ultra') ? p.s : (p[ch] || '#000');
+      g.fillStyle = p[ch] || '#000';
       g.fillRect(px + (rx + ox) * scale, py + ry * scale, scale, scale);
     }
   }
@@ -5820,15 +5819,17 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillRect(px + 5 * scale, py + 11 * scale, 1 * scale, 1 * scale);
   } else if (styleId === 'ultra') {
     /* 銀紅光之戰士：頭冠、發光眼睛、胸前計時器與紅色裝甲線 */
-    g.save();
-    g.shadowColor = 'rgba(255,225,120,.95)';
-    g.shadowBlur = 7 * scale;
-    g.fillStyle = '#fff3a6';
-    g.fillRect(px + 2 * scale, py + 4 * scale, 3 * scale, scale);
-    g.fillRect(px + 3 * scale, py + 5 * scale, 2 * scale, scale);
-    g.fillRect(px + 7 * scale, py + 4 * scale, 3 * scale, scale);
-    g.fillRect(px + 7 * scale, py + 5 * scale, 2 * scale, scale);
-    g.restore();
+    if (dir !== 'up') {
+      g.save();
+      g.shadowColor = 'rgba(255,225,120,.95)';
+      g.shadowBlur = 7 * scale;
+      g.fillStyle = '#fff3a6';
+      g.fillRect(px + 2 * scale, py + 4 * scale, 3 * scale, scale);
+      g.fillRect(px + 3 * scale, py + 5 * scale, 2 * scale, scale);
+      g.fillRect(px + 7 * scale, py + 4 * scale, 3 * scale, scale);
+      g.fillRect(px + 7 * scale, py + 5 * scale, 2 * scale, scale);
+      g.restore();
+    }
     g.fillStyle = '#d7dde3';
     g.fillRect(px + 5 * scale, py - 2 * scale, 2 * scale, 3 * scale);
     g.fillStyle = '#d63a2f';
@@ -5839,24 +5840,26 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillStyle = '#d63a2f';
     g.fillRect(px + 1 * scale, py + 8 * scale, 2 * scale, 2 * scale);
     g.fillRect(px + 9 * scale, py + 8 * scale, 2 * scale, 2 * scale);
-    /* 胸前計時器 */
-    g.save();
-    const pulse = 0.72 + 0.28 * Math.sin(t * 5);
-    g.shadowColor = `rgba(120,230,255,${pulse})`;
-    g.shadowBlur = 9 * scale;
-    g.fillStyle = '#d63a2f';
-    g.beginPath();
-    g.arc(px + 6 * scale, py + 10 * scale, 2.4 * scale, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = `rgba(190,245,255,${pulse})`;
-    g.beginPath();
-    g.arc(px + 6 * scale, py + 10 * scale, 1.1 * scale, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
-    /* 紅色的胸腹 V 線 */
-    g.fillStyle = '#b82820';
-    g.fillRect(px + 3 * scale, py + 9 * scale, 1 * scale, 3 * scale);
-    g.fillRect(px + 8 * scale, py + 9 * scale, 1 * scale, 3 * scale);
+    if (dir !== 'up') {
+      /* 胸前計時器（背面不畫） */
+      g.save();
+      const pulse = 0.72 + 0.28 * Math.sin(t * 5);
+      g.shadowColor = `rgba(120,230,255,${pulse})`;
+      g.shadowBlur = 9 * scale;
+      g.fillStyle = '#d63a2f';
+      g.beginPath();
+      g.arc(px + 6 * scale, py + 10 * scale, 2.4 * scale, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = `rgba(190,245,255,${pulse})`;
+      g.beginPath();
+      g.arc(px + 6 * scale, py + 10 * scale, 1.1 * scale, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      /* 紅色的胸腹 V 線 */
+      g.fillStyle = '#b82820';
+      g.fillRect(px + 3 * scale, py + 9 * scale, 1 * scale, 3 * scale);
+      g.fillRect(px + 8 * scale, py + 9 * scale, 1 * scale, 3 * scale);
+    }
   } else if (showCrown) {
     g.fillStyle = '#f2d24b';
     g.fillRect(px + 2 * scale, py, 8 * scale, scale);
@@ -7352,7 +7355,7 @@ function worldNear() {
 function worldHintText() {
   const near = worldNear();
   const back = S.mapInspect ? ' · M 返回' : '';
-  const move = isMobileUI() ? '方向鍵移動' : 'WASD 移動';
+  const move = isMobileUI() ? '滑動螢幕移動' : 'WASD 移動';
   if (near && near.type === 'dest') return `E：進入 ${near.city.name}${back}`;
   if (near && near.type === 'own') return `E：在 ${near.city.name} 徵兵（民心 -3，兵力 +1）${back}`;
   if (near && near.type === 'enemy') {
@@ -8095,11 +8098,7 @@ function updateTankBattle(b, dt) {
   b.smoke = Math.max(0, b.smoke - dt);
   b.smokeCd = Math.max(0, b.smokeCd - dt);
 
-  let dx = 0, dy = 0;
-  if (keys['w'] || keys['arrowup']) dy -= 1;
-  if (keys['s'] || keys['arrowdown']) dy += 1;
-  if (keys['a'] || keys['arrowleft']) dx -= 1;
-  if (keys['d'] || keys['arrowright']) dx += 1;
+  let { dx, dy } = readMoveInput();
   const len = Math.hypot(dx, dy);
   if (len) { dx /= len; dy /= len; }
   const speed = keys['shift'] ? 205 : 150;
@@ -8492,11 +8491,7 @@ function updatePlaneBattle(b, dt) {
   p.inv = Math.max(0, p.inv - dt);
   p.fireCd = Math.max(0, p.fireCd - dt);
 
-  let dx = 0, dy = 0;
-  if (keys['w'] || keys['arrowup']) dy -= 1;
-  if (keys['s'] || keys['arrowdown']) dy += 1;
-  if (keys['a'] || keys['arrowleft']) dx -= 1;
-  if (keys['d'] || keys['arrowright']) dx += 1;
+  let { dx, dy } = readMoveInput();
   const len = Math.hypot(dx, dy);
   if (len) { dx /= len; dy /= len; }
   const speed = keys['shift'] ? 390 : 300;
@@ -9114,11 +9109,7 @@ function update(dt) {
 }
 
 function updatePlayer(dt) {
-  let dx = 0, dy = 0;
-  if (keys['w'] || keys['arrowup']) dy -= 1;
-  if (keys['s'] || keys['arrowdown']) dy += 1;
-  if (keys['a'] || keys['arrowleft']) dx -= 1;
-  if (keys['d'] || keys['arrowright']) dx += 1;
+  let { dx, dy } = readMoveInput();
 
   const p = S.player;
   if (dx || dy) {
@@ -9157,11 +9148,7 @@ function updateWorld(dt) {
      例如支線獎勵、劇情效果或測試狀態直接改變歸屬時，不會卡在「全藍卻沒贏」。 */
   if (S.side && !S.card && !S.dialogue && !S.battleSelect && checkMainlandVictory()) return;
 
-  let dx = 0, dy = 0;
-  if (keys['w'] || keys['arrowup']) dy -= 1;
-  if (keys['s'] || keys['arrowdown']) dy += 1;
-  if (keys['a'] || keys['arrowleft']) dx -= 1;
-  if (keys['d'] || keys['arrowright']) dx += 1;
+  let { dx, dy } = readMoveInput();
 
   const speed = keys['shift'] ? 520 : 330;
 
@@ -11624,8 +11611,8 @@ function updateHud() {
 
   const mobile = isMobileUI();
   const hint = S.mode === 'world'
-    ? (S.prompt || S.hint || (mobile ? '方向鍵移動' : 'WASD 移動'))
-    : (mobile ? '左下方向鍵移動 · 右下 E 互動' : 'WASD 移動 · Shift 加速 · E 互動 · M 大地圖');
+    ? (S.prompt || S.hint || (mobile ? '滑動螢幕移動' : 'WASD 移動'))
+    : (mobile ? '滑動螢幕移動 · 右下 E 互動' : 'WASD 移動 · Shift 加速 · E 互動 · M 大地圖');
 
   const bh = $('#bottomHint');
   bh.classList.remove('hidden');
@@ -11720,6 +11707,7 @@ window.addEventListener('keyup', e => {
 
 /* 點擊畫布 / 對話框 */
 canvas.addEventListener('click', e => {
+  if (swipeClickBlocked()) { swipeClickGuardUntil = 0; return; }
   if (S.card) return;
   if (S.mode === 'battle') return;
   if (S.dialogue) { advanceDialogue(); return; }
@@ -11757,10 +11745,12 @@ canvas.addEventListener('pointerdown', e => {
   S.battle.pointer.y = ly;
   S.battle.pointer.active = true;
   S.battle.pointer.touch = e.pointerType === 'touch';
-  keys[' '] = true;
   if (canvas.setPointerCapture && e.pointerId != null) {
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   }
+  /* 手機：短按射擊、滑動移動；由下方觸控滑動處理，不在按下瞬間開火。 */
+  if (e.pointerType === 'touch') return;
+  keys[' '] = true;
   fireBattle();
 });
 
@@ -11771,8 +11761,86 @@ const releaseBattleFire = () => {
 canvas.addEventListener('pointerup', releaseBattleFire);
 canvas.addEventListener('pointercancel', releaseBattleFire);
 
+/* 手機滑動移動：按住畫面往任意方向拖曳；短按仍可互動／射擊。 */
+const SWIPE_DEADZONE = 16;
+
+function touchMoveAllowed() {
+  if (!isMobileUI()) return false;
+  if (S.card || S.dialogue || S.battleSelect) return false;
+  if (S.mode === 'scene' || S.mode === 'world') return true;
+  return S.mode === 'battle' && !!S.battle && S.battle.state === 'fight';
+}
+
+function resetTouchMove() {
+  TOUCH_MOVE.active = false;
+  TOUCH_MOVE.x = 0;
+  TOUCH_MOVE.y = 0;
+  TOUCH_MOVE.id = null;
+  TOUCH_MOVE.sx = 0;
+  TOUCH_MOVE.sy = 0;
+  TOUCH_MOVE.moved = false;
+}
+
+/* 滑動事件可掛在主畫布與手機全螢幕地圖畫布上。 */
+function bindSwipeSurface(el, allowTapFire) {
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || TOUCH_MOVE.id != null || !touchMoveAllowed()) return;
+    swipeClickGuardUntil = 0;
+    TOUCH_MOVE.id = e.pointerId;
+    TOUCH_MOVE.sx = e.clientX;
+    TOUCH_MOVE.sy = e.clientY;
+    TOUCH_MOVE.x = 0;
+    TOUCH_MOVE.y = 0;
+    TOUCH_MOVE.active = false;
+    TOUCH_MOVE.moved = false;
+    if (S.mode === 'world') { S.worldTarget = null; S.targetCity = null; }
+    if (el.setPointerCapture && e.pointerId != null) {
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  });
+
+  el.addEventListener('pointermove', e => {
+    if (TOUCH_MOVE.id !== e.pointerId) return;
+    const dx = e.clientX - TOUCH_MOVE.sx;
+    const dy = e.clientY - TOUCH_MOVE.sy;
+    const len = Math.hypot(dx, dy);
+    if (!TOUCH_MOVE.moved) {
+      if (len < SWIPE_DEADZONE) return;
+      TOUCH_MOVE.moved = true;
+      TOUCH_MOVE.active = true;
+    }
+    if (len > 0.001) {
+      TOUCH_MOVE.x = dx / len;
+      TOUCH_MOVE.y = dy / len;
+    }
+  });
+
+  el.addEventListener('pointerup', e => {
+    if (TOUCH_MOVE.id !== e.pointerId) return;
+    const moved = TOUCH_MOVE.moved;
+    const tapInBattle = allowTapFire && !moved && S.mode === 'battle' && !!S.battle && S.battle.state === 'fight';
+    if (moved) swipeClickGuardUntil = performance.now() + 700;
+    resetTouchMove();
+    if (tapInBattle) fireBattle();
+  });
+
+  el.addEventListener('pointercancel', e => {
+    if (TOUCH_MOVE.id !== e.pointerId) return;
+    resetTouchMove();
+  });
+
+  el.addEventListener('lostpointercapture', e => {
+    if (TOUCH_MOVE.id !== e.pointerId) return;
+    resetTouchMove();
+  });
+}
+
+bindSwipeSurface(canvas, true);
+if (mapCanvas) bindSwipeSurface(mapCanvas, false);
+
 /* 全螢幕戰略地圖：點城市或陸地就出發 */
 if (mapCanvas) mapCanvas.addEventListener('click', e => {
+  if (swipeClickBlocked()) { swipeClickGuardUntil = 0; return; }
   if (!mobileMapActive()) return;
   const r = mapCanvas.getBoundingClientRect();
   clickWorld(e.clientX - r.left, e.clientY - r.top, mobileMapRect());
@@ -11795,6 +11863,7 @@ function updateTouchUI() {
   document.body.classList.toggle('card-open', !!S.card);
   document.body.classList.toggle('world-open', S.mode === 'world');
   document.body.classList.toggle('battle-open', inBattle);
+  if (!show) resetTouchMove();
 
   const sig = `${mobile}|${show}|${S.mode}|${S.side || ''}|${!!S.dialogue}|${!!S.battleSelect}|${S.battle ? S.battle.type : ''}`;
   if (sig === touchUiSig) return;
@@ -11828,29 +11897,6 @@ function updateTouchUI() {
 }
 
 function bindTouchControls() {
-  const dirMap = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright' };
-  document.querySelectorAll('#touchControls [data-move]').forEach(btn => {
-    const key = dirMap[btn.dataset.move];
-    const press = e => {
-      e.preventDefault();
-      keys[key] = true;
-      btn.classList.add('active');
-      if (btn.setPointerCapture && e.pointerId != null) {
-        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
-      }
-    };
-    const release = e => {
-      if (e && e.cancelable) e.preventDefault();
-      keys[key] = false;
-      btn.classList.remove('active');
-    };
-    btn.addEventListener('pointerdown', press);
-    btn.addEventListener('pointerup', release);
-    btn.addEventListener('pointercancel', release);
-    btn.addEventListener('lostpointercapture', release);
-    btn.addEventListener('contextmenu', e => e.preventDefault());
-  });
-
   const act = $('#touchAct');
   if (act) {
     const press = e => {
@@ -11898,6 +11944,8 @@ function bindTouchControls() {
   window.addEventListener('blur', () => {
     Object.keys(keys).forEach(k => { keys[k] = false; });
     document.querySelectorAll('#touchControls .tbtn.active').forEach(b => b.classList.remove('active'));
+    swipeClickGuardUntil = 0;
+    resetTouchMove();
   });
 }
 
@@ -12310,10 +12358,10 @@ function updateAccountModal() {
     const passBtn = $('#btnChangePass');
     if (passBtn) {
       passBtn.disabled = false;
-      passBtn.title = ACCOUNT.demo ? '測試帳號的密碼固定為 20240920，不可修改' : '';
+      passBtn.title = ACCOUNT.demo ? '測試帳號的密碼固定，不可修改' : '';
     }
     if (st) {
-      if (ACCOUNT.demo) st.textContent = '全破測試帳號：造型全開、金幣 99999、購買不扣款；密碼固定為 20240920，不可修改。';
+      if (ACCOUNT.demo) st.textContent = '全破測試帳號：造型全開、金幣 99999、購買不扣款；密碼固定，不可修改。';
       else if (rec && rec.updatedAt) {
         const d = new Date(rec.updatedAt);
         const stamp = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -13327,7 +13375,7 @@ function closeMuseum() {
 
 /* ---------------- 新手指南 ---------------- */
 const GUIDE_STEPS = [
-  { icon: '⌁', title: '先在鎮上走一走', text: '用 WASD 或方向鍵移動，靠近人物按 E 交談。手機版請將裝置轉橫，用左下方向鍵移動、右下 E 互動。跟著黃色目標走，就不會迷路。' },
+  { icon: '⌁', title: '先在鎮上走一走', text: '用 WASD 或方向鍵移動，靠近人物按 E 交談。手機版請將裝置轉橫，滑動螢幕移動、右下 E 互動。跟著黃色目標走，就不會迷路。' },
   { icon: '✉', title: '支線與金幣', text: '場景裡藏著鄉親、老兵與可疑角落。接下支線後，左側會顯示線索；完成可獲得民心、兵力、金幣（每條 +150）或關鍵旗標。金幣可用來買服裝、坦克與戰機造型。' },
   { icon: '服', title: '服裝室與造型', text: '開場或遊戲中的「服」可打開服裝室。人物服裝能改上衣、配件與下身顏色，也能切換正面、背面、左右側預覽；坦克與戰機造型會改變戰場上的外型與特效。' },
   { icon: '史', title: '存檔與戰史館', text: '登入本機帳號後會自動保存。帳號選單可匯出存檔碼、下載 .json 或匯入備份。戰史館收錄成就、結局、支線與造型；達成成就立即獲得金幣，完成度會跟著帳號保存。' }
@@ -13619,8 +13667,8 @@ function handleSaveFile(file) {
 function showAccountPane(which) {
   if (which === 'pass' && ACCOUNT.demo) {
     const msg = $('#accountPassMsg');
-    if (msg) { msg.textContent = '測試帳號的密碼固定為 20240920，不可修改。'; msg.className = 'account-msg bad'; }
-    addToast('測試帳號密碼固定為 20240920，不可修改。', 'bad');
+    if (msg) { msg.textContent = '測試帳號的密碼固定，不可修改。'; msg.className = 'account-msg bad'; }
+    addToast('測試帳號密碼固定，不可修改。', 'bad');
     return;
   }
   const panes = { pass: '#accountPassPane', backup: '#accountBackupPane', delete: '#accountDeletePane' };
@@ -13655,7 +13703,7 @@ async function saveNewPassword() {
   if (!ACCOUNT.user) return;
   if (ACCOUNT.demo) {
     const msg = $('#accountPassMsg');
-    if (msg) { msg.textContent = '測試帳號的密碼固定為 20240920。'; msg.className = 'account-msg bad'; }
+    if (msg) { msg.textContent = '測試帳號的密碼固定。'; msg.className = 'account-msg bad'; }
     return;
   }
   const oldPass = ($('#accountOldPass') || {}).value || '';
