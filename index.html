@@ -12029,7 +12029,16 @@ function applyDemoProfile(rec) {
   rec.gold = 99999;
   rec.unlocked = Object.assign({}, demoAllUnlocks(), rec.unlocked || {});
   rec.skins = normalizeSkins(rec.skins);
-  if (!rec.stats || !rec.stats.runs) rec.stats = demoStatsRecord();
+  const ds = demoStatsRecord();
+  if (!rec.stats || !rec.stats.runs) {
+    rec.stats = ds;
+  } else {
+    /* 舊版測試存檔：補上隱藏台灣章節的支線與結局。 */
+    rec.stats.quests = rec.stats.quests || {};
+    Object.keys(ds.quests).forEach(id => { rec.stats.quests[id] = true; });
+    rec.stats.endings = rec.stats.endings || {};
+    Object.keys(ds.endings).forEach(id => { if (!rec.stats.endings[id]) rec.stats.endings[id] = ds.endings[id]; });
+  }
   if (!rec.achievements || !Object.keys(rec.achievements).length) rec.achievements = demoAchievementsRecord();
   return rec;
 }
@@ -12058,6 +12067,9 @@ function demoStatsRecord() {
   ['roc', 'prc'].forEach(side => {
     (SIDE_QUESTS.prologue || []).forEach(q => { stats.quests[q.id] = true; });
     CHAPTERS[side].forEach(ch => (SIDE_QUESTS[ch.id] || []).forEach(q => { stats.quests[q.id] = true; }));
+    if (typeof TAIWAN_CHAPTERS !== 'undefined' && TAIWAN_CHAPTERS[side]) {
+      (SIDE_QUESTS[TAIWAN_CHAPTERS[side].id] || []).forEach(q => { stats.quests[q.id] = true; });
+    }
     ENDINGS[side].forEach(e => { stats.endings[e.id] = 1; });
   });
   return stats;
@@ -13071,7 +13083,7 @@ function achievementContext(stats) {
     skins: unlockedSkinCount(),
     totalOutfits: Object.keys(OUTFIT_DEFS).length,
     totalSkins: 8,
-    totalQuests: 17,
+    totalQuests: typeof questCatalog === 'function' ? questCatalog().length : 17,
     rocEndings: ENDINGS.roc.map(e => e.id).filter((v, i, a) => a.indexOf(v) === i),
     prcEndings: ENDINGS.prc.map(e => e.id).filter((v, i, a) => a.indexOf(v) === i)
   };
@@ -13085,7 +13097,7 @@ const ACHIEVEMENTS = [
   { id: 'chapter_7', icon: '▤', name: '七章走完', desc: '累計完成 7 個章節。', reward: 1200, test: st => st.chapters >= 7 },
   { id: 'quest_5', icon: '✉', name: '鄉親的朋友', desc: '完成 5 條隱藏支線。', reward: 800, test: (st, c) => c.quests >= 5 },
   { id: 'quest_10', icon: '✉', name: '民間口碑', desc: '完成 10 條隱藏支線。', reward: 1600, test: (st, c) => c.quests >= 10 },
-  { id: 'quest_all', icon: '✉', name: '十七條支線', desc: '完成全部 17 條支線。', reward: 5000, test: (st, c) => c.quests >= 17 },
+  { id: 'quest_all', icon: '✉', name: '十七條支線', desc: '完成全部 17 條支線。', reward: 5000, test: (st, c) => c.quests >= (c.totalQuests || 17) },
   { id: 'ending_first', icon: '★', name: '第一個結局', desc: '走到任一個結局。', reward: 1200, test: (st, c) => c.endings >= 1 },
   { id: 'ending_5', icon: '★', name: '五種結局', desc: '收集 5 種不同結局。', reward: 3000, test: (st, c) => c.endings >= 5 },
   { id: 'ending_all', icon: '★', name: '全結局收藏', desc: '收集全部 13 種結局。', reward: 12000, test: (st, c) => c.endings >= 13 },
@@ -13223,6 +13235,13 @@ function questCatalog() {
   (SIDE_QUESTS.prologue || []).forEach(q => add(q, '序章 · 清河鎮'));
   CHAPTERS.roc.forEach(ch => (SIDE_QUESTS[ch.id] || []).forEach(q => add(q, `國軍 · ${ch.title.replace(/^第 \d+ 章 · /, '')}`)));
   CHAPTERS.prc.forEach(ch => (SIDE_QUESTS[ch.id] || []).forEach(q => add(q, `共軍 · ${ch.title.replace(/^第 \d+ 章 · /, '')}`)));
+  /* 隱藏台灣章節的支線也屬於 17 條總數。 */
+  if (typeof TAIWAN_CHAPTERS !== 'undefined') {
+    ['roc', 'prc'].forEach(side => {
+      const ch = TAIWAN_CHAPTERS[side];
+      if (ch) (SIDE_QUESTS[ch.id] || []).forEach(q => add(q, `${side === 'roc' ? '國軍' : '共軍'} · ${ch.title}`));
+    });
+  }
   return rows;
 }
 
@@ -13234,7 +13253,7 @@ function museumSummaryHtml(stats, achMap) {
   const daily = dailyInfo(stats);
   return [
     `<span>成就<b>${achDone} / ${achAll}</b></span>`,
-    `<span>支線<b>${quests} / 17</b></span>`,
+    `<span>支線<b>${quests} / ${typeof questCatalog === 'function' ? questCatalog().length : 17}</b></span>`,
     `<span>結局<b>${endings} / 13</b></span>`,
     `<span>戰役勝<b>${stats.battlesWon}</b></span>`,
     `<span>完成輪數<b>${stats.runs}</b></span>`,
@@ -13278,7 +13297,7 @@ function renderMuseum() {
     const tiles = [
       ['⚔', '親自出擊', `勝利 ${st.battlesWon} · 戰敗 ${st.battlesLost} · 撤退 ${st.battlesRetreat}`, ''],
       ['▤', '章節', `累計完成 ${st.chapters} 章`, ''],
-      ['✉', '支線', `完成 ${ctx.quests} / 17 條`, ''],
+      ['✉', '支線', `完成 ${ctx.quests} / ${ctx.totalQuests} 條`, ''],
       ['★', '結局', `收集 ${ctx.endings} / 13 種`, ''],
       ['服', '造型', `人物 ${ctx.outfits} / ${ctx.totalOutfits} · 載具 ${ctx.skins} / ${ctx.totalSkins}`, ''],
       ['金', '累計金幣', `${st.goldEarned} 枚`, ''],
