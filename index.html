@@ -303,6 +303,16 @@ body {
   pointer-events: none;
 }
 #mapActions .map-hint { display: none; }
+#mapActions .map-quota {
+  flex: 1 1 100%;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  color: rgba(240, 220, 154, .82);
+  pointer-events: none;
+}
+#mapActions .map-quota.empty { color: rgba(240, 160, 144, .92); }
 #mapActions .map-btn {
   pointer-events: auto;
   font-family: inherit;
@@ -1971,6 +1981,7 @@ html.reduce-motion *::after {
     <!-- 大地圖行動按鈕 -->
     <div id="mapActions" class="hidden">
       <div id="mapHint" class="map-hint"></div>
+      <div id="mapQuota" class="map-quota hidden"></div>
       <button id="btnMapClose" class="map-btn close hidden">M 返回小地圖</button>
       <button id="btnMapAttack" class="map-btn attack" disabled>⚔ 進攻</button>
       <button id="btnMapRecruit" class="map-btn recruit" disabled>＋ 增兵</button>
@@ -5298,6 +5309,9 @@ const TAIWAN_ID = 'taipei';
 const KEY_CITIES = ['nanjing', 'shanghai', 'beiping', 'wuhan', 'shenyang', 'xuzhou'];
 const START_N = { roc: 27, prc: 6 };
 
+/* 每章可主動進攻敵城的次數（中立進駐、劇情爭奪不計） */
+const CHAPTER_ATTACK_LIMIT = { roc: 2, prc: 4 };
+
 /* 最終戰門檻：分數 → 勝算（邏輯函數）；同一難度兩邊勝率由模擬校準 */
 const MAIN_T = {
   roc: { 1: 68.32, 2: 67.11, 3: 66.25, 4: 68.58, 5: 65.11 },
@@ -5343,6 +5357,7 @@ const S = {
   dest: null,
   nextIndex: 0,
   attacked: {},
+  attacksUsed: 0,
   frontTaken: {},
   frontLost: {},
   frontRecaptured: {},
@@ -6357,6 +6372,8 @@ function setSide(side) {
   S.side = side;
   resetOwner();
   S.troops = clamp(8 - S.diff, 3, 8);
+  S.attacksUsed = 0;
+  S.attacked = {};
   S.morale = side === 'roc' ? 55 : 62;
   S.flags = [];
   S.flagLabels = {};
@@ -6480,6 +6497,7 @@ function totalConquest(side) {
 /* 大陸全部易手後：國軍直接結束；共軍先進入台灣隱藏章節 */
 function checkMainlandVictory() {
   if (!S.side || S.ending || S.mode === 'ending') return false;
+  if (!isFinalChapter()) return false;
   if (S.side === 'roc') {
     if (mainlandConquest('roc')) { showTotalVictory(); return true; }
     return false;
@@ -6720,6 +6738,8 @@ function startPrologue() {
   S.savedDest = null;
   S.troops = 5;
   S.morale = 55;
+  S.attacksUsed = 0;
+  S.attacked = {};
   S.questLog = {};
   S.pendingUnlock = null;
   S.owner = {};
@@ -6804,6 +6824,32 @@ function planNext(index) {
   return S.plan[p + 1];
 }
 
+function chapterAttackLimit() {
+  return S.side ? (CHAPTER_ATTACK_LIMIT[S.side] || 2) : 0;
+}
+
+function attacksLeft() {
+  return Math.max(0, chapterAttackLimit() - (Number(S.attacksUsed) || 0));
+}
+
+function spendAttack() {
+  S.attacksUsed = (Number(S.attacksUsed) || 0) + 1;
+}
+
+function isFinalChapter() {
+  if (!S.side || !S.plan || !S.plan.length) return false;
+  return S.chapterIndex === S.plan[S.plan.length - 1];
+}
+
+function denyAttack(city) {
+  if (!city) return true;
+  if (S.owner[city.id] !== 'neutral' && attacksLeft() <= 0) {
+    addToast('本章攻勢已用完，完成本章後恢復；中立進駐不受限', 'bad');
+    return true;
+  }
+  return false;
+}
+
 function beginSide(side) {
   /* 序章的支線獎勵（民心、兵力、旗標）必須帶進正式戰役。
      setSide 會把戰役初始值歸零，所以在歸零前先把這些加成記下來。 */
@@ -6834,9 +6880,7 @@ function beginSide(side) {
 }
 
 function startChapter(index) {
-  /* 劇情還沒走完就拿下整個大陸：國軍直接勝利；共軍先走台灣線 */
-  if (S.side && index > 0 && totalConquest(S.side)) { checkMainlandVictory(); return; }
-
+  /* 全國底定只在最後一章結束時判定，避免攻城時提前跳過劇情。 */
   let chapter = CHAPTERS[S.side][index];
   let front = null;
   let variant = null;
@@ -6880,6 +6924,8 @@ function startChapter(index) {
   S.chapterIndex = index;
   S.chapter = chapter;
   S.chapterRewardGiven = false;
+  S.attacksUsed = 0;
+  S.attacked = {};
   S.nextIndex = index;
   S.date = chapter.date;
   S.mode = 'scene';
@@ -6930,6 +6976,7 @@ function startChapter(index) {
     objective: chapter.objective,
     button: '開始'
   });
+  addToast(`本章攻勢上限 ${chapterAttackLimit()} 次（中立進駐不計）`, 'good');
 
   snapshotRun(index);
 }
@@ -6960,7 +7007,9 @@ function finishChapter() {
   if (S.plan && S.chapterIndex === S.plan[S.plan.length - 1]) maybeAwardHuangpao();
   const chapterGold = S.chapterRewardGiven ? 0 : awardChapterGold();
   S.chapterRewardGiven = true;
-  if (S.side && totalConquest(S.side)) { checkMainlandVictory(); return; }
+  const totalNow = !!S.side && totalConquest(S.side);
+  if (totalNow && checkMainlandVictory()) return;
+  const earlyUnified = totalNow && !isFinalChapter();
 
   /* 敵軍反撲：領先越多，敵軍越會集中兵力；高難度再多一點壓力 */
   const enemy = other(S.side);
@@ -7012,7 +7061,7 @@ function finishChapter() {
     date: S.chapter.date,
     text,
     objective: next ? `下一站：${cityName(next.city)}` : '結算大陸戰局',
-    report: `<b>目前局勢</b><br>${SIDE_FULL[S.side]}控制 ${playerN} 省 · ${SIDE_FULL[enemy]}控制 ${enemyN} 省<br>兵力 ${S.troops} · 民心 ${Math.round(S.morale)}${frontLine}${chapterGold ? `<br>章節獎勵：金幣 +${chapterGold}` : ''}`,
+    report: `<b>目前局勢</b><br>${SIDE_FULL[S.side]}控制 ${playerN} 省 · ${SIDE_FULL[enemy]}控制 ${enemyN} 省<br>兵力 ${S.troops} · 民心 ${Math.round(S.morale)}${frontLine}${chapterGold ? `<br>章節獎勵：金幣 +${chapterGold}` : ''}${earlyUnified ? '<br>全大陸曾盡歸我方控制；敵軍仍會趁勢反撲，走完剩餘章節後於最終章結算全國底定。' : ''}`,
     button: next ? '前往大地圖' : '結算戰局',
     onContinue: next ? enterWorld : resolveMainland
   });
@@ -7071,7 +7120,6 @@ function openStrategyMap() {
   updateFastTravel(false);
   updateMapActions();
   updateHud();
-  if (checkMainlandVictory()) return;
   addToast(S.side ? '戰略地圖 · M 或「返回」回到小地圖' : '戰略地圖 · 先選擇陣營', 'good');
 }
 
@@ -7131,20 +7179,44 @@ function updateMapActions() {
   if (mapCanvas) mapCanvas.classList.toggle('hidden', !mobileFull);
 
   const near = worldNear();
-  const canAttack = !!S.side && !!near && near.type === 'enemy';
-  const canRecruit = !!S.side && !!near && near.type === 'own';
   const neutralNear = !!near && S.owner[near.city.id] === 'neutral';
+  const left = attacksLeft();
+  const quotaBlocked = !!S.side && !!near && near.type === 'enemy' && !neutralNear && left <= 0;
+  const canAttack = !!S.side && !!near && near.type === 'enemy' && !quotaBlocked;
+  const canRecruit = !!S.side && !!near && near.type === 'own';
 
   const attack = $('#btnMapAttack');
   const recruit = $('#btnMapRecruit');
   const close = $('#btnMapClose');
   const zoom = $('#btnMapZoom');
+  const quota = $('#mapQuota');
+
+  if (quota) {
+    const showQuota = !!S.side;
+    quota.classList.toggle('hidden', !showQuota);
+    if (showQuota) {
+      quota.textContent = T(`本章攻勢 ${left} / ${chapterAttackLimit()} 次 · 中立進駐不計`);
+      quota.classList.toggle('empty', left <= 0);
+    }
+  }
 
   attack.disabled = !canAttack;
   recruit.disabled = !canRecruit;
-  attack.textContent = T(canAttack ? (neutralNear ? `🏳 進駐 ${near.city.name}` : `⚔ 進攻 ${near.city.name}`) : '⚔ 進攻');
+  let attackLabel = '⚔ 進攻';
+  if (canAttack) attackLabel = neutralNear ? `🏳 進駐 ${near.city.name}` : `⚔ 進攻 ${near.city.name}`;
+  else if (quotaBlocked) attackLabel = '⚔ 本章攻勢已用完';
+  attack.textContent = T(attackLabel);
   recruit.textContent = T(canRecruit ? `＋ 增兵 ${near.city.name}` : '＋ 增兵');
-  attack.title = canAttack ? (neutralNear ? '和平進駐中立城市（投入兵力 1）' : '進攻目前所在城市（投入兵力 2）') : '走到敵方城市附近才能進攻';
+
+  if (canAttack) {
+    attack.title = neutralNear
+      ? '和平進駐中立城市（投入兵力 1 · 不計攻勢次數）'
+      : `進攻目前所在城市（投入兵力 2 · 本章攻勢剩 ${left} 次）`;
+  } else if (quotaBlocked) {
+    attack.title = '本章攻勢已用完，完成本章後恢復；中立進駐不受限';
+  } else {
+    attack.title = '走到敵方城市附近才能進攻';
+  }
   recruit.title = canRecruit ? '在目前城市徵兵（民心 -3，兵力 +1）' : '走到自己的城市附近才能增兵';
   close.classList.toggle('hidden', !S.mapInspect);
   close.textContent = T(mobile ? '返回小地圖' : 'M 返回小地圖');
@@ -7159,7 +7231,15 @@ function updateMapActions() {
   if (hint) {
     let text;
     if (!S.side) text = '戰局總覽 · 選擇陣營後才能進攻或增兵';
-    else if (near && near.type === 'enemy') text = `目前位置：${near.city.name}（敵方）· 可用下方按鈕進攻`;
+    else if (near && near.type === 'enemy') {
+      if (neutralNear) {
+        text = `目前位置：${near.city.name}（中立）· 可用下方按鈕和平進駐（不計攻勢次數）`;
+      } else if (left > 0) {
+        text = `目前位置：${near.city.name}（敵方）· 本章攻勢剩 ${left} 次`;
+      } else {
+        text = `目前位置：${near.city.name}（敵方）· 本章攻勢已用完，完成本章後恢復`;
+      }
+    }
     else if (near && near.type === 'own') text = `目前位置：${near.city.name} · 可用下方按鈕增兵`;
     else if (S.dest) text = `前往 ${S.dest.name} · 點擊城市可改道`;
     else text = '點擊城市可前往 · 走到城市附近才能進攻或增兵';
@@ -7250,7 +7330,7 @@ function handleChapterChoice(npc, choice) {
 
   closeDialogue();
   const after = () => {
-    if (S.side && totalConquest(S.side)) { checkMainlandVictory(); return; }
+    if (S.side && totalConquest(S.side) && checkMainlandVictory()) return;
     if (S.xuzhouAftermath) showXuzhouAftermath(S.xuzhouAftermath);
     else finishChapter();
   };
@@ -7364,8 +7444,12 @@ function worldHintText() {
       const who = owner === 'roc' ? '國軍' : owner === 'prc' ? '共軍' : '中立';
       return `${near.city.name} · ${who}控制${back}`;
     }
-    if (S.owner[near.city.id] === 'neutral') return `E：和平進駐 ${near.city.name}（兵力 1）${back}`;
-    return `E：進攻 ${near.city.name}（兵力 2）${back}`;
+    if (S.owner[near.city.id] === 'neutral') {
+      return `E：和平進駐 ${near.city.name}（兵力 1 · 不計攻勢）${back}`;
+    }
+    const left = attacksLeft();
+    if (left <= 0) return `E：本章攻勢已用完（完成本章後恢復）${back}`;
+    return `E：進攻 ${near.city.name}（兵力 2 · 本章剩 ${left} 次）${back}`;
   }
   if (S.dest) return `走到 ${S.dest.name} 按 E · ${move}${back}`;
   return `${move} · 點擊城市可前往${back}`;
@@ -7396,6 +7480,7 @@ function worldInteract() {
       addToast('這座城市這個月已經打過了', 'bad');
       return;
     }
+    if (denyAttack(near.city)) return;
     const neutral = S.owner[near.city.id] === 'neutral';
     const need = neutral ? 1 : 2;
     if (S.troops < need) {
@@ -7487,6 +7572,7 @@ function openBattleSelect(city) {
   if (!city || S.mode !== 'world') return;
   if (S.owner[city.id] === 'neutral') { openNeutralSelect(city); return; }
   if (S.attacked[city.id]) { addToast('這座城市這個月已經打過了', 'bad'); return; }
+  if (denyAttack(city)) return;
   if (S.troops < 2) { addToast('進攻敵方城市需要 2 點兵力，先回自己的城市徵兵', 'bad'); return; }
 
   S.battleSelect = battleCityInfo(city);
@@ -7508,7 +7594,7 @@ function openBattleSelect(city) {
   $('#bsText').textContent = T(
     `${city.name}的守軍已經進入陣地。${info.tierDesc}` +
     `你可以親自駕駛戰機爭奪制空權，或率領坦克突破城防；也可以把這一仗交給部隊快速結算（預估勝算 ${autoChance}%）。` +
-    `目前兵力 ${S.troops}，這一仗會投入 2 點兵力。`
+    `目前兵力 ${S.troops}，這一仗會投入 2 點兵力；本章攻勢剩 ${attacksLeft()} 次（這一仗會用掉 1 次）。`
   );
   $('#battleSelect').classList.remove('hidden');
   document.body.classList.add('battle-select-open');
@@ -7520,6 +7606,7 @@ function openBattleSelect(city) {
 function openNeutralSelect(city) {
   if (!city || S.mode !== 'world') return;
   if (S.attacked[city.id]) { addToast('這座城市這個月已經處理過了', 'bad'); return; }
+  if (denyAttack(city)) return;
   if (S.troops <= 0) { addToast('沒有兵力可以進駐，先回自己的城市徵兵', 'bad'); return; }
 
   S.attacked[city.id] = true;
@@ -7531,7 +7618,6 @@ function openNeutralSelect(city) {
   updateHud();
   updateTouchUI();
   addToast(`${city.name}已和平進駐，投入兵力 1`, 'good');
-  checkMainlandVictory();
 }
 
 function closeBattleSelect(refresh = true) {
@@ -7566,8 +7652,10 @@ function quickAttack(city) {
   if (!city || S.mode !== 'world') return;
   if (S.owner[city.id] === 'neutral') { openNeutralSelect(city); return; }
   if (S.attacked[city.id]) { addToast('這座城市這個月已經打過了', 'bad'); return; }
+  if (denyAttack(city)) return;
   if (S.troops < 2) { addToast('進攻敵方城市需要 2 點兵力，先回自己的城市徵兵', 'bad'); return; }
 
+  spendAttack();
   S.attacked[city.id] = true;
   const chance = quickAttackChance(city);
   S.troops = clamp(S.troops - 2, 0, 12);
@@ -7579,7 +7667,6 @@ function quickAttack(city) {
     const autoGold = Math.round((30 + cityBattleTier(city) * 10) * difficultyGoldMult());
     if (autoGold > 0) addGold(autoGold);
     addToast(`攻克${city.name}！部隊回報：金幣 +${autoGold}`, 'good');
-    if (checkMainlandVictory()) return;
   } else {
     S.morale = clamp(S.morale - 6, 0, 100);
     addToast(`進攻${city.name}受挫，部隊撤回整補`, 'bad');
@@ -7589,8 +7676,11 @@ function quickAttack(city) {
 function startBattle(type, city) {
   if (!S.side || !city) return;
   closeBattleSelect(false);
-  if (S.attacked[city.id] || S.troops < 2) return;
+  if (S.attacked[city.id]) return;
+  if (denyAttack(city)) return;
+  if (S.troops < 2) return;
 
+  spendAttack();
   S.attacked[city.id] = true;
   S.troops = clamp(S.troops - 2, 0, 12);
   S.mode = 'battle';
@@ -7713,7 +7803,6 @@ function showBattleResult() {
       updateMapActions();
       updateHud();
       updateTouchUI();
-      if (win && checkMainlandVictory()) return;
       addToast(win ? `${city.name}已在我方控制之下` : '部隊已撤回，整補後再戰', win ? 'good' : 'bad');
     }
   });
@@ -9144,10 +9233,6 @@ function updateCamera(dt) {
 }
 
 function updateWorld(dt) {
-  /* 只要大陸全歸我方，就算不是透過最後一擊占領，也要立刻進入結局。
-     例如支線獎勵、劇情效果或測試狀態直接改變歸屬時，不會卡在「全藍卻沒贏」。 */
-  if (S.side && !S.card && !S.dialogue && !S.battleSelect && checkMainlandVictory()) return;
-
   let { dx, dy } = readMoveInput();
 
   const speed = keys['shift'] ? 520 : 330;
