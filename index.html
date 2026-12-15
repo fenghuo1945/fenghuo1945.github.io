@@ -1571,6 +1571,22 @@ html.is-mobile.portrait-blocked #rotateGate {
   animation: unlockRaysSpin 18s linear infinite;
   pointer-events: none;
 }
+/* 黃袍加身：金黃、橙紅、天青、翠綠四色陽光放射狀背景，不用圓形光環。 */
+#unlockScreen.unlock-sun .unlock-card {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 230, 150, .24), transparent 55%),
+    linear-gradient(180deg, rgba(30, 25, 12, .98), rgba(11, 14, 18, .99));
+  border-color: rgba(255, 232, 150, .82);
+  box-shadow: 0 0 60px rgba(255, 206, 96, .22), inset 0 0 40px rgba(127, 231, 255, .06);
+}
+#unlockScreen.unlock-sun .unlock-card::before {
+  background: repeating-conic-gradient(from 0deg,
+    rgba(255, 216, 74, .16) 0deg 5deg, transparent 5deg 22deg,
+    rgba(255, 138, 61, .14) 22deg 27deg, transparent 27deg 44deg,
+    rgba(127, 231, 255, .13) 44deg 49deg, transparent 49deg 66deg,
+    rgba(155, 245, 138, .13) 66deg 71deg, transparent 71deg 88deg);
+}
+.reduce-motion #unlockScreen .unlock-card::before { animation: none; }
 .unlock-card > * { position: relative; z-index: 1; }
 .unlock-badge {
   position: absolute;
@@ -1998,7 +2014,7 @@ html.reduce-motion *::after {
         </div>
         <p id="dText"></p>
         <div id="choices" class="hidden"></div>
-        <div class="dlg-foot"><span id="dNext">▸ 自動繼續 · E / 點擊加速</span></div>
+        <div class="dlg-foot"><span id="dNext">▸ 自動播放中 · 點擊或按 E 加速</span></div>
       </div>
     </div>
 
@@ -2089,7 +2105,7 @@ html.reduce-motion *::after {
         <ul>
           <li class="desktop-only"><b>移動：</b>WASD 或方向鍵，靠近人物按 <b>E</b> 交談。</li>
           <li class="mobile-only"><b>手機／平板：</b>本遊戲僅支援橫向遊玩，請將裝置轉為橫向。已自動啟用觸控介面：按住畫面往任意方向滑動即可移動，右下 <b>E</b> 互動、<b>M</b> 開戰略地圖；點對話框可加速，選項直接點選。</li>
-          <li><b>劇情：</b>每章會遇到一位關鍵人物，你的選擇會影響民心、兵力與控制省份。</li>
+          <li><b>劇情：</b>每章會遇到一位關鍵人物，你的選擇會影響民心、兵力與控制省份。對話會以舒適的速度逐字播放，並依句子長度停留足夠閱讀時間；點擊對話框、按 <b>E</b>、空白鍵或 Enter 可立即加速。</li>
           <li><b>新手指南：</b>第一次按「開始遊戲」會顯示四頁指南，帶你認識移動、支線、金幣、服裝與存檔。之後可從「遊戲說明」或設定重新查看。</li>
           <li><b>隱藏支線：</b>走動時留意場景裡的鄉親、老兵或可疑角落，靠近才會發現支線。接下後需到各處找線索、完成選擇，左側會顯示進度；完成可獲得民心、兵力、金幣（每條 +150）或關鍵旗標。</li>
           <li><b>金幣來源：</b>支線每條 +150；親自出擊勝利依城市等級與難度給幣，每日首勝額外 +300；章節完成、結局結算與戰史館成就也會發放金幣。難度越高，金幣越多。</li>
@@ -2098,7 +2114,7 @@ html.reduce-motion *::after {
           <li><b>多分頁遊玩：</b>可同時開啟多個分頁；不同帳號可各自遊玩。本機帳號共用同一份瀏覽器紀錄，若在兩個分頁同時遊玩同一帳號，進度會以最後保存的版本為準。</li>
           <li><b>存檔備份：</b>帳號選單提供「存檔備份」，可複製存檔碼、下載 .json 或匯入存檔。存檔只存在這個瀏覽器；定期備份，換裝置或清資料時才不會失去進度。存檔碼含金幣與解鎖內容，請勿公開。</li>
           <li><b>戰史館：</b>開場畫面或遊戲中按「史」開啟。收錄成就、結局圖鑑、17 條支線與造型收藏；達成成就立即獲得金幣，並顯示完成度。</li>
-          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。解鎖後可在服裝室自由改色。</li>
+          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。黃袍周圍有金黃、橙紅、天青、翠綠四色陽光放射光效；解鎖後可在服裝室自由改色。</li>
           <li><b>音樂與設定：</b>右上角 <b>♪</b> 可開關原創背景音樂；「設定」可調整音量、減少動態效果與戰鬥預設速度。配樂由瀏覽器即時合成並持續循環，沒有使用外部錄音。</li>
           <li><b>大地圖：</b>章節之間會回到地圖，走到閃光城市按 E 進入下一章；也可以按下方按鈕直接前往。</li>
           <li><b>戰略地圖：</b>在小場景按 <b>M</b> 隨時查看戰局；走到城市附近，用下方明顯的「進攻」「增兵」按鈕行動，再按 M 返回。</li>
@@ -5672,7 +5688,83 @@ const BODY = [
   '..cccccccc..'
 ];
 
-function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = null) {
+/* 黃袍加身的陽光四色放射光效：金黃、橙紅、天青、翠綠。
+   只畫放射狀光芒與四芒星，不畫圓形光環或圓圈。 */
+const SUN_RAY_COLORS = ['#ffd23f', '#ff6a2b', '#35c9ff', '#55e36a'];
+
+function drawSunStar(g, cx, cy, r, alpha, glow) {
+  const dirs = [
+    [0, -1, 0],  // 上：金黃
+    [1, 0, 2],   // 右：天青
+    [0, 1, 3],   // 下：翠綠
+    [-1, 0, 1]   // 左：橙紅
+  ];
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  g.globalAlpha = alpha;
+  dirs.forEach(([dx, dy, ci]) => {
+    const color = SUN_RAY_COLORS[ci];
+    const nx = -dy, ny = dx;
+    g.fillStyle = color;
+    g.shadowColor = color;
+    g.shadowBlur = glow || 0;
+    g.beginPath();
+    g.moveTo(cx + nx * r * 0.3, cy + ny * r * 0.3);
+    g.lineTo(cx + dx * r * 1.35, cy + dy * r * 1.35);
+    g.lineTo(cx - nx * r * 0.3, cy - ny * r * 0.3);
+    g.closePath();
+    g.fill();
+  });
+  g.restore();
+}
+
+function drawHuangpaoAura(g, cx, cy, scale, t, reach = 1) {
+  const calm = SETTINGS && SETTINGS.motion === false;
+  const time = calm ? 1.1 : t;
+  const spin = time * 0.42;
+  const pulse = calm ? 0.55 : 0.5 + 0.5 * Math.sin(time * 3.2);
+  const count = 16;
+  g.save();
+  for (let i = 0; i < count; i++) {
+    const long = (((i >> 2) + i) % 2) === 0;
+    const flicker = calm ? 0.55 : 0.5 + 0.5 * Math.sin(time * 4.4 + i * 1.7);
+    const ang = (i / count) * Math.PI * 2 + spin;
+    const cos = Math.cos(ang), sin = Math.sin(ang);
+    const nx = -sin, ny = cos;
+    const inner = (long ? 5.2 : 4.8) * scale;
+    const outer = (long ? 16.8 : 10.8) * scale * reach * (0.86 + 0.14 * pulse) * (long ? 1 + 0.06 * flicker : 1);
+    const halfW = (long ? 1.25 : 0.85) * scale * reach;
+    const color = SUN_RAY_COLORS[i % SUN_RAY_COLORS.length];
+    g.globalAlpha = (long ? 0.96 : 0.84) * (0.72 + 0.28 * flicker);
+    g.fillStyle = color;
+    g.shadowColor = color;
+    g.shadowBlur = (long ? 7.5 : 5.5) * scale;
+    g.beginPath();
+    g.moveTo(cx + cos * inner, cy + sin * inner);
+    g.lineTo(cx + cos * outer * 0.55 + nx * halfW, cy + sin * outer * 0.55 + ny * halfW);
+    g.lineTo(cx + cos * outer, cy + sin * outer);
+    g.lineTo(cx + cos * outer * 0.55 - nx * halfW, cy + sin * outer * 0.55 - ny * halfW);
+    g.closePath();
+    g.fill();
+  }
+  g.restore();
+
+  /* 四色四芒星閃光，散布在人物周圍，全部是尖角星芒，沒有圓形。 */
+  const glints = [
+    [0.0, -13.8, 1.6],
+    [-9.0, -4.6, 1.2],
+    [9.2, -2.4, 1.25],
+    [-6.2, -16.0, 1.05],
+    [7.4, -15.8, 0.95]
+  ];
+  glints.forEach(([ox, oy, size], idx) => {
+    const tw = calm ? 0.55 : 0.5 + 0.5 * Math.sin(time * 5.0 + idx * 1.9);
+    const r = size * scale * reach * (0.7 + 0.45 * tw);
+    drawSunStar(g, cx + ox * scale * reach, cy + oy * scale * reach, r, 0.62 + 0.32 * tw, 6 * scale);
+  });
+}
+
+function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = null, fxReach = 1) {
   let p;
   const isPlayer = palName === 'player';
   if (palName && typeof palName === 'object') {
@@ -5691,6 +5783,8 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
   const py = Math.round(y) - bob;
 
   g.save();
+  if (styleId === 'huangpao') drawHuangpaoAura(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach);
+
   g.fillStyle = 'rgba(0,0,0,.28)';
   g.beginPath();
   g.ellipse(px + 6 * scale, Math.round(y) + 16 * scale, 5.2 * scale, 2.1 * scale, 0, 0, Math.PI * 2);
@@ -5876,6 +5970,9 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
       g.fillRect(px + 8 * scale, py + 9 * scale, 1 * scale, 3 * scale);
     }
   } else if (showCrown) {
+    g.save();
+    g.shadowColor = 'rgba(255,218,92,.92)';
+    g.shadowBlur = 6 * scale;
     g.fillStyle = '#f2d24b';
     g.fillRect(px + 2 * scale, py, 8 * scale, scale);
     g.fillRect(px + 2 * scale, py - 1 * scale, 2 * scale, scale);
@@ -5888,6 +5985,12 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillStyle = '#f7e3a1';
     g.fillRect(px + 1 * scale, py + 9 * scale, 1 * scale, 3 * scale);
     g.fillRect(px + 10 * scale, py + 9 * scale, 1 * scale, 3 * scale);
+    g.restore();
+    if (styleId === 'huangpao' && dir !== 'up') {
+      /* 胸前四色陽光星芒：像奧特曼計時器一樣發亮，但保持尖角星形。 */
+      const starPulse = 0.78 + 0.22 * Math.sin(t * 4.2);
+      drawSunStar(g, px + 6 * scale, py + 10 * scale, 2.25 * scale, starPulse, 7 * scale);
+    }
   }
 
   /* 腿與鞋：兩帧走路動畫 */
@@ -6547,10 +6650,23 @@ function showTotalVictory() {
 }
 
 /* ---------------- 對話 ---------------- */
+/* 放慢逐字速度，並依句子長度保留足夠的閱讀時間；點擊或按 E 可立即加速。 */
+const DIALOGUE_TYPE_SPEED = 24; // 字／秒
+const DIALOGUE_HOLD_MIN = 3.6; // 最短停留（秒）
+const DIALOGUE_HOLD_MAX = 15;  // 最長停留（秒）
+function dialogueHoldSec(line) {
+  const len = String(line || '').length;
+  return Math.max(DIALOGUE_HOLD_MIN, Math.min(DIALOGUE_HOLD_MAX, 2.2 + len * 0.2));
+}
+
 function currentLine() {
   const d = S.dialogue;
   if (!d) return '';
   return d.lines[d.i] || '';
+}
+
+function currentDisplayLine() {
+  return T(currentLine());
 }
 
 function startDialogue(who, lines, opts = {}) {
@@ -6571,7 +6687,7 @@ function startDialogue(who, lines, opts = {}) {
   $('#dName').textContent = T(who.name || '');
   $('#dRole').textContent = T(who.role || '');
   $('#dNext').classList.remove('hidden');
-  $('#dNext').textContent = T(isMobileUI() ? '▸ 點擊對話繼續' : '▸ 自動繼續 · E / 點擊加速');
+  $('#dNext').textContent = T(isMobileUI() ? '▸ 自動播放中 · 點擊可加速' : '▸ 自動播放中 · 點擊或按 E 加速');
   drawPortrait(campPalette(who.palette || 'student', who.camp || S.side), 'down');
   updateDialogueText();
 }
@@ -6579,7 +6695,7 @@ function startDialogue(who, lines, opts = {}) {
 function updateDialogueText() {
   const d = S.dialogue;
   if (!d) return;
-  const line = T(currentLine());
+  const line = currentDisplayLine();
   const n = Math.min(line.length, Math.floor(d.shown));
   $('#dText').textContent = line.slice(0, n);
 }
@@ -6587,9 +6703,9 @@ function updateDialogueText() {
 function dialogueTick(dt) {
   const d = S.dialogue;
   if (!d) return;
-  const line = currentLine();
+  const line = currentDisplayLine();
   if (d.shown < line.length) {
-    d.shown = Math.min(line.length, d.shown + dt * 70);
+    d.shown = Math.min(line.length, d.shown + dt * DIALOGUE_TYPE_SPEED);
     updateDialogueText();
     return;
   }
@@ -6601,10 +6717,9 @@ function dialogueTick(dt) {
     return;
   }
   if (last && d.choices) return; // 有選項時停下來等玩家決定
-  // 這句顯示完後，自動接下一句，直到對話結束
+  // 這句顯示完後，依字數停留足夠閱讀時間，再自動接下一句；玩家可隨時點擊或按 E 加速。
   d.hold = (d.hold || 0) + dt;
-  const wait = Math.max(0.8, Math.min(2.0, 0.5 + line.length * 0.035));
-  if (d.hold >= wait) {
+  if (d.hold >= dialogueHoldSec(line)) {
     d.hold = 0;
     advanceDialogue();
   }
@@ -6642,7 +6757,7 @@ function chooseOption(i) {
 function advanceDialogue() {
   const d = S.dialogue;
   if (!d) return;
-  const line = currentLine();
+  const line = currentDisplayLine();
   if (d.shown < line.length) {
     d.shown = line.length;
     d.hold = 0;
@@ -11702,7 +11817,7 @@ function updateHud() {
   const bh = $('#bottomHint');
   bh.classList.remove('hidden');
   $('#hintText').textContent = T(S.dialogue
-    ? (mobile ? '點擊對話繼續' : '自動繼續 · E / 點擊 加速')
+    ? (mobile ? '點擊對話可加速' : '自動播放中 · 點擊或按 E 加速')
     : hint);
   /* 全螢幕地圖時收起左上目標，避免遮住地圖 */
   if (mobile && S.mode === 'world' && S.mapInspect) $('#objective').classList.add('hidden');
@@ -12596,7 +12711,7 @@ let wardrobeCat = 'outfit';
 let previewDir = 'down';
 let vehicleDraft = { tank: 'default', plane: 'default' };
 
-function drawOutfitCanvas(sel, outfit, sideOverride) {
+function drawOutfitCanvas(sel, outfit, sideOverride, time = 0) {
   const cv = $(sel);
   if (!cv) return;
   const g = cv.getContext('2d');
@@ -12611,7 +12726,7 @@ function drawOutfitCanvas(sel, outfit, sideOverride) {
   g.fillRect(Math.round(w * 0.22), Math.round(h * 0.8), Math.round(w * 0.56), 1);
   const scale = Math.max(4, Math.floor(Math.min(w, h) / 27));
   const pal = outfitPalette(outfit.id, outfit.colors, sideOverride != null ? sideOverride : (S.side || 'roc'));
-  drawSprite(g, Math.round(w / 2 - 6 * scale), Math.round(h / 2 - 8 * scale), pal, previewDir, false, 0, scale, outfit.id);
+  drawSprite(g, Math.round(w / 2 - 6 * scale), Math.round(h / 2 - 8 * scale), pal, previewDir, false, time, scale, outfit.id, 0.82);
 }
 
 function cosmeticDef(cat, id) {
@@ -12815,10 +12930,10 @@ let unlockFxStart = 0;
 let unlockFxItem = { cat: 'outfit', id: 'huangpao' };
 let unlockFxSide = 'roc';
 
-function drawUnlockArt() {
+function drawUnlockArt(time = 0) {
   const item = unlockFxItem || { cat: 'outfit', id: 'huangpao' };
   if (item.cat === 'outfit') {
-    drawOutfitCanvas('#unlockPreview', { id: item.id, colors: {} }, unlockFxSide);
+    drawOutfitCanvas('#unlockPreview', { id: item.id, colors: {} }, unlockFxSide, time);
   } else {
     drawVehicleCanvas('#unlockPreview', item.cat, item.id, null, unlockFxSide);
   }
@@ -12875,9 +12990,12 @@ function startUnlockFx() {
   const w = cv.width, h = cv.height;
   const token = ++unlockFxToken;
   const rand = (a, b) => a + Math.random() * (b - a);
+  const item = unlockFxItem || { cat: 'outfit', id: 'huangpao' };
+  const sunMode = item.cat === 'outfit' && item.id === 'huangpao';
 
   unlockFxParticles = [];
-  for (let i = 0; i < 46; i++) {
+  const particleCount = sunMode ? 54 : 46;
+  for (let i = 0; i < particleCount; i++) {
     unlockFxParticles.push({
       x: rand(6, w - 6),
       y: rand(0, h),
@@ -12886,7 +13004,8 @@ function startUnlockFx() {
       phase: rand(0, Math.PI * 2),
       size: rand(0.8, 2.3),
       twinkle: rand(2.4, 5.5),
-      star: Math.random() < 0.22
+      star: sunMode ? true : Math.random() < 0.22,
+      colorIdx: i % SUN_RAY_COLORS.length
     });
   }
 
@@ -12901,38 +13020,53 @@ function startUnlockFx() {
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
     const t = (now - unlockFxStart) / 1000;
+    const calm = SETTINGS && SETTINGS.motion === false;
+    const animT = calm ? 1.1 : t;
+    const pulse = 0.5 + 0.5 * Math.sin(animT * 2.4);
 
-    /* 先畫造型，再把光效疊上去 */
-    drawUnlockArt();
+    /* 先畫造型，再把光效疊上去；黃袍加身的放射光芒會隨時間轉動。 */
+    drawUnlockArt(sunMode ? t : 0);
     const g = cv.getContext('2d');
     const cx = w / 2;
-    const feetY = h / 2 + 10 * Math.max(4, Math.floor(Math.min(w, h) / 27));
+    const scale = Math.max(4, Math.floor(Math.min(w, h) / 27));
+    const feetY = h / 2 + 10 * scale;
 
     g.save();
     g.globalCompositeOperation = 'lighter';
 
-    /* 腳下金色光環 */
-    const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
-    g.beginPath();
-    g.ellipse(cx, feetY, 26 + pulse * 5, 7 + pulse * 1.5, 0, 0, Math.PI * 2);
-    g.strokeStyle = `rgba(255,226,140,${0.28 + pulse * 0.28})`;
-    g.lineWidth = 1.6;
-    g.stroke();
-
-    /* 開場往外擴散的兩圈光波 */
-    for (let i = 0; i < 2; i++) {
-      const age = (t + i * 0.28) % 1.5;
-      const p = age / 1.5;
-      const alpha = Math.max(0, 1 - p) * 0.5;
-      if (alpha <= 0.01) continue;
+    if (!sunMode) {
+      /* 一般造型：腳下金色光環與開場往外擴散的光波。 */
       g.beginPath();
-      g.ellipse(cx, feetY, 14 + p * 68, 4 + p * 20, 0, 0, Math.PI * 2);
-      g.strokeStyle = `rgba(255,232,160,${alpha})`;
-      g.lineWidth = 1.6 * (1 - p) + 0.4;
+      g.ellipse(cx, feetY, 26 + pulse * 5, 7 + pulse * 1.5, 0, 0, Math.PI * 2);
+      g.strokeStyle = `rgba(255,226,140,${0.28 + pulse * 0.28})`;
+      g.lineWidth = 1.6;
       g.stroke();
+
+      for (let i = 0; i < 2; i++) {
+        const age = (t + i * 0.28) % 1.5;
+        const p = age / 1.5;
+        const alpha = Math.max(0, 1 - p) * 0.5;
+        if (alpha <= 0.01) continue;
+        g.beginPath();
+        g.ellipse(cx, feetY, 14 + p * 68, 4 + p * 20, 0, 0, Math.PI * 2);
+        g.strokeStyle = `rgba(255,232,160,${alpha})`;
+        g.lineWidth = 1.6 * (1 - p) + 0.4;
+        g.stroke();
+      }
+    } else {
+      /* 黃袍加身：沒有圓形光環；人物周圍是四色四芒星閃光。 */
+      const stars = [
+        [cx - 64, 46, 10], [cx + 66, 58, 8.5],
+        [cx - 50, 132, 7.5], [cx + 54, 140, 9.5],
+        [cx - 76, 98, 6], [cx + 78, 100, 6.5]
+      ];
+      stars.forEach(([sx, sy, r], idx) => {
+        const tw = calm ? 0.6 : 0.5 + 0.5 * Math.sin(animT * 4.2 + idx * 1.7);
+        drawSunStar(g, sx, sy, r * (0.55 + 0.45 * tw), 0.7 + 0.3 * tw, 8);
+      });
     }
 
-    /* 上升的金色星塵 */
+    /* 上升星塵：一般造型是金色星塵；黃袍加身是四色四芒星，不用圓點。 */
     unlockFxParticles.forEach(p => {
       p.y -= p.vy * dt;
       p.x += Math.sin(t * p.sway + p.phase) * 0.22;
@@ -12944,6 +13078,26 @@ function startUnlockFx() {
       if (p.x > w - 2) p.x = w - 2;
       const tw = 0.5 + 0.5 * Math.sin(t * p.twinkle + p.phase);
       const alpha = 0.18 + tw * 0.62;
+      if (sunMode) {
+        const color = SUN_RAY_COLORS[p.colorIdx % SUN_RAY_COLORS.length];
+        const r = p.size * (1.5 + tw * 1.3);
+        g.globalAlpha = alpha;
+        g.fillStyle = color;
+        g.shadowColor = color;
+        g.shadowBlur = 5;
+        g.beginPath();
+        g.moveTo(p.x, p.y - r);
+        g.lineTo(p.x + r * 0.28, p.y - r * 0.28);
+        g.lineTo(p.x + r * 1.2, p.y);
+        g.lineTo(p.x + r * 0.28, p.y + r * 0.28);
+        g.lineTo(p.x, p.y + r);
+        g.lineTo(p.x - r * 0.28, p.y + r * 0.28);
+        g.lineTo(p.x - r * 1.2, p.y);
+        g.lineTo(p.x - r * 0.28, p.y - r * 0.28);
+        g.closePath();
+        g.fill();
+        return;
+      }
       if (p.star) {
         g.strokeStyle = `rgba(255,244,190,${alpha})`;
         g.lineWidth = 0.9;
@@ -12959,12 +13113,14 @@ function startUnlockFx() {
       g.fill();
     });
 
-    /* 人物周圍的柔和光暈 */
-    const glow = g.createRadialGradient(cx, h / 2 - 8, 6, cx, h / 2 - 8, 82);
-    glow.addColorStop(0, `rgba(255,222,120,${0.10 + pulse * 0.05})`);
-    glow.addColorStop(1, 'rgba(255,222,120,0)');
-    g.fillStyle = glow;
-    g.fillRect(0, 0, w, h);
+    if (!sunMode) {
+      /* 人物周圍的柔和光暈（黃袍版改由四色放射光芒取代，不用圓形光暈）。 */
+      const glow = g.createRadialGradient(cx, h / 2 - 8, 6, cx, h / 2 - 8, 82);
+      glow.addColorStop(0, `rgba(255,222,120,${0.10 + pulse * 0.05})`);
+      glow.addColorStop(1, 'rgba(255,222,120,0)');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
+    }
     g.restore();
 
     unlockFxRaf = requestAnimationFrame(frame);
@@ -12992,15 +13148,21 @@ function showUnlockScreen(cat, id) {
     : `訪客模式：無法保存紀錄。登入後才能保留這套${kindName}。`;
   unlockFxItem = { cat, id };
   unlockFxSide = S.side || 'roc';
+  const unlockScreen = $('#unlockScreen');
+  if (unlockScreen) unlockScreen.classList.toggle('unlock-sun', cat === 'outfit' && id === 'huangpao');
   drawUnlockArt();
-  $('#unlockScreen').classList.remove('hidden');
+  if (unlockScreen) unlockScreen.classList.remove('hidden');
   startUnlockFx();
   playUnlockChime();
 }
 
 function closeUnlockScreen() {
   stopUnlockFx();
-  $('#unlockScreen').classList.add('hidden');
+  const unlockScreen = $('#unlockScreen');
+  if (unlockScreen) {
+    unlockScreen.classList.add('hidden');
+    unlockScreen.classList.remove('unlock-sun');
+  }
 }
 
 function wearUnlockedItem() {
