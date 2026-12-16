@@ -2114,7 +2114,7 @@ html.reduce-motion *::after {
           <li><b>多分頁遊玩：</b>可同時開啟多個分頁；不同帳號可各自遊玩。本機帳號共用同一份瀏覽器紀錄，若在兩個分頁同時遊玩同一帳號，進度會以最後保存的版本為準。</li>
           <li><b>存檔備份：</b>帳號選單提供「存檔備份」，可複製存檔碼、下載 .json 或匯入存檔。存檔只存在這個瀏覽器；定期備份，換裝置或清資料時才不會失去進度。存檔碼含金幣與解鎖內容，請勿公開。</li>
           <li><b>戰史館：</b>開場畫面或遊戲中按「史」開啟。收錄成就、結局圖鑑、17 條支線與造型收藏；達成成就立即獲得金幣，並顯示完成度。</li>
-          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。黃袍加身會有一條修長流線的金色中國龍，在角色身旁盤旋出正 8 字（上下兩個圈）軌跡：時而飛到頭頂上方、時而俯衝到腳邊，並從主角身前穿過（畫在主角上層）。金龍有較小且靠前的威猛龍頭：圓鼻球與螺旋鼻孔、捲雲眉、發光紅眼、張口利齒與紅舌、下巴金鬚，以及自臉頰捲雲與唇邊長出的多條飄逸長鬚和放射狀鬚毛；另有分岔鹿角、修長金鱗龍身、背鰭、四爪與火焰尾鰭，全部金色系，胸前有金色龍珠微光。解鎖後可在服裝室自由改色。</li>
+          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。黃袍加身會有一條修長流線的金色中國龍，在角色身旁盤旋出正 8 字（上下兩個圈）軌跡：時而飛到頭頂上方、時而俯衝到腳邊；上半圈會壓在主角上層，下半圈則從主角身後穿過，讓金龍在主角身前、身後交替盤旋。金龍有較小且靠前的威猛龍頭：圓鼻球與螺旋鼻孔、捲雲眉、發光紅眼、張口利齒與紅舌、下巴金鬚，以及自臉頰捲雲與唇邊長出的多條飄逸長鬚和放射狀鬚毛；另有分岔鹿角、修長金鱗龍身、背鰭、四爪與火焰尾鰭，全部金色系，胸前有金色龍珠微光。解鎖後可在服裝室自由改色。</li>
           <li><b>音樂與設定：</b>右上角 <b>♪</b> 可開關原創背景音樂；「設定」可調整音量、減少動態效果與戰鬥預設速度。配樂由瀏覽器即時合成並持續循環，沒有使用外部錄音。</li>
           <li><b>大地圖：</b>章節之間會回到地圖，走到閃光城市按 E 進入下一章；也可以按下方按鈕直接前往。</li>
           <li><b>戰略地圖：</b>在小場景按 <b>M</b> 隨時查看戰局；走到城市附近，用下方明顯的「進攻」「增兵」按鈕行動，再按 M 返回。</li>
@@ -5689,8 +5689,8 @@ const BODY = [
 ];
 
 /* 黃袍加身：一條修長威猛的金色中國龍在角色身旁盤旋出正 8 字（上下兩個圈）軌跡：
-   時而升到主角上方、時而俯衝到腳下，並從主角身前穿過（畫在主角上層）。
-   龍身以弧長等距分節，具金色鱗片、背鰭、鹿角、臉頰與唇邊長鬚、張口利齒、四爪與火焰尾鰭；
+   時而升到主角上方、時而俯衝到腳下；上半圈畫在主角上層，下半圈則從主角身後穿過，
+   讓金龍在主角身前、身後交替盤旋。龍身具金色鱗片、背鰭、鹿角、臉頰與唇邊長鬚、張口利齒、四爪與火焰尾鰭；
    全部金色系，只有龍眼帶紅光，不畫圓形光環。 */
 const DRAGON_COLORS = {
   deep: '#6e3a06',
@@ -6337,7 +6337,7 @@ function drawDragonHead(g, x, y, rot, unit, time) {
   g.restore();
 }
 
-function drawHuangpaoDragon(g, cx, cy, scale, t, reach = 1) {
+function drawHuangpaoDragon(g, cx, cy, scale, t, reach = 1, layer = 'all') {
   const C = DRAGON_COLORS;
   const calm = SETTINGS && SETTINGS.motion === false;
   const time = calm ? 0 : t;
@@ -6423,6 +6423,14 @@ function drawHuangpaoDragon(g, cx, cy, scale, t, reach = 1) {
   g.save();
   g.lineCap = 'round';
   g.lineJoin = 'round';
+
+  /* 深度分層：上半圈（頭頂側）在主角上層，下半圈（腳邊側）在主角下層。 */
+  if (layer === 'front' || layer === 'behind') {
+    g.beginPath();
+    if (layer === 'front') g.rect(-1e5, -1e5, 2e5, 1e5 + cy);
+    else g.rect(-1e5, cy, 2e5, 1e5);
+    g.clip();
+  }
 
   /* 尾鰭：畫在龍身下層。 */
   const tailB = body[segs];
@@ -6575,6 +6583,9 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
   g.beginPath();
   g.ellipse(px + 6 * scale, Math.round(y) + 16 * scale, 5.2 * scale, 2.1 * scale, 0, 0, Math.PI * 2);
   g.fill();
+
+  /* 黃袍金龍的下半圈先畫在主角下層，讓龍從主角身後穿過。 */
+  if (styleId === 'huangpao') drawHuangpaoDragon(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'behind');
 
   /* 將官大氅與黃袍的披風會依面向改變形狀：正面左右垂墜、背面整片覆蓋、側面隨風向後飄。 */
   const capeStyle = styleId === 'officer' || styleId === 'huangpao';
@@ -6822,8 +6833,8 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillRect(px + 2 * scale, py + 7 * scale, 8 * scale, scale);
   }
 
-  /* 黃袍加身的金龍最後才畫，所以從主角身前穿過時會壓在主角上層。 */
-  if (styleId === 'huangpao') drawHuangpaoDragon(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach);
+  /* 黃袍加身的金龍上半圈最後才畫，會壓在主角上層；下半圈已先畫在主角身後。 */
+  if (styleId === 'huangpao') drawHuangpaoDragon(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'front');
 
   g.restore();
 }
