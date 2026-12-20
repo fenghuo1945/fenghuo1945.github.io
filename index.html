@@ -1417,6 +1417,20 @@ html.is-mobile.portrait-blocked #rotateGate {
 .account-msg { min-height: 18px; margin: 0; font-size: 11.5px; color: rgba(236, 226, 200, .6); }
 .account-msg.bad { color: #ff9b8f; }
 .account-msg.good { color: #b9e6a2; }
+
+/* 單一裝置遊玩：被搶登時的鎖定視窗 */
+#kickedModal { z-index: 80; }
+.kicked-card {
+  width: min(480px, 96%);
+  text-align: center;
+  border-color: rgba(240, 220, 154, .72);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .78), 0 0 46px rgba(240, 200, 90, .12), inset 0 0 50px rgba(216, 185, 95, .05);
+}
+.kicked-card h2 { text-align: center; margin-bottom: 8px; }
+.kicked-card .account-lede { text-align: center; margin: 4px 0 16px; font-size: 12.5px; line-height: 1.8; color: rgba(236, 226, 200, .76); }
+.kicked-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 4px 0 8px; }
+.kicked-actions .btn { min-width: 132px; justify-content: center; padding: 10px 20px; font-size: 14px; }
+.kicked-actions .btn:disabled { opacity: .45; cursor: wait; }
 .account-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 2px; }
 .account-actions .btn:disabled { opacity: .42; cursor: not-allowed; }
 .account-current {
@@ -1601,15 +1615,15 @@ html.is-mobile.portrait-blocked #rotateGate {
   animation: unlockRaysSpin 18s linear infinite;
   pointer-events: none;
 }
-/* 黃袍加身：金色中國龍盤旋於角色身旁，卡片改為金龍主題的金色放射背景。 */
-#unlockScreen.unlock-dragon .unlock-card {
+/* 黃袍加身：金陽霞光非龍特效主題，卡片改為金陽華蓋的放射金色背景。 */
+#unlockScreen.unlock-radiance .unlock-card {
   background:
     radial-gradient(circle at 50% 22%, rgba(255, 230, 150, .24), transparent 55%),
     linear-gradient(180deg, rgba(30, 25, 12, .98), rgba(11, 14, 18, .99));
   border-color: rgba(255, 226, 138, .86);
   box-shadow: 0 0 64px rgba(255, 196, 74, .24), inset 0 0 40px rgba(255, 214, 110, .07);
 }
-#unlockScreen.unlock-dragon .unlock-card::before {
+#unlockScreen.unlock-radiance .unlock-card::before {
   background: repeating-conic-gradient(from 0deg,
     rgba(255, 216, 74, .18) 0deg 5deg, transparent 5deg 22deg,
     rgba(255, 176, 52, .15) 22deg 27deg, transparent 27deg 44deg,
@@ -2144,10 +2158,10 @@ html.reduce-motion *::after {
           <li><b>真實地形：</b>劇情場景、戰略地圖、戰機與坦克戰場都會依所在城市的真實地區與地形（平原、城市、山地、河川、海島）自動呈現；地形固定由城市資料決定，玩家不可也不需要手動更改。</li>
           <li><b>服裝與保存：</b>開場畫面的「服裝」可調整上衣、配件與下身顏色，也可購買人物服裝、坦克與戰機造型。註冊或登入帳號後，服裝、造型、金幣與章節進度會自動保存，並以密碼在瀏覽器內派生金鑰、端對端加密同步到雲端（密碼與明文紀錄不會上傳）；同一組帳密可在不同裝置登入取回同一份完整紀錄。訪客模式會明確提示無法保存紀錄。</li>
           <li><b>造型商店：</b>完成支線累積金幣後，可在服裝室購買造型。每套都有不同外型與戰場特效，最貴的「奧特曼」是需長期遊玩才能入手的傳說造型。</li>
-          <li><b>多分頁與跨裝置：</b>可同時開啟多個分頁；不同帳號可各自遊玩。同一帳號在分頁或不同裝置間共用同一份雲端紀錄，切回分頁或重新登入時會先比對雲端較新版本；若兩邊同時遊玩，進度以最後保存的版本為準。</li>
+          <li><b>多分頁與跨裝置（單一裝置遊玩）：</b>可同時開啟多個分頁；不同帳號可各自遊玩，同一瀏覽器的多個分頁視為同一台裝置。同一帳號同一時間僅限一台裝置遊玩：後登入的裝置會搶登，較早登入的裝置會跳出兩個選項——按「重新連接」直接回到原本的遊戲並搶回帳號，按「退出」則登出且不覆蓋雲端紀錄。全破測試帳號「測試1」例外，不受單一裝置限制，可在多台裝置同時登入並取回同一紀錄。切回分頁或重新登入時會先比對雲端較新版本；進度以最後保存的版本為準。</li>
           <li><b>存檔備份：</b>帳號選單提供「存檔備份」，可複製存檔碼、下載 .json 或匯入存檔，作為離線備份或跨裝置備援；匯入後會同步覆蓋該帳號的雲端紀錄。存檔碼不含密碼，但含金幣與解鎖內容，請勿公開。</li>
           <li><b>戰史館：</b>開場畫面或遊戲中按「史」開啟。收錄成就、結局圖鑑、17 條支線與造型收藏；達成成就立即獲得金幣，並顯示完成度。</li>
-          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。黃袍加身有一條修長流線的金色中國龍，以正 8 字盤旋在角色身旁：上半圈畫在主角上層，下半圈由主角壓在上層，讓金龍在主角身前、身後交替盤旋，交會點位於胸腹前。金龍有靠前的威猛龍頭（圓鼻球與螺旋鼻孔、捲雲眉、發光紅眼、張口利齒與紅舌、下巴金鬚、多條飄逸長鬚和鬚毛）、分岔鹿角、修長金鱗龍身、背鰭、四爪與火焰尾鰭；全身與配件皆為金色系，只有紅眼發光，不畫圓形光環，胸前金珠微光在減少動態效果時固定為靜態。解鎖後可在服裝室自由改色。</li>
+          <li><b>隱藏服裝：</b>在最難的苦難難度走完七章，並完成該路線所有支線（含序章），可解鎖隱藏服裝「黃袍加身」。黃袍加身以「金陽華蓋」金色特效呈現：身後展開金陽放射光束、柔和金暈與左右祥雲，身前有古金錢、前景祥雲與金色四芒星環繞，前後層次分明；全部為金色系，沒有任何龍形或動物輪廓，也不畫圓形光環。胸前金珠微光在減少動態效果時固定為靜態（0.78），解鎖後可在服裝室自由改色。</li>
           <li><b>音樂與設定：</b>右上角 <b>♪</b> 可開關原創背景音樂；「設定」可調整音量、減少動態效果與戰鬥預設速度。配樂由瀏覽器即時合成並持續循環，沒有使用外部錄音。</li>
           <li><b>大地圖：</b>章節之間會回到地圖，走到閃光城市按 E 進入下一章；也可以按下方按鈕直接前往。</li>
           <li><b>戰略地圖：</b>在小場景按 <b>M</b> 隨時查看戰局；走到城市附近，用下方明顯的「進攻」「增兵」按鈕行動，再按 M 返回。</li>
@@ -2167,7 +2181,7 @@ html.reduce-motion *::after {
       <div class="card account-card">
         <div class="card-kicker">玩家帳號</div>
         <h2>登入 / 註冊</h2>
-        <p class="account-lede">帳號紀錄以你的密碼在瀏覽器內派生金鑰、端對端加密後同步到雲端（密碼與明文紀錄都不會上傳），同一組帳密可在不同裝置登入取回同一份完整紀錄；本機同時保留快取，離線時仍可遊玩。登入後會自動保存服裝、造型、金幣、隱藏解鎖與章節進度；不登入也能玩，但無法保存紀錄。</p>
+        <p class="account-lede">帳號紀錄以你的密碼在瀏覽器內派生金鑰、端對端加密後同步到雲端（密碼與明文紀錄都不會上傳），同一組帳密可在不同裝置登入取回同一份完整紀錄；本機同時保留快取，離線時仍可遊玩。同一帳號同一時間僅限一台裝置遊玩（全破測試帳號除外）：後登入者會搶登，被搶登的舊裝置可選「重新連接」直接回到原本的遊戲並搶回帳號，或「退出」登出。登入後會自動保存服裝、造型、金幣、隱藏解鎖與章節進度；不登入也能玩，但無法保存紀錄。</p>
 
         <div id="accountCurrent" class="account-current hidden">
           <b id="accountCurrentName">玩家</b>
@@ -2244,6 +2258,20 @@ html.reduce-motion *::after {
         </div>
 
         <button id="btnCloseAccount" class="btn ghost account-close" type="button">關閉</button>
+      </div>
+    </div>
+
+    <!-- 單一裝置遊玩：被其他裝置搶登時鎖定畫面，可重新連接搶回或退出 -->
+    <div id="kickedModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="kickedTitle">
+      <div class="card kicked-card">
+        <div class="card-kicker">單一裝置遊玩</div>
+        <h2 id="kickedTitle">這個帳號已在其他裝置登入</h2>
+        <p id="kickedText" class="account-lede"></p>
+        <div class="kicked-actions">
+          <button id="btnReconnectSession" class="btn primary" type="button">重新連接</button>
+          <button id="btnExitKicked" class="btn ghost" type="button">退出</button>
+        </div>
+        <p id="kickedMsg" class="account-msg"></p>
       </div>
     </div>
 
@@ -3550,6 +3578,7 @@ const XUZHOU_VARIANTS = {
 const TAIWAN_CHAPTERS = {
   roc: {
     id: 'roc_taiwan', title: '古寧頭', date: '1949 年 10 月',
+    place: { id: 'kinmen', name: '金門', region: '福建', terrain: 'island' },
     base: 'island', theme: 'coast', city: 'taipei', spawn: { x: 20, y: 12 },
     objective: '到海邊指揮所找陳誠',
     npcs: [
@@ -3572,6 +3601,7 @@ const TAIWAN_CHAPTERS = {
   },
   prc: {
     id: 'prc_taiwan', title: '渡海', date: '1950 年 5 月',
+    place: { id: 'xiamen', name: '廈門', region: '福建', terrain: 'island' },
     base: 'island', theme: 'coast', city: 'taipei', spawn: { x: 20, y: 12 },
     objective: '到海邊指揮所找粟裕',
     npcs: [
@@ -5818,7 +5848,7 @@ const OUTFIT_DEFS = {
     tag: '隱藏服裝',
     hidden: true,
     price: null,
-    desc: '走遍七章、完成每一段支線，看盡人間冷暖之後，才有資格披上的顏色。',
+    desc: '走遍七章、完成每一段支線，看盡人間冷暖之後，才有資格披上的顏色。身後展開金陽霞光，祥雲與金輝星芒環繞，盡顯帝王氣象。',
     base: { h: '#2b1d10', s: '#f0c69c', e: '#2a211d', c: '#e3b93f', t: '#f7e3a1', p: '#a97c1d', o: '#5c3d0e' }
   },
   ultra: {
@@ -5913,30 +5943,25 @@ const BODY = [
   '..cccccccc..'
 ];
 
-/* 黃袍加身：金龍盤旋（v5 重構）
-   正 8 字盤旋：上半圈在主角上層、下半圈由主角壓在上層；
-   以俐落的深金描邊與緞帶龍身取代模糊光暈，讓遊戲比例下仍能清楚看見
-   金色龍身、鹿角、金鬃、長鬚、四爪、火焰尾鰭與唯一發光的紅眼。
-   全部金色系，不畫圓形光環；靜態模式（SETTINGS.motion === false）固定在 t = 0。 */
-const DRAGON_COLORS = {
-  outline: '#5b3004',
-  deep: '#7d4508',
-  shade: '#b26e0e',
-  body: '#f0ab22',
-  bright: '#ffd046',
-  light: '#ffe88a',
-  pale: '#fff6d4',
-  mane: '#ffbe2e',
-  maneLight: '#ffe27a',
-  horn: '#ffdf86',
-  hornLight: '#fff2c0',
-  eye: '#ff4324',
-  eyeCore: '#fff1b0',
-  mouth: '#4c1006',
-  tongue: '#e84c32',
-  claw: '#fff3c4'
+/* 黃袍加身：金陽華蓋（非龍金色特效）
+   以金陽放射光束、祥雲、古金錢與四芒星表現帝王金輝：
+   - behind 層先畫在主角身後：柔和金暈、金陽放射與兩側祥雲；
+   - front 層畫在主角身前：前景祥雲、古金錢與星芒；
+   全部金色系，不畫任何動物輪廓；靜態模式（SETTINGS.motion === false）
+   固定在 t = 0，胸前金珠脈動也固定為 0.78。 */
+const HUANGPAO_GOLD = {
+  outline: '#5b3204',
+  deep: '#8a5208',
+  shade: '#b97410',
+  body: '#f0b429',
+  bright: '#ffd24e',
+  light: '#ffe98f',
+  pale: '#fff7d6',
+  cloud: '#f4be3c',
+  cloudLight: '#ffeb9e',
+  coin: '#ffd25a'
 };
-const DRAGON_SPARKS = ['#fff0a8', '#ffd45a', '#ffbe3a', '#fff8dc'];
+const HUANGPAO_SPARKS = ['#fff3b0', '#ffd45a', '#ffc23c', '#fff9e0'];
 
 function drawStarGlint(g, cx, cy, r, color, alpha, glow) {
   g.save();
@@ -5959,721 +5984,205 @@ function drawStarGlint(g, cx, cy, r, color, alpha, glow) {
   g.restore();
 }
 
-/* 火焰狀毛束／尾鰭：葉形火焰，深金描邊＋內部亮面。 */
-function dragonFlame(g, bx, by, angle, len, width, curl, fill, light) {
-  const C = DRAGON_COLORS;
+/* 金陽放射：自角色背後展開的扇形金色光束，柔和發亮但不畫圓形光環。 */
+function drawGoldenSunburst(g, cx, cy, unit, time, alpha) {
+  const rays = 16;
   g.save();
-  g.translate(bx, by);
-  g.rotate(angle);
-  g.lineJoin = 'round';
-  g.beginPath();
-  g.moveTo(0, -width * 0.5);
-  g.bezierCurveTo(len * 0.26, -width * 0.98, len * 0.62, -width * 0.78 + curl, len, curl);
-  g.bezierCurveTo(len * 0.72, width * 0.3 + curl * 0.76, len * 0.32, width * 0.82, 0, width * 0.5);
-  g.closePath();
-  g.fillStyle = fill;
-  g.fill();
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.14;
-  g.stroke();
-  g.beginPath();
-  g.moveTo(len * 0.16, -width * 0.12);
-  g.quadraticCurveTo(len * 0.5, -width * 0.36 + curl * 0.42, len * 0.86, curl * 0.8);
-  g.quadraticCurveTo(len * 0.52, width * 0.06 + curl * 0.46, len * 0.16, -width * 0.12);
-  g.closePath();
-  g.fillStyle = light;
-  g.fill();
-  g.restore();
-}
-
-/* 圓頭線段：先描深金外框再上色，鹿角與短鬚共用。 */
-function dragonStroke(g, pathFn, width, fill, outline = 0.15) {
-  g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
-  if (outline > 0) {
-    g.strokeStyle = DRAGON_COLORS.outline;
-    g.lineWidth = width + outline * 2;
-    pathFn();
-    g.stroke();
-  }
-  g.strokeStyle = fill;
-  g.lineWidth = width;
-  pathFn();
-  g.stroke();
-  g.restore();
-}
-
-/* 尾鰭：三片金色火焰葉＋兩道細長尾絲。 */
-function drawDragonTail(g, x, y, rot, unit, time) {
-  const C = DRAGON_COLORS;
-  const sway = Math.sin(time * 3.1) * 0.24;
-  g.save();
-  g.translate(x, y);
-  g.rotate(rot);
-  g.scale(unit, unit);
-  g.lineJoin = 'round';
-  dragonFlame(g, 0.05, -0.3, 0.42, 2.45, 0.62, -0.2 + sway, C.mane, C.maneLight);
-  dragonFlame(g, 0.05, 0.3, -0.42, 2.3, 0.6, 0.2 - sway, C.bright, C.light);
-  dragonFlame(g, 0.1, 0, 0.0, 3.1, 0.82, sway * 0.6, C.bright, C.light);
-  g.lineCap = 'round';
-  const wisp = (dir) => {
+  g.translate(cx, cy);
+  g.rotate(time * 0.1);
+  for (let i = 0; i < rays; i++) {
+    const a = (i / rays) * Math.PI * 2;
+    const long = i % 2 === 0;
+    const inner = (long ? 4.6 : 4.1) * unit;
+    const outer = (long ? 18.2 : 15.0) * unit + Math.sin(time * 2.0 + i * 1.3) * 0.6 * unit;
+    const spread = long ? 0.085 : 0.055;
+    const ox = Math.cos(a) * outer;
+    const oy = Math.sin(a) * outer;
+    const ix = Math.cos(a) * inner;
+    const iy = Math.sin(a) * inner;
+    const ix1 = Math.cos(a - spread) * inner;
+    const iy1 = Math.sin(a - spread) * inner;
+    const ix2 = Math.cos(a + spread) * inner;
+    const iy2 = Math.sin(a + spread) * inner;
+    const grad = g.createLinearGradient(ix, iy, ox, oy);
+    grad.addColorStop(0, `rgba(255,240,170,${alpha * 0.88})`);
+    grad.addColorStop(0.5, `rgba(255,204,74,${alpha * 0.5})`);
+    grad.addColorStop(1, 'rgba(255,184,48,0)');
+    g.fillStyle = grad;
     g.beginPath();
-    g.moveTo(0.4, 0.12 * dir);
-    g.quadraticCurveTo(2.1, 0.9 * dir, 3.45 + sway * dir, 1.25 * dir + sway * 0.4);
-  };
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.24;
-  wisp(-1); g.stroke();
-  wisp(1); g.stroke();
-  g.strokeStyle = C.horn;
-  g.lineWidth = 0.12;
-  wisp(-1); g.stroke();
-  wisp(1); g.stroke();
-  g.restore();
-}
-
-/* 龍爪：上臂→前臂→三根彎爪＋後趾，肘後帶一束金色毛。 */
-function drawDragonLeg(g, x, y, ang, unit, time, phase) {
-  const C = DRAGON_COLORS;
-  const a = ang + Math.sin(time * 3.0 + phase) * 0.1;
-  const l1 = 1.4 * unit, l2 = 1.2 * unit;
-  const kx = x + Math.cos(a) * l1, ky = y + Math.sin(a) * l1;
-  const a2 = a + 0.95;
-  const wx = kx + Math.cos(a2) * l2, wy = ky + Math.sin(a2) * l2;
-  g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
-  /* 肘後毛束（先畫，讓手臂壓在上頭） */
-  g.save();
-  g.translate(kx, ky);
-  g.scale(unit, unit);
-  dragonFlame(g, 0, 0, a + 2.5, 1.1, 0.5, 0.08, C.mane, C.maneLight);
-  g.restore();
-  const legPath = () => {
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(kx, ky);
-    g.lineTo(wx, wy);
-  };
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.78 * unit + 0.44 * unit;
-  legPath(); g.stroke();
-  g.strokeStyle = C.bright;
-  g.lineWidth = 0.78 * unit;
-  legPath(); g.stroke();
-  g.strokeStyle = 'rgba(255,248,206,.62)';
-  g.lineWidth = 0.2 * unit;
-  g.beginPath();
-  g.moveTo(x + (kx - x) * 0.2, y + (ky - y) * 0.2);
-  g.lineTo(kx + (wx - kx) * 0.1, ky + (wy - ky) * 0.1);
-  g.stroke();
-  /* 三爪＋後趾 */
-  const claw = (ca, len, thick) => {
-    const tx = wx + Math.cos(ca) * len, ty = wy + Math.sin(ca) * len;
-    const mx = wx + Math.cos(ca + 0.35) * len * 0.55, my = wy + Math.sin(ca + 0.35) * len * 0.55;
-    const p = () => {
-      g.beginPath();
-      g.moveTo(wx, wy);
-      g.quadraticCurveTo(mx, my, tx, ty);
-    };
-    g.strokeStyle = C.outline;
-    g.lineWidth = thick + 0.3 * unit;
-    p(); g.stroke();
-    g.strokeStyle = C.claw;
-    g.lineWidth = thick;
-    p(); g.stroke();
-  };
-  claw(a2 - 0.5, 1.1 * unit, 0.26 * unit);
-  claw(a2 - 0.02, 1.32 * unit, 0.3 * unit);
-  claw(a2 + 0.48, 1.1 * unit, 0.26 * unit);
-  claw(a2 + Math.PI * 0.78, 0.82 * unit, 0.24 * unit);
-  g.restore();
-}
-
-/* 龍頭：以俐落剪影與粗細有致的線條構成，正向 +x（吻端在前）。 */
-function drawDragonHead(g, x, y, rot, unit, time) {
-  const C = DRAGON_COLORS;
-  g.save();
-  g.translate(x, y);
-  g.rotate(rot);
-  g.scale(unit, unit);
-  g.lineJoin = 'round';
-  g.lineCap = 'round';
-
-  const s1 = Math.sin(time * 3.0);
-  const s2 = Math.sin(time * 2.3 + 1.1);
-  const s3 = Math.sin(time * 2.7 + 2.2);
-
-  /* 1. 後層金鬃：五束火焰鬃毛向後飄動。 */
-  const mane = [
-    [-0.55, -1.72, Math.PI + 0.52, 2.5, 0.72, -0.28, s1],
-    [-1.02, -1.24, Math.PI + 0.26, 2.95, 0.82, -0.18, s2],
-    [-1.28, -0.5, Math.PI + 0.02, 3.2, 0.88, 0.0, s3],
-    [-1.22, 0.24, Math.PI - 0.24, 2.9, 0.82, 0.16, s1],
-    [-0.92, 0.84, Math.PI - 0.5, 2.4, 0.72, 0.26, s2]
-  ];
-  mane.forEach(([bx, by, ang, len, w, curl, sw], i) => {
-    dragonFlame(g, bx, by, ang + sw * 0.05, len, w, curl + sw * 0.11,
-      i % 2 ? C.bright : C.mane, i % 2 ? C.light : C.maneLight);
-  });
-
-  /* 2. 遠側鹿角（色調略深，位在頭顱後方）。 */
-  dragonStroke(g, () => {
-    g.beginPath();
-    g.moveTo(-0.05, -1.72);
-    g.bezierCurveTo(-0.6, -2.42, -1.5, -2.72, -2.62, -2.7 + s1 * 0.06);
-  }, 0.26, '#dba63c', 0.13);
-  dragonStroke(g, () => {
-    g.beginPath();
-    g.moveTo(-1.2, -2.55);
-    g.quadraticCurveTo(-1.52, -2.98, -1.46, -3.42 + s1 * 0.08);
-  }, 0.21, '#dba63c', 0.12);
-
-  /* 3. 口腔、舌頭。 */
-  g.beginPath();
-  g.moveTo(1.32, -0.2);
-  g.bezierCurveTo(2.4, -0.34, 3.6, -0.42, 4.66, -0.4);
-  g.bezierCurveTo(4.86, 0.12, 4.78, 0.72, 4.42, 1.08);
-  g.bezierCurveTo(3.4, 0.98, 2.25, 0.72, 1.26, 0.48);
-  g.closePath();
-  g.fillStyle = C.mouth;
-  g.fill();
-  g.save();
-  g.strokeStyle = '#7c1c0c';
-  g.lineWidth = 0.46;
-  g.beginPath();
-  g.moveTo(2.0, 0.3);
-  g.bezierCurveTo(2.9, 0.3, 3.7, 0.52, 4.16 + s1 * 0.04, 0.78 + s2 * 0.05);
-  g.stroke();
-  g.strokeStyle = C.tongue;
-  g.lineWidth = 0.26;
-  g.beginPath();
-  g.moveTo(2.0, 0.3);
-  g.bezierCurveTo(2.9, 0.3, 3.7, 0.52, 4.12 + s1 * 0.04, 0.76 + s2 * 0.05);
-  g.stroke();
-  g.strokeStyle = '#ff9b7d';
-  g.lineWidth = 0.07;
-  g.beginPath();
-  g.moveTo(2.2, 0.28);
-  g.bezierCurveTo(2.95, 0.3, 3.6, 0.47, 3.95, 0.63);
-  g.stroke();
-  g.restore();
-
-  /* 4. 下顎。 */
-  const jawPath = () => {
-    g.beginPath();
-    g.moveTo(1.22, 0.46);
-    g.bezierCurveTo(2.2, 0.56, 3.2, 0.68, 4.02, 0.82);
-    g.bezierCurveTo(4.3, 0.86, 4.48, 0.94, 4.5, 1.08);
-    g.bezierCurveTo(4.42, 1.38, 4.02, 1.56, 3.35, 1.64);
-    g.bezierCurveTo(2.52, 1.74, 1.6, 1.72, 0.88, 1.5);
-    g.bezierCurveTo(0.5, 1.36, 0.32, 1.12, 0.42, 0.9);
-    g.bezierCurveTo(0.6, 0.68, 0.9, 0.52, 1.22, 0.46);
+    g.moveTo(ix1, iy1);
+    g.lineTo(ox, oy);
+    g.lineTo(ix2, iy2);
     g.closePath();
-  };
-  const jawGrad = g.createLinearGradient(0.5, 0.4, 3.6, 1.7);
-  jawGrad.addColorStop(0, '#f6bd34');
-  jawGrad.addColorStop(0.55, '#e9a11c');
-  jawGrad.addColorStop(1, '#c47c0d');
-  g.fillStyle = jawGrad;
-  jawPath();
-  g.fill();
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.2;
-  g.stroke();
-  g.strokeStyle = 'rgba(255,244,190,.55)';
-  g.lineWidth = 0.14;
-  g.beginPath();
-  g.moveTo(1.3, 1.28);
-  g.bezierCurveTo(2.1, 1.48, 3.15, 1.48, 4.05, 1.28);
-  g.stroke();
-
-  /* 下巴金鬚（兩束，藏在頭顱下緣後方）。 */
-  dragonFlame(g, 1.72, 1.58, Math.PI - 0.34, 1.95, 0.56, -0.12 + s2 * 0.1, C.mane, C.maneLight);
-  dragonFlame(g, 2.66, 1.5, Math.PI - 0.58, 1.62, 0.48, -0.16 + s3 * 0.1, C.bright, C.light);
-
-  /* 牙齒。 */
-  const tooth = (bx, by, tx, ty, hw) => {
-    g.beginPath();
-    g.moveTo(bx - hw, by);
-    g.lineTo(tx, ty);
-    g.lineTo(bx + hw, by);
-    g.closePath();
-    g.fillStyle = C.pale;
     g.fill();
-    g.strokeStyle = C.deep;
-    g.lineWidth = 0.06;
-    g.stroke();
-  };
-  tooth(3.86, 0.9, 3.9, 0.26, 0.2);
-  tooth(3.04, 0.8, 3.06, 0.3, 0.17);
-  tooth(2.3, 0.68, 2.3, 0.34, 0.13);
+  }
+  g.restore();
+}
 
-  /* 5. 上顎與頭顱：渾圓鼻球、長吻、厚實臉頰。 */
-  const headPath = () => {
+/* 祥雲：圓潤雲朵與捲雲紋，全部金色系；size 是縮放基準。 */
+function drawGoldenCloud(g, x, y, size, alpha, time, flip, bright) {
+  const C = HUANGPAO_GOLD;
+  const s = size;
+  g.save();
+  g.translate(x, y);
+  g.scale(flip ? -1 : 1, 1);
+  g.globalAlpha = alpha;
+  const lobes = [
+    [-0.82, 0.16, 0.4],
+    [-0.34, -0.1, 0.56],
+    [0.24, -0.16, 0.48],
+    [0.74, 0.12, 0.38]
+  ];
+  const base = [0, 0.31, 1.08, 0.28];
+  const pad = 0.16 * s;
+  const paint = (fill, expand) => {
+    g.fillStyle = fill;
+    lobes.forEach(([lx, ly, lr]) => {
+      g.beginPath();
+      g.arc(lx * s, ly * s, lr * s + expand, 0, Math.PI * 2);
+      g.fill();
+    });
     g.beginPath();
-    g.moveTo(-1.42, 0.5);
-    g.bezierCurveTo(-1.72, -0.15, -1.72, -1.05, -1.2, -1.58);
-    g.bezierCurveTo(-0.72, -2.02, 0.12, -2.18, 0.85, -2.04);
-    g.bezierCurveTo(1.35, -1.95, 1.75, -1.76, 2.3, -1.66);
-    g.bezierCurveTo(2.95, -1.55, 3.65, -1.5, 4.28, -1.44);
-    g.bezierCurveTo(4.72, -1.4, 5.06, -1.22, 5.18, -0.9);
-    g.bezierCurveTo(5.27, -0.64, 5.08, -0.42, 4.72, -0.38);
-    g.bezierCurveTo(4.2, -0.33, 3.6, -0.46, 3.0, -0.44);
-    g.bezierCurveTo(2.4, -0.42, 1.92, -0.34, 1.62, -0.16);
-    g.bezierCurveTo(1.34, 0.04, 1.04, 0.3, 0.62, 0.5);
-    g.bezierCurveTo(0.22, 0.72, -0.42, 0.86, -0.95, 0.8);
-    g.bezierCurveTo(-1.18, 0.76, -1.35, 0.66, -1.42, 0.5);
-    g.closePath();
+    g.ellipse(base[0] * s, base[1] * s, base[2] * s + expand, base[3] * s + expand, 0, 0, Math.PI * 2);
+    g.fill();
   };
-  const headGrad = g.createLinearGradient(0.4, -2.2, 0.8, 1.2);
-  headGrad.addColorStop(0, '#ffe884');
-  headGrad.addColorStop(0.38, '#ffd044');
-  headGrad.addColorStop(0.75, '#eea520');
-  headGrad.addColorStop(1, '#d58c12');
-  g.fillStyle = headGrad;
-  headPath();
+  paint(C.outline, pad);
+  paint(bright ? C.cloud : C.body, 0);
+  if (bright) {
+    g.fillStyle = C.cloud;
+    g.beginPath();
+    g.ellipse(0, 0.34 * s, 0.95 * s, 0.18 * s, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  /* 雲朵受光面 */
+  g.fillStyle = bright ? C.light : C.cloudLight;
+  g.globalAlpha = alpha * 0.78;
+  g.beginPath();
+  g.arc(-0.4 * s, -0.18 * s, 0.22 * s, 0, Math.PI * 2);
   g.fill();
+  g.beginPath();
+  g.arc(0.24 * s, -0.27 * s, 0.15 * s, 0, Math.PI * 2);
+  g.fill();
+  /* 捲雲紋：外圈與內圈各一道細弧 */
+  g.globalAlpha = alpha * 0.86;
   g.strokeStyle = C.outline;
-  g.lineWidth = 0.22;
-  g.stroke();
-
-  /* 6. 頭顱內光影、臉頰捲雲紋與額上鱗紋。 */
-  g.save();
-  headPath();
-  g.clip();
-  g.strokeStyle = 'rgba(255,250,214,.62)';
-  g.lineWidth = 0.42;
+  g.lineWidth = Math.max(0.65, 0.12 * s);
+  g.lineCap = 'round';
+  const rot = Math.sin(time * 0.9) * 0.12;
   g.beginPath();
-  g.moveTo(-1.0, -1.45);
-  g.bezierCurveTo(-0.4, -1.88, 0.35, -1.98, 1.0, -1.82);
-  g.bezierCurveTo(1.6, -1.7, 2.1, -1.55, 2.75, -1.48);
-  g.stroke();
-  g.strokeStyle = 'rgba(122,64,6,.4)';
-  g.lineWidth = 0.5;
-  g.beginPath();
-  g.moveTo(-1.0, 0.86);
-  g.bezierCurveTo(0.0, 0.8, 0.9, 0.2, 1.7, -0.1);
-  g.bezierCurveTo(2.7, -0.34, 3.8, -0.24, 4.7, -0.28);
-  g.stroke();
-  g.strokeStyle = 'rgba(122,64,6,.45)';
-  g.lineWidth = 0.14;
-  g.beginPath();
-  g.arc(0.12, -0.5, 0.52, Math.PI * 0.55, Math.PI * 1.85);
+  g.arc(-0.34 * s, -0.08 * s, 0.31 * s, Math.PI * 0.18 + rot, Math.PI * 1.38 + rot);
   g.stroke();
   g.beginPath();
-  g.arc(0.12, -0.5, 0.28, Math.PI * 1.05, Math.PI * 2.3);
-  g.stroke();
-  g.strokeStyle = 'rgba(255,244,194,.5)';
-  g.lineWidth = 0.1;
-  g.beginPath();
-  g.arc(0.12, -0.5, 0.52, Math.PI * 0.95, Math.PI * 1.5);
-  g.stroke();
-  const scaleArc = (sx, sy, rr, a0, a1) => {
-    g.beginPath();
-    g.arc(sx, sy, rr, a0, a1);
-    g.stroke();
-  };
-  g.strokeStyle = 'rgba(122,64,6,.34)';
-  g.lineWidth = 0.13;
-  scaleArc(-0.55, -1.25, 0.4, 0.35, 2.5);
-  scaleArc(-0.9, -0.85, 0.34, 0.25, 2.3);
-  scaleArc(2.2, -1.06, 0.34, 0.3, 2.4);
-  scaleArc(3.0, -0.95, 0.3, 0.25, 2.3);
-  g.restore();
-
-  /* 上排利齒。 */
-  tooth(4.4, -0.4, 4.32, 0.16, 0.22);
-  tooth(3.56, -0.45, 3.54, 0.04, 0.17);
-  tooth(2.76, -0.45, 2.76, -0.04, 0.14);
-
-  /* 7. 鼻球與鼻孔。 */
-  g.save();
-  g.fillStyle = 'rgba(124,64,6,.32)';
-  g.beginPath();
-  g.ellipse(4.72, -0.94, 0.36, 0.27, -0.35, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = '#4d2304';
-  g.beginPath();
-  g.ellipse(4.68, -0.93, 0.26, 0.19, -0.4, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = 'rgba(255,246,206,.85)';
-  g.lineWidth = 0.11;
-  g.beginPath();
-  g.arc(4.72, -0.93, 0.18, 0.5, 5.0);
-  g.stroke();
-  g.fillStyle = 'rgba(255,250,224,.72)';
-  g.beginPath();
-  g.ellipse(4.18, -1.36, 0.34, 0.13, -0.22, 0, Math.PI * 2);
-  g.fill();
-  g.restore();
-
-  /* 8. 眉骨與發光紅眼（全龍唯一的非金色系，瞳孔金亮）。 */
-  g.strokeStyle = C.deep;
-  g.lineWidth = 0.5;
-  g.beginPath();
-  g.moveTo(0.72, -1.76);
-  g.quadraticCurveTo(1.45, -2.02, 2.25, -1.62);
+  g.arc(-0.36 * s, -0.05 * s, 0.14 * s, Math.PI * 0.95 + rot, Math.PI * 2.05 + rot);
   g.stroke();
   g.strokeStyle = C.light;
-  g.lineWidth = 0.2;
+  g.lineWidth = Math.max(0.5, 0.07 * s);
   g.beginPath();
-  g.moveTo(0.8, -1.76);
-  g.quadraticCurveTo(1.46, -1.98, 2.18, -1.63);
+  g.arc(0.74 * s, 0.08 * s, 0.2 * s, Math.PI * 0.15, Math.PI * 1.1);
   g.stroke();
-
-  g.save();
-  g.translate(1.62, -1.1);
-  g.rotate(0.08);
-  const eyeShape = () => {
-    g.beginPath();
-    g.moveTo(-0.7, 0.04);
-    g.bezierCurveTo(-0.3, -0.5, 0.36, -0.52, 0.78, -0.06);
-    g.bezierCurveTo(0.38, 0.38, -0.28, 0.36, -0.7, 0.04);
-    g.closePath();
-  };
-  g.fillStyle = '#3a1003';
-  eyeShape();
-  g.fill();
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.16;
-  eyeShape();
-  g.stroke();
-  g.save();
-  eyeShape();
-  g.clip();
-  g.shadowColor = 'rgba(255,58,28,.95)';
-  g.shadowBlur = Math.max(4, Math.min(8, unit * 1.8));
-  const eyeGrad = g.createRadialGradient(0.06, -0.02, 0.04, 0.06, -0.02, 0.44);
-  eyeGrad.addColorStop(0, '#ffd27a');
-  eyeGrad.addColorStop(0.3, '#ff6a32');
-  eyeGrad.addColorStop(0.72, '#ee2710');
-  eyeGrad.addColorStop(1, '#a80f06');
-  g.fillStyle = eyeGrad;
-  g.beginPath();
-  g.arc(0.06, -0.02, 0.44, 0, Math.PI * 2);
-  g.fill();
-  g.shadowBlur = 0;
-  g.fillStyle = '#2a0904';
-  g.beginPath();
-  g.ellipse(0.08, -0.02, 0.1, 0.31, 0, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = C.eyeCore;
-  g.beginPath();
-  g.arc(0.28, -0.18, 0.1, 0, Math.PI * 2);
-  g.fill();
-  g.beginPath();
-  g.arc(0.0, -0.22, 0.045, 0, Math.PI * 2);
-  g.fill();
-  g.restore();
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.17;
-  g.beginPath();
-  g.moveTo(-0.7, 0.04);
-  g.bezierCurveTo(-0.3, -0.5, 0.36, -0.52, 0.78, -0.06);
-  g.stroke();
-  g.beginPath();
-  g.moveTo(-0.68, 0.05);
-  g.quadraticCurveTo(-0.98, 0.06, -1.2, -0.08);
-  g.stroke();
-  g.restore();
-
-  /* 9. 近側鹿角：角座＋向後彎掃的主角與兩道分岔。 */
-  g.fillStyle = C.horn;
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.18;
-  g.beginPath();
-  g.arc(0.62, -1.86, 0.34, 0, Math.PI * 2);
-  g.fill();
-  g.stroke();
-  dragonStroke(g, () => {
-    g.beginPath();
-    g.moveTo(0.62, -1.86);
-    g.bezierCurveTo(0.1, -2.55, -0.85, -2.95, -2.35 + s1 * 0.05, -3.25);
-  }, 0.32, C.horn, 0.15);
-  dragonStroke(g, () => {
-    g.beginPath();
-    g.moveTo(-0.58, -2.68);
-    g.bezierCurveTo(-0.82, -3.18, -0.86, -3.55, -0.72, -3.98 + s1 * 0.1);
-  }, 0.26, C.horn, 0.14);
-  dragonStroke(g, () => {
-    g.beginPath();
-    g.moveTo(-1.58, -3.04);
-    g.bezierCurveTo(-1.98, -3.36, -2.2, -3.72, -2.22 + s2 * 0.06, -4.12 + s1 * 0.06);
-  }, 0.24, C.horn, 0.13);
-  g.strokeStyle = 'rgba(255,250,228,.7)';
-  g.lineWidth = 0.09;
-  g.beginPath();
-  g.moveTo(0.4, -2.06);
-  g.bezierCurveTo(-0.08, -2.58, -0.9, -2.94, -2.05, -3.17);
-  g.stroke();
-
-  /* 10. 長鬚：鼻端兩條主長鬚（向前拋出再回捲）＋兩條短鬚。 */
-  const w1 = s1 * 0.22, w2 = s2 * 0.26;
-  const whisker = (sx, sy, c1x, c1y, c2x, c2y, ex, ey, baseW) => {
-    const p = () => {
-      g.beginPath();
-      g.moveTo(sx, sy);
-      g.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey);
-    };
-    g.strokeStyle = C.outline;
-    g.lineWidth = baseW + 0.26;
-    p(); g.stroke();
-    g.strokeStyle = C.horn;
-    g.lineWidth = baseW;
-    p(); g.stroke();
-    g.strokeStyle = 'rgba(255,250,230,.75)';
-    g.lineWidth = Math.max(0.05, baseW * 0.34);
-    p(); g.stroke();
-  };
-  whisker(4.34, -0.52, 5.5, -0.74, 6.36, -1.62, 5.42 + w1, -2.62 + w2, 0.25);
-  whisker(4.26, -0.28, 5.55, -0.06, 6.38, 0.82, 5.5 - w1, 1.86 + w2, 0.23);
-  whisker(4.3, -0.76, 4.86, -1.0, 5.26, -0.86, 5.4 + w1 * 0.5, -0.5 + w2 * 0.5, 0.16);
-  whisker(4.55, -0.36, 5.0, -0.2, 5.28, 0.12, 5.22 - w1 * 0.5, 0.5 + w2 * 0.5, 0.15);
-
   g.restore();
 }
 
-function drawHuangpaoDragon(g, cx, cy, scale, t, reach = 1, layer = 'all') {
-  const C = DRAGON_COLORS;
+/* 古金錢：外圓內方，金色高光與深金描邊。 */
+function drawGoldCoin(g, x, y, r, rot, alpha, shine) {
+  const C = HUANGPAO_GOLD;
+  g.save();
+  g.translate(x, y);
+  g.rotate(rot);
+  g.globalAlpha = alpha;
+  g.fillStyle = C.outline;
+  g.beginPath();
+  g.arc(0, 0, r + Math.max(0.55, r * 0.13), 0, Math.PI * 2);
+  g.fill();
+  const grad = g.createLinearGradient(-r, -r, r, r);
+  grad.addColorStop(0, '#fff2ad');
+  grad.addColorStop(0.45, C.coin);
+  grad.addColorStop(1, '#d99a1c');
+  g.fillStyle = grad;
+  g.beginPath();
+  g.arc(0, 0, r, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = 'rgba(111,64,4,.62)';
+  g.lineWidth = Math.max(0.5, r * 0.14);
+  g.beginPath();
+  g.arc(0, 0, r * 0.68, 0, Math.PI * 2);
+  g.stroke();
+  const hole = r * 0.32;
+  g.fillStyle = C.outline;
+  g.fillRect(-hole, -hole, hole * 2, hole * 2);
+  g.strokeStyle = `rgba(255,250,220,${0.45 + 0.35 * shine})`;
+  g.lineWidth = Math.max(0.5, r * 0.16);
+  g.beginPath();
+  g.arc(0, 0, r * 0.86, Math.PI * 1.05, Math.PI * 1.55);
+  g.stroke();
+  g.restore();
+}
+
+function drawHuangpaoAura(g, cx, cy, scale, t, reach = 1, layer = 'all') {
   const calm = SETTINGS && SETTINGS.motion === false;
   const time = calm ? 0 : t;
-  const unit = scale * reach;
-  const A = 13.4 * unit;
-  const B = 13.4 * unit;
-  /* 正 8 字交會點放在主角胸腹之間：上半圈越過頭頂兩側，不遮住臉。 */
-  const midY = cy + 2.6 * unit;
-  const TAU = Math.PI * 2;
-  const SAMPLES = 260;
-  const segs = 120;
-  const spacing = 0.65 * unit;
-
-  const curveX = u => cx + A * Math.sin(2 * u);
-  const curveY = u => midY + B * Math.sin(u);
-
-  const loop = [];
-  const cum = new Float32Array(SAMPLES + 1);
-  for (let i = 0; i <= SAMPLES; i++) {
-    const u = (i / SAMPLES) * TAU;
-    loop.push({ x: curveX(u), y: curveY(u) });
-    if (i > 0) {
-      const dx = loop[i].x - loop[i - 1].x;
-      const dy = loop[i].y - loop[i - 1].y;
-      cum[i] = cum[i - 1] + Math.hypot(dx, dy);
-    }
-  }
-  const loopLen = cum[SAMPLES];
-  const arcAtU = u => {
-    const uu = ((u % TAU) + TAU) % TAU;
-    const f = (uu / TAU) * SAMPLES;
-    const i = Math.min(SAMPLES - 1, Math.floor(f));
-    return cum[i] + (cum[i + 1] - cum[i]) * (f - i);
-  };
-  const pointAtArc = s => {
-    const dist = ((s % loopLen) + loopLen) % loopLen;
-    let lo = 0, hi = SAMPLES;
-    while (lo + 1 < hi) {
-      const mid = (lo + hi) >> 1;
-      if (cum[mid] <= dist) lo = mid;
-      else hi = mid;
-    }
-    const segLen = Math.max(1e-6, cum[hi] - cum[lo]);
-    const k = (dist - cum[lo]) / segLen;
-    const p0 = loop[lo], p1 = loop[hi];
-    const dx = p1.x - p0.x, dy = p1.y - p0.y;
-    const len = Math.max(1e-6, Math.hypot(dx, dy));
-    return { x: p0.x + dx * k, y: p0.y + dy * k, tx: dx / len, ty: dy / len };
-  };
-
-  /* 起點放在左上側：靜態時龍頭在主角左上方俯視，上下兩圈完整入鏡。 */
-  const headU = 5.82 + time * 1.05;
-  const headArc = arcAtU(headU);
-  const body = [];
-  for (let i = 0; i <= segs; i++) {
-    const k = i / segs;
-    const p = pointAtArc(headArc - i * spacing);
-    const wob = Math.sin(time * 2.6 - i * 0.24) * 0.22 * unit * (0.2 + 0.8 * k);
-    body.push({
-      x: p.x - p.ty * wob,
-      y: p.y + p.tx * wob,
-      tx: p.tx,
-      ty: p.ty,
-      r: unit * (0.16 + 1.26 * Math.pow(1 - k, 0.72) * (0.92 + 0.08 * Math.sin(k * Math.PI)))
-    });
-  }
-
-  const outerNormal = (p, tx, ty) => {
-    const lobeY = midY + (p.y >= midY ? 0.6 : -0.6) * B;
-    const nx = p.x - cx, ny = p.y - lobeY;
-    const side = nx * -ty + ny * tx >= 0 ? 1 : -1;
-    return { x: -ty * side, y: tx * side };
-  };
-
+  const unit = scale * Math.max(0.5, Number(reach) || 1);
+  const showBehind = layer === 'behind' || layer === 'all';
+  const showFront = layer === 'front' || layer === 'all';
+  const pulse = 0.5 + 0.5 * Math.sin(time * 2.2);
   g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
 
-  /* 深度分層：上半圈（頭頂側）在主角上層，下半圈（腳邊側）由主角壓在上層。 */
-  if (layer === 'front' || layer === 'behind') {
+  if (showBehind) {
+    /* 1. 身後柔和金暈。 */
+    const glow = g.createRadialGradient(cx, cy - 1.4 * unit, 1.5 * unit, cx, cy - 1.0 * unit, 15.5 * unit);
+    glow.addColorStop(0, `rgba(255,214,98,${0.2 + 0.05 * pulse})`);
+    glow.addColorStop(0.55, 'rgba(255,190,64,0.10)');
+    glow.addColorStop(1, 'rgba(255,178,48,0)');
+    g.fillStyle = glow;
     g.beginPath();
-    if (layer === 'front') {
-      /* 上半圈畫在主角上層；挖掉主角輪廓，讓龍身從肩側沒入主角身後，
-         避免金帶橫切過臉部與胸口。使用有限座標，避免巨型 clip 在瀏覽器精度失真。 */
-      g.rect(cx - 24 * unit, midY - 42 * unit, 48 * unit, 42 * unit);
-      g.rect(cx - 6.6 * unit, cy - 1.8 * unit, 13.2 * unit, 11.4 * unit);
-      g.clip('evenodd');
-    } else {
-      g.rect(cx - 24 * unit, midY, 48 * unit, 42 * unit);
-      g.clip();
-    }
-  }
-
-  /* 1. 尾鰭。 */
-  const tailB = body[segs];
-  drawDragonTail(g, tailB.x, tailB.y, Math.atan2(-tailB.ty, -tailB.tx), unit, time);
-
-  /* 2. 背鰭：沿著龍身外側排列、略向後掠。 */
-  for (let i = 4; i <= segs - 5; i += 6) {
-    const b = body[i];
-    const k = i / segs;
-    const n = outerNormal(b, b.tx, b.ty);
-    const h = (0.92 - 0.34 * k) * unit;
-    const base = b.r * 0.84;
-    const bx = b.x + n.x * base, by = b.y + n.y * base;
-    const half = Math.max(0.3 * unit, b.r * 0.32);
-    const tipX = bx + n.x * h - b.tx * h * 0.6;
-    const tipY = by + n.y * h - b.ty * h * 0.6;
-    g.beginPath();
-    g.moveTo(bx + b.tx * half, by + b.ty * half);
-    g.quadraticCurveTo(bx + n.x * h * 0.5 + b.tx * half * 0.5, by + n.y * h * 0.5 + b.ty * half * 0.5, tipX, tipY);
-    g.lineTo(bx - b.tx * half, by - b.ty * half);
-    g.closePath();
-    g.fillStyle = i % 12 === 4 ? C.bright : C.mane;
+    g.arc(cx, cy - 1.0 * unit, 15.5 * unit, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = C.outline;
-    g.lineWidth = 0.13 * unit;
-    g.stroke();
+
+    /* 2. 金陽放射光束。 */
+    drawGoldenSunburst(g, cx, cy - 0.6 * unit, unit, time, 0.72 + 0.1 * pulse);
+
+    /* 3. 身後祥雲：左右各一朵，緩緩浮動。 */
+    const d1 = Math.sin(time * 0.85 + 0.4) * 0.5 * unit;
+    const d2 = Math.sin(time * 0.95 + 2.1) * 0.5 * unit;
+    drawGoldenCloud(g, cx - 10.9 * unit + d1, cy + 5.7 * unit, unit * 2.35, 0.95, time, false, false);
+    drawGoldenCloud(g, cx + 10.9 * unit - d2, cy + 4.7 * unit, unit * 2.25, 0.95, time + 0.7, true, false);
   }
 
-  /* 3. 四爪：根部位在龍身下層，向主角身邊探出並張爪。 */
-  [54, 68, 88, 100].forEach((idx, n) => {
-    const b = body[idx];
-    let dx = (cx - b.x) * 0.5;
-    let dy = (midY + 2.4 * unit - b.y) * 0.3 + 1.5 * unit;
-    const len = Math.hypot(dx, dy) || 1;
-    dx /= len;
-    dy /= len;
-    drawDragonLeg(g, b.x, b.y, Math.atan2(dy, dx), unit * 0.84, time, n * 1.5 + 0.4);
-  });
+  if (showFront) {
+    /* 4. 前景祥雲：托在腳邊兩側，展現主角在前、祥雲在後的前後層次。 */
+    const d3 = Math.sin(time * 0.8 + 1.2) * 0.45 * unit;
+    const d4 = Math.sin(time * 0.9 + 3.4) * 0.4 * unit;
+    drawGoldenCloud(g, cx - 6.8 * unit - d3, cy + 8.4 * unit, unit * 2.05, 0.98, time + 1.5, false, true);
+    drawGoldenCloud(g, cx + 7.1 * unit + d4, cy + 8.2 * unit, unit * 1.9, 0.98, time + 2.4, true, true);
 
-  /* 4. 龍身輪廓：深金描邊＋飽滿緞帶。 */
-  const left = [], right = [];
-  for (let i = 0; i <= segs; i++) {
-    const b = body[i];
-    const nx = -b.ty, ny = b.tx;
-    left.push([b.x + nx * b.r, b.y + ny * b.r]);
-    right.push([b.x - nx * b.r, b.y - ny * b.r]);
-  }
-  const bodyPath = () => {
-    g.beginPath();
-    g.moveTo(left[0][0], left[0][1]);
-    for (let i = 1; i <= segs; i++) g.lineTo(left[i][0], left[i][1]);
-    g.quadraticCurveTo(tailB.x - tailB.tx * tailB.r * 1.6, tailB.y - tailB.ty * tailB.r * 1.6, right[segs][0], right[segs][1]);
-    for (let i = segs - 1; i >= 0; i--) g.lineTo(right[i][0], right[i][1]);
-    g.closePath();
-  };
-  const bodyGrad = g.createLinearGradient(cx - A, midY - B, cx + A, midY + B);
-  bodyGrad.addColorStop(0, '#ffe680');
-  bodyGrad.addColorStop(0.25, '#ffd044');
-  bodyGrad.addColorStop(0.5, '#f3ae24');
-  bodyGrad.addColorStop(0.75, '#dd9216');
-  bodyGrad.addColorStop(1, '#c9800e');
-  bodyPath();
-  g.fillStyle = bodyGrad;
-  g.fill();
-  g.strokeStyle = C.outline;
-  g.lineWidth = 0.32 * unit;
-  g.stroke();
-
-  /* 5. 龍身內側暗面、外側亮面（以漸細緞帶呈現，不靠模糊光暈）。 */
-  const outerA = [], outerB = [], innerA = [], innerB = [];
-  for (let i = 0; i <= segs; i++) {
-    const b = body[i];
-    const n = outerNormal(b, b.tx, b.ty);
-    outerA.push([b.x + n.x * b.r * 0.72, b.y + n.y * b.r * 0.72]);
-    outerB.push([b.x + n.x * b.r * 0.2, b.y + n.y * b.r * 0.2]);
-    innerA.push([b.x - n.x * b.r * 0.86, b.y - n.y * b.r * 0.86]);
-    innerB.push([b.x - n.x * b.r * 0.3, b.y - n.y * b.r * 0.3]);
-  }
-  const ribbon = (a, b2) => {
-    g.beginPath();
-    g.moveTo(a[0][0], a[0][1]);
-    for (let i = 1; i <= segs; i++) g.lineTo(a[i][0], a[i][1]);
-    for (let i = segs; i >= 0; i--) g.lineTo(b2[i][0], b2[i][1]);
-    g.closePath();
-  };
-  ribbon(innerA, innerB);
-  g.fillStyle = 'rgba(118,62,6,.22)';
-  g.fill();
-  ribbon(outerA, outerB);
-  g.fillStyle = 'rgba(255,246,194,.58)';
-  g.fill();
-
-  /* 6. 金色鱗紋：沿龍身排列的雙排細鱗弧。 */
-  for (let i = 2; i < segs - 1; i += 3) {
-    const b = body[i];
-    const R = b.r;
-    if (R < 0.36 * unit) continue;
-    const nx = -b.ty, ny = b.tx;
-    const ang = Math.atan2(b.ty, b.tx);
-    for (let row = -1; row <= 1; row += 2) {
-      const off = row * R * 0.4;
-      const sx = b.x + nx * off + b.tx * R * 0.08;
-      const sy = b.y + ny * off + b.ty * R * 0.08;
-      g.save();
-      g.translate(sx, sy);
-      g.rotate(ang);
-      g.strokeStyle = 'rgba(112,58,6,.5)';
-      g.lineWidth = Math.max(0.07 * unit, 0.5);
-      g.beginPath();
-      g.arc(0, 0, R * 0.4, Math.PI * 0.14, Math.PI * 0.86);
-      g.stroke();
-      g.strokeStyle = 'rgba(255,244,190,.42)';
-      g.lineWidth = Math.max(0.06 * unit, 0.4);
-      g.beginPath();
-      g.arc(0, R * 0.07, R * 0.4, Math.PI * 0.2, Math.PI * 0.8);
-      g.stroke();
-      g.restore();
-    }
-  }
-
-  /* 7. 龍頭：略微放大比例、前移到龍身最前端，讓五官在遊戲比例下仍可辨識。 */
-  const head = body[0];
-  const hAng = Math.atan2(head.ty, head.tx);
-  g.save();
-  g.translate(head.x + head.tx * 1.05 * unit, head.y + head.ty * 1.05 * unit);
-  g.rotate(hAng);
-  g.scale(0.88, 0.88);
-  drawDragonHead(g, 0, 0, 0, unit, time);
-  g.restore();
-  g.restore();
-
-  /* 周邊金色四芒星：只畫一次，不用模糊光圈。 */
-  if (layer === 'front' || layer === 'all') {
-    const glints = [
-      [-11.4, -8.6, 1.45, 0.2],
-      [10.2, -9.6, 1.25, 1.5],
-      [12.4, 7.4, 1.35, 2.6],
-      [-11.8, 8.2, 1.2, 3.8],
-      [0.6, -14.2, 1.05, 5.0]
+    /* 5. 古金錢在前景環繞，帶有金色流光。 */
+    const coins = [
+      [-7.9, 2.6, 1.5, 0.35, 0.0],
+      [7.9, -3.1, 1.45, -0.5, 1.6],
+      [9.9, 4.4, 1.3, 0.9, 3.0],
+      [-9.6, -5.2, 1.3, -0.2, 4.2]
     ];
-    glints.forEach(([ox, oy, r, ph], idx) => {
+    coins.forEach(([ox, oy, r, rot, ph]) => {
+      const bobY = Math.sin(time * 2.1 + ph) * 0.55 * unit;
+      const swayX = Math.cos(time * 1.4 + ph) * 0.35 * unit;
+      const shine = 0.5 + 0.5 * Math.sin(time * 3.0 + ph);
+      drawGoldCoin(g, cx + ox * unit + swayX, cy + oy * unit + bobY, r * unit,
+        rot + (calm ? 0 : Math.sin(time * 1.2 + ph) * 0.22), 0.94, shine);
+    });
+
+    /* 6. 金色四芒星：只畫星芒，不用模糊光圈。 */
+    const stars = [
+      [-10.6, -7.9, 1.2, 0.2], [9.6, -8.6, 1.05, 1.7],
+      [11.5, -1.0, 0.95, 2.8], [-11.4, -0.6, 0.95, 4.0],
+      [-3.8, -11.0, 0.85, 5.2], [3.4, 10.7, 0.8, 0.9]
+    ];
+    stars.forEach(([ox, oy, r, ph], idx) => {
       const tw = calm ? 0.72 : 0.5 + 0.5 * Math.sin(time * 3.6 + ph);
-      drawStarGlint(g, cx + ox * unit, midY + oy * unit, (0.62 + 0.42 * tw) * r * unit,
-        DRAGON_SPARKS[(idx + 1) % DRAGON_SPARKS.length], 0.52 + 0.36 * tw, Math.max(3, 2.2 * unit));
+      drawStarGlint(g, cx + ox * unit, cy + oy * unit, (0.62 + 0.42 * tw) * r * unit,
+        HUANGPAO_SPARKS[(idx + 1) % HUANGPAO_SPARKS.length], 0.55 + 0.34 * tw, Math.max(3, 2.2 * unit));
     });
   }
+  g.restore();
 }
 
 function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = null, fxReach = 1) {
@@ -6701,8 +6210,8 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
   g.ellipse(px + 6 * scale, Math.round(y) + 16 * scale, 5.2 * scale, 2.1 * scale, 0, 0, Math.PI * 2);
   g.fill();
 
-  /* 黃袍金龍的下半圈先畫在主角下層，讓龍從主角身後穿過。 */
-  if (styleId === 'huangpao') drawHuangpaoDragon(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'behind');
+  /* 黃袍加身的金陽背光與祥雲先畫在主角下層，讓光輝從主角身後透出。 */
+  if (styleId === 'huangpao') drawHuangpaoAura(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'behind');
 
   /* 將官大氅與黃袍的披風會依面向改變形狀：正面左右垂墜、背面整片覆蓋、側面隨風向後飄。 */
   const capeStyle = styleId === 'officer' || styleId === 'huangpao';
@@ -6901,7 +6410,7 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillRect(px + 10 * scale, py + 9 * scale, 1 * scale, 3 * scale);
     g.restore();
     if (styleId === 'huangpao' && dir !== 'up') {
-      /* 胸前金色龍珠微光：只留金色，呼應身旁盤旋的金龍。 */
+      /* 胸前金珠微光：只留金色，呼應身旁的金陽華蓋特效。 */
       const pearlPulse = (SETTINGS && SETTINGS.motion === false) ? 0.78 : 0.78 + 0.22 * Math.sin(t * 4.2);
       drawStarGlint(g, px + 6 * scale, py + 10 * scale, 2.25 * scale, '#ffe9a6', pearlPulse, 7 * scale);
     }
@@ -6950,8 +6459,8 @@ function drawSprite(g, x, y, palName, dir, moving, t, scale = 1, styleOrCrown = 
     g.fillRect(px + 2 * scale, py + 7 * scale, 8 * scale, scale);
   }
 
-  /* 黃袍加身的金龍上半圈最後才畫，會壓在主角上層；下半圈已先畫在主角身後。 */
-  if (styleId === 'huangpao') drawHuangpaoDragon(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'front');
+  /* 黃袍加身的古金錢、前景祥雲與星芒最後才畫，會壓在主角上層；背光已先畫在主角身後。 */
+  if (styleId === 'huangpao') drawHuangpaoAura(g, px + 6 * scale, py + 8 * scale, scale, t, fxReach, 'front');
 
   g.restore();
 }
@@ -7270,16 +6779,22 @@ function collides(scene, px, py) {
   return pts.some(([x, y]) => solidAt(scene, Math.floor(x / TILE), Math.floor(y / TILE)));
 }
 
-function loadScene({ base, theme, npcs, spawn, name, chapterId, city }) {
+function loadScene({ base, theme, npcs, spawn, name, chapterId, city, place }) {
   const def = SCENES[base];
   const rows = def.rows.map(r => r.padEnd(def.w, '.'));
   /* 劇情小地圖依所在城市的真實地形與地區自動套用視覺；
-     序章等沒有城市資料的場景才由場景型態推定（村莊→平原、河岸→河川、海島→海島）。 */
-  const geo = city ? cityGeo(city) : null;
+     序章等沒有城市資料的場景才由場景型態推定（村莊→平原、河岸→河川、海島→海島）。
+     台灣隱藏章節可帶入 place 指定史實地點（金門／廈門），不沿用戰略圖上的台北。 */
+  const geo = place ? {
+    id: place.id || city || base,
+    name: place.name || name || def.name,
+    region: place.region || '',
+    terrain: terrainBase(place)
+  } : (city ? cityGeo(city) : null);
   const baseTerrain = base === 'city' ? 'city' : base === 'river' ? 'river' : base === 'island' ? 'island' : 'plain';
   const terrain = geo ? terrainBase(geo) : baseTerrain;
   const scene = {
-    base, theme, name: name || def.name,
+    base, theme, name: (place && place.name) || name || def.name,
     cityId: geo ? geo.id : null,
     cityName: geo ? geo.name : (name || def.name),
     region: geo ? (geo.region || '') : '',
@@ -11146,9 +10661,10 @@ function startTaiwanBranch(side, mode) {
     theme: ch.theme,
     npcs: ch.npcs,
     spawn: ch.spawn,
-    name: cityName(ch.city),
+    name: (ch.place && ch.place.name) || cityName(ch.city),
     chapterId: ch.id,
-    city: ch.city
+    city: ch.city,
+    place: ch.place || null
   });
   updateFastTravel(false);
   setObjective(ch.objective);
@@ -15318,8 +14834,10 @@ function updateHud() {
       const placeLabel = sceneGeoLabel(S.scene);
       hudPlace.textContent = T(placeLabel);
       hudPlace.classList.toggle('hidden', !placeLabel);
-    } else if (S.mode === 'world' && S.chapter && S.chapter.city) {
-      const geo = cityGeo(S.chapter.city);
+    } else if (S.mode === 'world' && S.chapter && (S.chapter.place || S.chapter.city)) {
+      const geo = S.chapter.place
+        ? { name: S.chapter.place.name, region: S.chapter.place.region || '', terrain: terrainBase(S.chapter.place) }
+        : cityGeo(S.chapter.city);
       const placeLabel = geo ? `${geo.name} · ${terrainDef(geo.terrain).name}${geo.region ? ' · ' + geo.region : ''}` : '';
       hudPlace.textContent = T(placeLabel);
       hudPlace.classList.toggle('hidden', !placeLabel);
@@ -15386,6 +14904,8 @@ function fadeTo(fn) {
 
 /* ---------------- 輸入 ---------------- */
 window.addEventListener('keydown', e => {
+  const kickedEl = $('#kickedModal');
+  if (kickedEl && !kickedEl.classList.contains('hidden')) { e.preventDefault(); return; }
   const k = e.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'enter'].includes(k)) e.preventDefault();
   keys[k] = true;
@@ -15767,7 +15287,12 @@ const REMOTE_SYNC = {
   epoch: 0,
   credBusy: false,
   credDirty: false,
-  inflightPromise: null
+  inflightPromise: null,
+  keyMismatch: false,
+  kicked: false,
+  kickedRemote: null,
+  sessionChecking: false,
+  lastSessionCheckAt: 0
 };
 let remoteSyncBootKey = null;
 let remoteSyncStarted = false;
@@ -15777,6 +15302,242 @@ function remoteSyncAlive(accountKey, epoch, material) {
   return !!(ACCOUNT.user && ACCOUNT.user.key === accountKey &&
     REMOTE_SYNC.epoch === epoch && REMOTE_SYNC.material === material &&
     !REMOTE_SYNC.credBusy);
+}
+
+/* 單一裝置遊玩：每次登入／註冊產生新的工作階段代號，雲端紀錄同步保存。
+   同一帳號在另一台裝置登入後，舊裝置比對到不同代號即跳出搶登視窗；
+   全破測試帳號（demo）例外，允許多台裝置同時登入。 */
+function newSessionId() {
+  try {
+    if (window.crypto && crypto.getRandomValues) {
+      const b = new Uint8Array(12);
+      crypto.getRandomValues(b);
+      return Array.from(b).map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (_) {}
+  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+}
+
+function ensureSessionId(rec, force) {
+  if (!rec || rec.demo) return rec && rec.sessionId;
+  if (force || !rec.sessionId) rec.sessionId = newSessionId();
+  return rec.sessionId;
+}
+
+function hideKickedModal() {
+  const m = $('#kickedModal');
+  if (m) m.classList.add('hidden');
+  const msg = $('#kickedMsg');
+  if (msg) { msg.textContent = ''; msg.className = 'account-msg'; }
+  const rb = $('#btnReconnectSession');
+  if (rb) rb.disabled = false;
+  const eb = $('#btnExitKicked');
+  if (eb) eb.disabled = false;
+}
+
+function markSessionKicked(remoteRec) {
+  if (!ACCOUNT.user) return;
+  const key = ACCOUNT.user.key;
+  const local = loadAccountRecords()[key];
+  if (ACCOUNT.demo || (local && local.demo)) return;
+  REMOTE_SYNC.kicked = true;
+  try {
+    REMOTE_SYNC.kickedRemote = remoteRec ? JSON.parse(JSON.stringify(cleanRemoteRecord(remoteRec))) : null;
+  } catch (_) { REMOTE_SYNC.kickedRemote = null; }
+  REMOTE_SYNC.pending = null;
+  clearTimeout(REMOTE_SYNC.timer);
+  REMOTE_SYNC.timer = null;
+  clearTimeout(REMOTE_SYNC.retryTimer);
+  REMOTE_SYNC.retryTimer = null;
+  REMOTE_SYNC.keyMismatch = false;
+  REMOTE_SYNC.state = 'error';
+  try { Object.keys(keys).forEach(k => { keys[k] = false; }); } catch (_) {}
+  const txt = $('#kickedText');
+  if (txt) {
+    const d = remoteRec && remoteRec.updatedAt ? new Date(remoteRec.updatedAt) : null;
+    const stamp = d ? `（其他裝置最後保存 ${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}）` : '';
+    txt.textContent = `帳號「${ACCOUNT.user.name}」已在其他裝置登入${stamp}。同一帳號同一時間僅限一台裝置遊玩；按「重新連接」直接回到原本的遊戲並搶回這個帳號，按「退出」則登出這台裝置，不會覆蓋另一台裝置的雲端紀錄。`;
+  }
+  const modal = $('#kickedModal');
+  if (modal) modal.classList.remove('hidden');
+  const msg = $('#kickedMsg');
+  if (msg) { msg.textContent = ''; msg.className = 'account-msg'; }
+  updateAccountUI();
+}
+
+async function checkRemoteSession(accountKey, opts = {}) {
+  if (!ACCOUNT.user || ACCOUNT.user.key !== accountKey) return;
+  if (ACCOUNT.demo) return;
+  if (REMOTE_SYNC.kicked || REMOTE_SYNC.keyMismatch || REMOTE_SYNC.credBusy) return;
+  if (REMOTE_SYNC.sessionChecking) return;
+  if (!remoteCryptoSupported()) return;
+  const material = REMOTE_SYNC.material;
+  if (!material || material.key !== accountKey) return;
+  if (!opts.force && (REMOTE_SYNC.inflight || REMOTE_SYNC.pending)) return;
+  REMOTE_SYNC.sessionChecking = true;
+  REMOTE_SYNC.lastSessionCheckAt = Date.now();
+  const epoch = REMOTE_SYNC.epoch;
+  try {
+    const res = await pullRemoteRecord(accountKey, material);
+    if (!ACCOUNT.user || ACCOUNT.user.key !== accountKey || REMOTE_SYNC.epoch !== epoch || REMOTE_SYNC.material !== material) return;
+    if (!res.ok || res.badPass || !res.rec) return;
+    const local = getAccountRecord();
+    if (!local || local.demo || res.rec.demo) return;
+    if (local.sessionId && res.rec.sessionId && local.sessionId !== res.rec.sessionId) {
+      markSessionKicked(res.rec);
+      return;
+    }
+    /* 同工作階段但雲端與本機版本不同（例如離線期間補同步或其他分頁存檔）：改走一般拉取合併流程。 */
+    const remoteAt = Number(res.rec.updatedAt) || 0;
+    const localAt = Number(local.updatedAt) || 0;
+    if (!opts.noBootstrap && (remoteAt !== localAt || local.remotePending) &&
+        !REMOTE_SYNC.inflight && !REMOTE_SYNC.pending && !REMOTE_SYNC.credBusy) {
+      bootstrapRemoteAccount(accountKey);
+    }
+  } finally {
+    REMOTE_SYNC.sessionChecking = false;
+  }
+}
+
+/* 重新連接成功後直接回到遊戲本體：關閉選單／介面，不留在標題或帳號畫面。
+   已開始的即時遊戲保持現況繼續；若在標題畫面，有存檔就接續章節，沒有存檔就直接進入序章。 */
+function enterGameAfterReconnect() {
+  if (!ACCOUNT.user) return;
+  ['#accountModal', '#wardrobeModal', '#rulesModal', '#museumModal', '#settingsModal', '#guideModal'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.classList.add('hidden');
+  });
+  try { hideAccountPanes(); } catch (_) {}
+  try { closeWardrobe(); } catch (_) {}
+  try { closeSettings(); } catch (_) {}
+  try { closeMuseum(); } catch (_) {}
+  try { closeGuide(); } catch (_) {}
+  const title = $('#titleScreen');
+  if (!title || title.classList.contains('hidden')) return;
+  const rec = getAccountRecord();
+  if (rec && rec.run) {
+    continueSavedRun();
+    return;
+  }
+  tryLockLandscape();
+  if (window.Music) Music.start();
+  const nameInput = $('#nameInput');
+  const raw = ((nameInput && nameInput.value) || '').replace(/\s+/g, ' ').trim();
+  S.playerName = raw ? Array.from(raw).slice(0, 8).join('') : (ACCOUNT.user.name || '青年');
+  S.diff = chosenDiff;
+  title.classList.add('hidden');
+  startPrologue();
+}
+
+async function reconnectSession() {
+  if (!ACCOUNT.user) { hideKickedModal(); return; }
+  if (ACCOUNT.demo) {
+    REMOTE_SYNC.kicked = false;
+    REMOTE_SYNC.kickedRemote = null;
+    hideKickedModal();
+    updateAccountUI();
+    return;
+  }
+  const key = ACCOUNT.user.key;
+  const material = REMOTE_SYNC.material && REMOTE_SYNC.material.key === key ? REMOTE_SYNC.material : null;
+  const rb = $('#btnReconnectSession');
+  const eb = $('#btnExitKicked');
+  const msg = $('#kickedMsg');
+  if (rb) rb.disabled = true;
+  if (eb) eb.disabled = true;
+  if (msg) { msg.textContent = '正在重新連接並同步最新紀錄…'; msg.className = 'account-msg'; }
+  let remoteRec = null;
+  if (material && remoteCryptoSupported() && !REMOTE_SYNC.credBusy) {
+    const res = await pullRemoteRecord(key, material);
+    if (!ACCOUNT.user || ACCOUNT.user.key !== key) return;
+    if (res.ok && res.badPass) {
+      /* 舊金鑰已無法解密雲端：不可強行用舊密碼重新連接，請退出後用新密碼登入。 */
+      REMOTE_SYNC.keyMismatch = true;
+      REMOTE_SYNC.kicked = false;
+      REMOTE_SYNC.kickedRemote = null;
+      if (rb) rb.disabled = false;
+      if (eb) eb.disabled = false;
+      if (msg) { msg.textContent = '雲端密碼已在其他裝置變更，無法用舊工作階段重新連接；請按「退出」，再用新密碼重新登入。'; msg.className = 'account-msg bad'; }
+      setRemoteSyncState('error');
+      return;
+    }
+    if (res.ok && res.rec) remoteRec = res.rec;
+  }
+  const users = loadAccountRecords();
+  const localRec = users[key];
+  if (!localRec) {
+    if (rb) rb.disabled = false;
+    if (eb) eb.disabled = false;
+    return;
+  }
+  /* 重新連接為最後保存者勝：比較本機、剛拉回的雲端與搶登當下的雲端快照，取最新一份再搶回。 */
+  let base = localRec;
+  [remoteRec, REMOTE_SYNC.kickedRemote].forEach(r => {
+    if (r && (Number(r.updatedAt) || 0) > (Number(base.updatedAt) || 0)) base = r;
+  });
+  base = JSON.parse(JSON.stringify(base));
+  ensureMetaFields(base);
+  delete base.remotePending;
+  delete base.credPending;
+  base.name = localRec.name || ACCOUNT.user.name;
+  base.pass = localRec.pass;
+  base.cloud = true;
+  base.sessionId = newSessionId();
+  base.updatedAt = Date.now();
+  users[key] = base;
+  if (!writeJSON(ACCOUNT_STORE_KEY, users)) {
+    if (rb) rb.disabled = false;
+    if (eb) eb.disabled = false;
+    if (msg) { msg.textContent = '瀏覽器不允許儲存，無法重新連接。'; msg.className = 'account-msg bad'; }
+    return;
+  }
+  if (base.demo) applyDemoProfile(base);
+  ACCOUNT.unlocked = Object.assign({}, base.unlocked || {});
+  ACCOUNT.demo = !!base.demo;
+  ACCOUNT.user.name = base.name;
+  S.outfit = normalizeOutfit(base.outfit);
+  S.skins = normalizeSkins(base.skins);
+  S.gold = ACCOUNT.demo ? 99999 : Math.max(0, Math.floor(Number(base.gold) || 0));
+  if (wardrobeDraft) {
+    wardrobeDraft = normalizeOutfit(S.outfit);
+    vehicleDraft = normalizeSkins(S.skins);
+    if (typeof renderWardrobe === 'function' && $('#wardrobeModal') && !$('#wardrobeModal').classList.contains('hidden')) renderWardrobe();
+  }
+  REMOTE_SYNC.kicked = false;
+  REMOTE_SYNC.kickedRemote = null;
+  hideKickedModal();
+  updateGoldUI();
+  updateAccountUI();
+  updateAccountModal();
+  /* 直接進入原本的遊戲畫面，不留在介面。 */
+  enterGameAfterReconnect();
+  let ok = true;
+  if (material) {
+    ok = await immediatePush(key, base, material, { allowSessionReplace: true });
+    if (!ACCOUNT.user || ACCOUNT.user.key !== key) return;
+    if (!ok) {
+      const failMsg = $('#kickedMsg');
+      if (failMsg && !REMOTE_SYNC.keyMismatch) { failMsg.textContent = '已重新連接；目前離線，已存本機並會自動重試同步。'; failMsg.className = 'account-msg bad'; }
+    }
+  } else setRemoteSyncState('local');
+  addToast(ok ? '已重新連接 · 這個帳號已由這台裝置繼續遊玩' : '已重新連接 · 目前離線，稍後自動重試', ok ? 'good' : 'bad');
+}
+
+function exitKickedSession() {
+  if (!ACCOUNT.user) { hideKickedModal(); return; }
+  const key = ACCOUNT.user.key;
+  const remoteRec = REMOTE_SYNC.kickedRemote;
+  if (remoteRec) {
+    try {
+      /* 退出時把本機快取對齊雲端最新紀錄，避免日後用舊時間戳蓋回其他裝置的進度。 */
+      const users = loadAccountRecords();
+      const snap = JSON.parse(JSON.stringify(cleanRemoteRecord(remoteRec)));
+      ensureMetaFields(snap);
+      users[key] = snap;
+      writeJSON(ACCOUNT_STORE_KEY, users);
+    } catch (_) {}
+  }
+  doLogout({ skipPersist: true, kicked: true });
 }
 
 function remoteCryptoSupported() {
@@ -15855,6 +15616,7 @@ function rememberMaterial(material) {
 function cleanRemoteRecord(rec) {
   const copy = JSON.parse(JSON.stringify(rec));
   delete copy.remotePending;
+  delete copy.credPending;
   return copy;
 }
 
@@ -15896,6 +15658,7 @@ async function pullRemoteRecord(accountKey, material) {
         return { ok: true, rec: null, badData: true };
       }
       delete rec.remotePending;
+      delete rec.credPending;
       return { ok: true, rec };
     } catch (_) {
       return { ok: true, rec: null, badPass: true };
@@ -15927,6 +15690,26 @@ async function remoteKeyExists(accountKey) {
 async function pushRemoteRecord(accountKey, material, rec, opts = {}) {
   if (!material || !material.cryptoKey || !remoteCryptoSupported()) return { ok: false, reason: 'unsupported' };
   try {
+    /* 覆寫前先確認雲端目前仍由同一把金鑰加密：
+       - 雲端已被其他裝置用新密碼重新加密（badPass）→ 絕不用舊金鑰密文覆蓋，回報 key-mismatch。
+       - 雲端同一把金鑰可解出更新的紀錄 → 不拿較舊的本機待推紀錄倒蓋，回報 stale 讓呼叫端改為拉取。
+       只有密碼變更 / 新密碼待同步補推等授權流程（allowKeyReplace）才直接覆寫。 */
+    if (!opts.allowKeyReplace) {
+      const check = await pullRemoteRecord(accountKey, material);
+      if (!check.ok) return { ok: false, reason: check.reason || 'network' };
+      if (check.badPass) return { ok: false, reason: 'key-mismatch' };
+      if (check.rec) {
+        /* 同一帳號的一般帳號只允許最後登入的裝置工作階段寫入；重新連接時授權以新工作階段搶回。 */
+        const demo = !!(rec.demo || check.rec.demo);
+        if (!demo && !opts.allowSessionReplace && rec.sessionId && check.rec.sessionId &&
+            rec.sessionId !== check.rec.sessionId) {
+          return { ok: false, reason: 'session-mismatch', remoteRec: check.rec };
+        }
+        if ((Number(check.rec.updatedAt) || 0) > (Number(rec.updatedAt) || 0)) {
+          return { ok: false, reason: 'stale' };
+        }
+      }
+    }
     const keyName = await remoteKeyName(accountKey);
     const payload = JSON.stringify({
       app: 'fenghuo1945', kind: 'cloud-record', v: 1,
@@ -15971,6 +15754,8 @@ async function deleteRemoteRecord(accountKey) {
 function remoteStateLabel() {
   if (!ACCOUNT.user) return '';
   if (!remoteCryptoSupported()) return '此瀏覽器不支援雲端同步，只存本機';
+  if (REMOTE_SYNC.kicked) return '已由其他裝置登入，請重新連接或退出';
+  if (REMOTE_SYNC.keyMismatch) return '雲端密碼已在其他裝置變更，請重新登入同步';
   if (REMOTE_SYNC.state === 'syncing') return '雲端同步中…';
   if (REMOTE_SYNC.state === 'synced') return '雲端已同步';
   if (REMOTE_SYNC.state === 'error') return '目前離線，已存本機並會自動重試';
@@ -15989,6 +15774,8 @@ function setRemoteSyncState(state) {
 
 function scheduleAccountPush(rec) {
   if (!ACCOUNT.user) return;
+  /* 舊金鑰已被雲端新密碼取代，或已被其他裝置搶登：不再自動推送，等玩家重新登入或按重新連接 */
+  if (REMOTE_SYNC.keyMismatch || REMOTE_SYNC.kicked) return;
   if (REMOTE_SYNC.credBusy) {
     /* 改密碼流程中：先記下來，等新金鑰生效後由流程結尾統一推送最新紀錄 */
     REMOTE_SYNC.credDirty = true;
@@ -16004,7 +15791,8 @@ function scheduleAccountPush(rec) {
     if (REMOTE_SYNC.state !== 'local') setRemoteSyncState('local');
     return;
   }
-  REMOTE_SYNC.pending = { key, material, rec: cleanRemoteRecord(rec) };
+  const stored = loadAccountRecords()[key] || rec;
+  REMOTE_SYNC.pending = { key, material, rec: cleanRemoteRecord(rec), allowKeyReplace: !!(stored && stored.credPending) };
   if (REMOTE_SYNC.state !== 'syncing') setRemoteSyncState('syncing');
   clearTimeout(REMOTE_SYNC.timer);
   REMOTE_SYNC.timer = setTimeout(() => { REMOTE_SYNC.timer = null; flushRemotePush(); }, REMOTE_SYNC.debounce);
@@ -16031,16 +15819,24 @@ async function flushRemotePush(opts = {}) {
   const run = (async () => {
     let result;
     try {
-      result = await pushRemoteRecord(pending.key, pending.material, pending.rec, opts);
+      result = await pushRemoteRecord(pending.key, pending.material, pending.rec,
+        Object.assign({}, opts, {
+          allowKeyReplace: !!pending.allowKeyReplace,
+          allowSessionReplace: !!pending.allowSessionReplace
+        }));
     } catch (_) {
       result = { ok: false, reason: 'network' };
     }
     if (result.ok) {
       REMOTE_SYNC.lastPushAt = Date.now();
+      if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) {
+        REMOTE_SYNC.keyMismatch = false;
+      }
       const users = loadAccountRecords();
       const cur = users[pending.key];
-      if (cur && cur.remotePending) {
+      if (cur && (cur.remotePending || cur.credPending)) {
         delete cur.remotePending;
+        delete cur.credPending;
         writeJSON(ACCOUNT_STORE_KEY, users);
       }
       if (REMOTE_SYNC.pending) {
@@ -16048,6 +15844,28 @@ async function flushRemotePush(opts = {}) {
         REMOTE_SYNC.timer = setTimeout(() => { REMOTE_SYNC.timer = null; flushRemotePush(); }, 250);
       } else if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) {
         setRemoteSyncState('synced');
+      }
+    } else if (result.reason === 'key-mismatch') {
+      /* 雲端已被其他裝置用新密碼重新加密：這個舊金鑰工作階段不可再覆寫，也不再自動重試 */
+      if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) {
+        REMOTE_SYNC.keyMismatch = true;
+        REMOTE_SYNC.pending = null;
+        clearTimeout(REMOTE_SYNC.timer);
+        REMOTE_SYNC.timer = null;
+        setRemoteSyncState('error');
+        try { addToast('雲端紀錄密碼已在其他裝置變更，請重新登入同步', 'bad'); } catch (_) {}
+      }
+    } else if (result.reason === 'session-mismatch') {
+      /* 雲端工作階段已由其他裝置登入：鎖定本機並跳出「重新連接／退出」，絕不直接覆寫 */
+      if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) {
+        markSessionKicked(result.remoteRec);
+      }
+    } else if (result.reason === 'stale') {
+      /* 雲端同一把金鑰已有更新紀錄：不覆寫，立刻改為向雲端拉取 */
+      if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) {
+        setTimeout(() => {
+          if (ACCOUNT.user && ACCOUNT.user.key === pending.key && !REMOTE_SYNC.credBusy) bootstrapRemoteAccount(pending.key);
+        }, 0);
       }
     } else {
       /* 失敗：在本機紀錄標記待同步，稍後自動重試 */
@@ -16057,18 +15875,29 @@ async function flushRemotePush(opts = {}) {
         cur.remotePending = true;
         writeJSON(ACCOUNT_STORE_KEY, users);
       }
+      if (cur && cur.credPending) pending.allowKeyReplace = true;
       if (!REMOTE_SYNC.pending) REMOTE_SYNC.pending = pending;
       if (ACCOUNT.user && ACCOUNT.user.key === pending.key && REMOTE_SYNC.material === pending.material) setRemoteSyncState('error');
       if (REMOTE_SYNC.material === pending.material) {
         clearTimeout(REMOTE_SYNC.retryTimer);
         REMOTE_SYNC.retryTimer = setTimeout(() => {
-          if (REMOTE_SYNC.inflight || REMOTE_SYNC.pending) return;
+          REMOTE_SYNC.retryTimer = null;
+          if (REMOTE_SYNC.inflight) return;
           if (!ACCOUNT.user) return;
+          if (REMOTE_SYNC.pending) {
+            if (REMOTE_SYNC.pending.key === ACCOUNT.user.key && REMOTE_SYNC.pending.material === REMOTE_SYNC.material) {
+              flushRemotePush();
+            } else {
+              REMOTE_SYNC.pending = null;
+            }
+            return;
+          }
+          if (REMOTE_SYNC.keyMismatch) return;
           const material = REMOTE_SYNC.material;
           if (!material || material.key !== ACCOUNT.user.key) return;
           const r = getAccountRecord();
           if (!r) return;
-          REMOTE_SYNC.pending = { key: ACCOUNT.user.key, material, rec: cleanRemoteRecord(r) };
+          REMOTE_SYNC.pending = { key: ACCOUNT.user.key, material, rec: cleanRemoteRecord(r), allowKeyReplace: !!r.credPending };
           flushRemotePush();
         }, 15000);
       }
@@ -16087,7 +15916,7 @@ async function flushRemotePush(opts = {}) {
 }
 
 /* 立即推送目前帳號最新紀錄（註冊、登入補同步、密碼變更、匯入存檔用） */
-async function immediatePush(accountKey, rec, material) {
+async function immediatePush(accountKey, rec, material, opts = {}) {
   if (!material || REMOTE_SYNC.material !== material) {
     if (ACCOUNT.user) setRemoteSyncState('local');
     return false;
@@ -16096,7 +15925,11 @@ async function immediatePush(accountKey, rec, material) {
   const latest = loadAccountRecords()[accountKey] || rec;
   clearTimeout(REMOTE_SYNC.timer);
   REMOTE_SYNC.timer = null;
-  REMOTE_SYNC.pending = { key: accountKey, material, rec: cleanRemoteRecord(latest) };
+  REMOTE_SYNC.pending = {
+    key: accountKey, material, rec: cleanRemoteRecord(latest),
+    allowKeyReplace: !!opts.allowKeyReplace,
+    allowSessionReplace: !!opts.allowSessionReplace
+  };
   if (REMOTE_SYNC.state !== 'syncing') setRemoteSyncState('syncing');
   return await flushRemotePush();
 }
@@ -16104,6 +15937,7 @@ async function immediatePush(accountKey, rec, material) {
 /* 重新整理後沒有明文密碼：用本機保存的衍生金鑰向雲端拉取較新的紀錄。 */
 async function bootstrapRemoteAccount(accountKey) {
   if (!ACCOUNT.user || ACCOUNT.user.key !== accountKey) return;
+  if (REMOTE_SYNC.kicked) return;
   if (REMOTE_SYNC.credBusy) return;
   if (!remoteCryptoSupported()) { setRemoteSyncState('local'); return; }
   if (!REMOTE_SYNC.material || REMOTE_SYNC.material.key !== accountKey) {
@@ -16120,12 +15954,20 @@ async function bootstrapRemoteAccount(accountKey) {
   const res = await pullRemoteRecord(accountKey, material);
   if (!remoteSyncAlive(accountKey, epoch, material)) return;
   if (res.ok) REMOTE_SYNC.lastPullAt = Date.now();
+  if (res.ok && !res.badPass) REMOTE_SYNC.keyMismatch = false;
   if (res.ok && res.rec) {
     const users = loadAccountRecords();
     const local = users[accountKey];
     const remoteNewer = !local || (Number(res.rec.updatedAt) || 0) > (Number(local.updatedAt) || 0);
+    /* 雲端已由其他裝置登入（不同工作階段）：這個裝置被搶登，先鎖定不可再推送或套用。 */
+    if (!ACCOUNT.demo && !res.rec.demo && local && local.sessionId && res.rec.sessionId &&
+        local.sessionId !== res.rec.sessionId) {
+      markSessionKicked(res.rec);
+      return;
+    }
     if (remoteNewer) {
       const rec = res.rec;
+      if (!ACCOUNT.demo && !rec.demo && !rec.sessionId) rec.sessionId = (local && local.sessionId) || newSessionId();
       if (ACCOUNT.demo || rec.demo) applyDemoProfile(rec);
       ensureMetaFields(rec);
       users[accountKey] = rec;
@@ -16148,6 +15990,7 @@ async function bootstrapRemoteAccount(accountKey) {
     } else if ((Number(local.updatedAt) || 0) > (Number(res.rec.updatedAt) || 0) || local.remotePending) {
       const latest = getAccountRecord() || local;
       delete latest.remotePending;
+      if (Number(local.updatedAt) || 0) delete latest.credPending;
       writeJSON(ACCOUNT_STORE_KEY, Object.assign({}, loadAccountRecords(), { [accountKey]: latest }));
       if (!remoteSyncAlive(accountKey, epoch, material)) return;
       await immediatePush(accountKey, latest, material);
@@ -16164,15 +16007,14 @@ async function bootstrapRemoteAccount(accountKey) {
   }
   if (res.ok && res.badPass) {
     const localRec = getAccountRecord();
-    if (localRec && localRec.remotePending) {
-      /* 本機有待同步變更（例如離線時改了密碼）：以本機新密碼重新加密覆蓋雲端 */
-      delete localRec.remotePending;
-      writeJSON(ACCOUNT_STORE_KEY, Object.assign({}, loadAccountRecords(), { [accountKey]: localRec }));
+    if (localRec && localRec.credPending) {
+      /* 本機密碼已變更但先前未能推上雲端（credPending）：以本機新密碼金鑰重新加密覆蓋雲端舊金鑰紀錄 */
       if (!remoteSyncAlive(accountKey, epoch, material)) return;
-      await immediatePush(accountKey, localRec, material);
+      await immediatePush(accountKey, localRec, material, { allowKeyReplace: true });
       return;
     }
-    /* 雲端紀錄已用不同密碼加密（可能在其他裝置改過密碼），避免直接覆蓋 */
+    /* 雲端紀錄已用不同密碼加密（可能在其他裝置改過密碼）：這個舊金鑰工作階段不可再推送覆寫 */
+    REMOTE_SYNC.keyMismatch = true;
     setRemoteSyncState('error');
     addToast('雲端紀錄密碼與本機不同，請重新登入同步', 'bad');
     return;
@@ -16196,33 +16038,60 @@ function initRemoteSyncWatchers() {
   if (remoteSyncStarted) return;
   remoteSyncStarted = true;
   window.addEventListener('online', () => {
-    if (!ACCOUNT.user) return;
+    if (!ACCOUNT.user || REMOTE_SYNC.kicked) return;
     if (REMOTE_SYNC.pending) { flushRemotePush(); return; }
     bootstrapRemoteAccount(ACCOUNT.user.key);
   });
+  window.addEventListener('focus', () => {
+    if (!ACCOUNT.user || ACCOUNT.demo || !remoteCryptoSupported() || document.visibilityState !== 'visible') return;
+    if (REMOTE_SYNC.kicked || REMOTE_SYNC.keyMismatch || REMOTE_SYNC.credBusy) return;
+    if (REMOTE_SYNC.inflight || REMOTE_SYNC.pending) return;
+    if (!REMOTE_SYNC.material || REMOTE_SYNC.material.key !== ACCOUNT.user.key) return;
+    if (Date.now() - (REMOTE_SYNC.lastSessionCheckAt || 0) < 1500) return;
+    checkRemoteSession(ACCOUNT.user.key);
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      if (!ACCOUNT.user || !REMOTE_SYNC.pending || REMOTE_SYNC.inflight) return;
+      if (!ACCOUNT.user || !REMOTE_SYNC.pending || REMOTE_SYNC.inflight || REMOTE_SYNC.keyMismatch || REMOTE_SYNC.kicked) return;
       clearTimeout(REMOTE_SYNC.timer);
       REMOTE_SYNC.timer = null;
       flushRemotePush({ keepalive: true, timeout: 4000 });
       return;
     }
-    /* 切回這個分頁時先向雲端對一次，避免用閒置期間的舊狀態蓋掉其他裝置的新進度 */
-    if (!ACCOUNT.user || REMOTE_SYNC.inflight || REMOTE_SYNC.pending || REMOTE_SYNC.credBusy) return;
-    if (Date.now() - (REMOTE_SYNC.lastPullAt || 0) < 5000) return;
+    /* 切回這個分頁時先向雲端對一次，避免用閒置期間的舊狀態蓋掉其他裝置的新進度或被搶登卻不知道 */
+    if (!ACCOUNT.user || ACCOUNT.demo || REMOTE_SYNC.inflight || REMOTE_SYNC.pending || REMOTE_SYNC.credBusy ||
+        REMOTE_SYNC.keyMismatch || REMOTE_SYNC.kicked) return;
     if (!REMOTE_SYNC.material || REMOTE_SYNC.material.key !== ACCOUNT.user.key) return;
+    if (Date.now() - (REMOTE_SYNC.lastSessionCheckAt || 0) >= 1500) {
+      checkRemoteSession(ACCOUNT.user.key);
+      return;
+    }
+    if (Date.now() - (REMOTE_SYNC.lastPullAt || 0) < 5000) return;
     if (typeof isUiModalOpen === 'function' && isUiModalOpen()) return;
     bootstrapRemoteAccount(ACCOUNT.user.key);
   });
   window.addEventListener('pagehide', () => {
-    if (!ACCOUNT.user || !REMOTE_SYNC.pending || REMOTE_SYNC.inflight) return;
+    if (!ACCOUNT.user || !REMOTE_SYNC.pending || REMOTE_SYNC.inflight || REMOTE_SYNC.keyMismatch || REMOTE_SYNC.kicked) return;
     const p = REMOTE_SYNC.pending;
     REMOTE_SYNC.pending = null;
     clearTimeout(REMOTE_SYNC.timer);
     REMOTE_SYNC.timer = null;
-    pushRemoteRecord(p.key, p.material, p.rec, { keepalive: true, timeout: 3000 });
+    pushRemoteRecord(p.key, p.material, p.rec, {
+      keepalive: true, timeout: 3000,
+      allowKeyReplace: !!p.allowKeyReplace,
+      allowSessionReplace: !!p.allowSessionReplace
+    });
   });
+  /* 單一裝置遊玩：可見時每 3.5 秒向雲端確認工作階段，被别人搶登就立即跳出選項。 */
+  setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    if (!ACCOUNT.user || ACCOUNT.demo || !remoteCryptoSupported()) return;
+    if (REMOTE_SYNC.kicked || REMOTE_SYNC.keyMismatch || REMOTE_SYNC.credBusy) return;
+    if (REMOTE_SYNC.inflight || REMOTE_SYNC.pending || REMOTE_SYNC.state === 'error') return;
+    if (!REMOTE_SYNC.material || REMOTE_SYNC.material.key !== ACCOUNT.user.key) return;
+    if (Date.now() - (REMOTE_SYNC.lastSessionCheckAt || 0) < 3500) return;
+    checkRemoteSession(ACCOUNT.user.key);
+  }, 1000);
 }
 
 /* 全破測試帳號：第一次用這組帳密登入時，自動建立含全部服裝與完成紀錄的帳號。
@@ -16419,6 +16288,9 @@ function initAccount() {
   if (key && users[key]) {
     const rec = users[key];
     ensureMetaFields(rec);
+    if (!rec.demo) ensureSessionId(rec, false);
+    REMOTE_SYNC.kicked = false;
+    REMOTE_SYNC.kickedRemote = null;
     if (rec.demo) applyDemoProfile(rec);
     users[key] = rec;
     writeJSON(ACCOUNT_STORE_KEY, users);
@@ -16442,10 +16314,10 @@ function initAccount() {
   }
   updateGoldUI();
   updateAccountUI();
-  checkAchievements(true);
   initRemoteSyncWatchers();
   if (ACCOUNT.user) {
-    /* 重新整理後仍保持登入：用本機保存的衍生金鑰在背景向雲端拉取較新的紀錄 */
+    /* 重新整理後仍保持登入：先向雲端拉取較新紀錄，再檢查成就。
+       避免開機時用尚未同步的本機舊進度發成就獎勵、更新時間戳記而蓋掉其他裝置的新進度。 */
     const bootKey = ACCOUNT.user.key;
     REMOTE_SYNC.state = 'idle';
     setTimeout(async () => {
@@ -16460,8 +16332,11 @@ function initAccount() {
           }
         } catch (_) {}
       }
-      if (ACCOUNT.user && ACCOUNT.user.key === bootKey) bootstrapRemoteAccount(bootKey);
+      if (ACCOUNT.user && ACCOUNT.user.key === bootKey) await bootstrapRemoteAccount(bootKey);
+      if (ACCOUNT.user && ACCOUNT.user.key === bootKey && !REMOTE_SYNC.kicked) checkAchievements(true);
     }, 450);
+  } else {
+    checkAchievements(true);
   }
 }
 
@@ -16491,6 +16366,7 @@ function clearRun() {
     const rec = users[ACCOUNT.user.key];
     if (rec && rec.run) {
       rec.run = null;
+      rec.updatedAt = Date.now();
       saveAccountRecords(users);
     }
   }
@@ -16527,6 +16403,8 @@ function snapshotRun(index) {
   rec.unlocked = Object.assign({}, rec.unlocked || {}, ACCOUNT.unlocked);
   rec.skins = normalizeSkins(S.skins);
   rec.gold = ACCOUNT.demo ? 99999 : Math.max(0, Math.floor(Number(S.gold) || 0));
+  /* 章節進度也是新變更：更新時間必須前進，否則其他裝置會誤判本機較新而蓋回舊進度。 */
+  rec.updatedAt = Date.now();
   if (ACCOUNT.demo) applyDemoProfile(rec);
   const ok = saveAccountRecords(users);
   if (ok) updateAccountUI();
@@ -16660,6 +16538,10 @@ function loginAccount(key, rec, opts = {}) {
   REMOTE_SYNC.epoch += 1;
   REMOTE_SYNC.credBusy = false;
   REMOTE_SYNC.credDirty = false;
+  REMOTE_SYNC.keyMismatch = false;
+  REMOTE_SYNC.kicked = false;
+  REMOTE_SYNC.kickedRemote = null;
+  hideKickedModal();
   clearTimeout(REMOTE_SYNC.timer);
   REMOTE_SYNC.timer = null;
   clearTimeout(REMOTE_SYNC.retryTimer);
@@ -16734,6 +16616,7 @@ async function doLogin() {
   }
   let chosen = null;
   let offline = false;
+  let replaceKeyOnPush = false;
 
   if (remote.ok) {
     const remoteRec = remote.rec;
@@ -16750,9 +16633,11 @@ async function doLogin() {
       const localAt = local && localPassOk ? (Number(local.updatedAt) || 0) : -1;
       chosen = localAt > remoteAt ? local : remoteRec;
     } else if (remote.badPass) {
-      /* 雲端有紀錄但這組密碼解不開：舊版本機帳號可沿用本機綁定雲端；已同步過的帳號視為密碼不符 */
-      if (localPassOk && !local.cloud) {
+      /* 雲端有紀錄但這組密碼解不開：舊版本機帳號，或本機已改新密碼但當時離線尚未補推者，可沿用本機綁定雲端；
+         已同步過的帳號視為密碼不符 */
+      if (localPassOk && (!local.cloud || local.credPending)) {
         chosen = local;
+        replaceKeyOnPush = true;
       } else {
         setAccountMessage('密碼與雲端紀錄不符，可能已在其他裝置變更密碼。', 'bad');
         return;
@@ -16792,6 +16677,8 @@ async function doLogin() {
   if (!chosen.createdAt) chosen.createdAt = Date.now();
   chosen.cloud = true;
   chosen.updatedAt = Date.now();
+  /* 單一裝置遊玩：登入即宣告新的工作階段；全破測試帳號例外，不多裝置互踢。 */
+  if (!demoName) chosen.sessionId = newSessionId();
   delete chosen.remotePending;
   setAccountMessage('', '');
   if (!loginAccount(key, chosen, { material })) return;
@@ -16799,7 +16686,8 @@ async function doLogin() {
     if (offline) {
       pausePushForOffline(key);
     } else {
-      const pushed = await immediatePush(key, chosen, material);
+      const loginPushOpts = { allowSessionReplace: true, allowKeyReplace: replaceKeyOnPush };
+      const pushed = await immediatePush(key, chosen, material, loginPushOpts);
       if (!pushed) pausePushForOffline(key);
     }
   } else {
@@ -16834,6 +16722,7 @@ async function doRegister() {
   const rec = {
     name,
     pass: passHash,
+    sessionId: newSessionId(),
     outfit: normalizeOutfit(S.outfit),
     unlocked: Object.assign({}, ACCOUNT.unlocked),
     gold: Math.max(0, Math.floor(Number(S.gold) || 0)),
@@ -16867,11 +16756,14 @@ async function doRegister() {
   }
 }
 
-function doLogout() {
+function doLogout(opts = {}) {
+  const kickedNow = !!REMOTE_SYNC.kicked;
   const key = ACCOUNT.user ? ACCOUNT.user.key : null;
-  if (key) persistProfile();
+  /* 被其他裝置搶登後按「退出」：不把舊工作階段狀態寫回，也不推送覆蓋雲端。 */
+  if (key && !opts.skipPersist && !kickedNow) persistProfile();
   const rec = key ? loadAccountRecords()[key] : null;
   const material = REMOTE_SYNC.material && key && REMOTE_SYNC.material.key === key ? REMOTE_SYNC.material : null;
+  const mayPush = material && !REMOTE_SYNC.keyMismatch && !kickedNow && !REMOTE_SYNC.kicked;
   clearTimeout(REMOTE_SYNC.timer);
   clearTimeout(REMOTE_SYNC.retryTimer);
   REMOTE_SYNC.timer = null;
@@ -16880,8 +16772,13 @@ function doLogout() {
   REMOTE_SYNC.epoch += 1;
   REMOTE_SYNC.credBusy = false;
   REMOTE_SYNC.credDirty = false;
-  if (key && rec && material) {
-    /* 登出前用 keepalive 把最後狀態送出，避免重新整理或關閉頁面漏同步 */
+  REMOTE_SYNC.keyMismatch = false;
+  REMOTE_SYNC.kicked = false;
+  REMOTE_SYNC.kickedRemote = null;
+  hideKickedModal();
+  if (key && rec && mayPush) {
+    /* 登出前用 keepalive 把最後狀態送出，避免重新整理或關閉頁面漏同步；
+       pushRemoteRecord 內部會先確認雲端仍由同一把金鑰加密、同一工作階段，且不是較新的雲端紀錄才寫入。 */
     try { pushRemoteRecord(key, material, cleanRemoteRecord(rec), { keepalive: true, timeout: 4000 }); } catch (_) {}
   }
   if (key) { try { persistMaterial(key, null); } catch (_) {} }
@@ -16904,7 +16801,7 @@ function doLogout() {
     if (typeof renderWardrobe === 'function' && $('#wardrobeModal') && !$('#wardrobeModal').classList.contains('hidden')) renderWardrobe();
   }
   closeAccountModal();
-  addToast('已登出 · 訪客模式無法保存紀錄', 'bad');
+  addToast(kickedNow || opts.kicked ? '已退出 · 帳號由其他裝置繼續遊玩與同步' : '已登出 · 訪客模式無法保存紀錄', kickedNow || opts.kicked ? 'good' : 'bad');
 }
 
 /* ---------------- 服裝室 · 造型工坊 ---------------- */
@@ -17193,10 +17090,10 @@ function startUnlockFx() {
   const token = ++unlockFxToken;
   const rand = (a, b) => a + Math.random() * (b - a);
   const item = unlockFxItem || { cat: 'outfit', id: 'huangpao' };
-  const dragonMode = item.cat === 'outfit' && item.id === 'huangpao';
+  const huangpaoMode = item.cat === 'outfit' && item.id === 'huangpao';
 
   unlockFxParticles = [];
-  const particleCount = dragonMode ? 54 : 46;
+  const particleCount = huangpaoMode ? 54 : 46;
   for (let i = 0; i < particleCount; i++) {
     unlockFxParticles.push({
       x: rand(6, w - 6),
@@ -17206,8 +17103,8 @@ function startUnlockFx() {
       phase: rand(0, Math.PI * 2),
       size: rand(0.8, 2.3),
       twinkle: rand(2.4, 5.5),
-      star: dragonMode ? true : Math.random() < 0.22,
-      colorIdx: i % DRAGON_SPARKS.length
+      star: huangpaoMode ? true : Math.random() < 0.22,
+      colorIdx: i % HUANGPAO_SPARKS.length
     });
   }
 
@@ -17224,10 +17121,11 @@ function startUnlockFx() {
     const t = (now - unlockFxStart) / 1000;
     const calm = SETTINGS && SETTINGS.motion === false;
     const animT = calm ? 1.1 : t;
+    const motionT = calm ? 0 : t;
     const pulse = 0.5 + 0.5 * Math.sin(animT * 2.4);
 
-    /* 先畫造型，再把光效疊上去；黃袍加身的中國龍會隨時間在角色身旁盤旋。 */
-    drawUnlockArt(dragonMode ? t : 0);
+    /* 先畫造型，再把光效疊上去；黃袍加身以金陽霞光、祥雲與金輝星芒呈現。 */
+    drawUnlockArt(huangpaoMode ? motionT : 0);
     const g = cv.getContext('2d');
     const cx = w / 2;
     const scale = Math.max(4, Math.floor(Math.min(w, h) / 27));
@@ -17236,7 +17134,7 @@ function startUnlockFx() {
     g.save();
     g.globalCompositeOperation = 'lighter';
 
-    if (!dragonMode) {
+    if (!huangpaoMode) {
       /* 一般造型：腳下金色光環與開場往外擴散的光波。 */
       g.beginPath();
       g.ellipse(cx, feetY, 26 + pulse * 5, 7 + pulse * 1.5, 0, 0, Math.PI * 2);
@@ -17245,7 +17143,7 @@ function startUnlockFx() {
       g.stroke();
 
       for (let i = 0; i < 2; i++) {
-        const age = (t + i * 0.28) % 1.5;
+        const age = (motionT + i * 0.28) % 1.5;
         const p = age / 1.5;
         const alpha = Math.max(0, 1 - p) * 0.5;
         if (alpha <= 0.01) continue;
@@ -17256,33 +17154,41 @@ function startUnlockFx() {
         g.stroke();
       }
     } else {
-      /* 黃袍加身：沒有圓形光環；人物身旁盤旋金色中國龍，周圍點綴金色星芒。 */
+      /* 黃袍加身：金色霞光暈染，人物身旁點綴金色四芒星，不畫圓形光環。 */
+      const glow = g.createRadialGradient(cx, h / 2 - 8, 12, cx, h / 2 - 8, 104);
+      glow.addColorStop(0, `rgba(255,214,96,${0.16 + pulse * 0.07})`);
+      glow.addColorStop(0.55, `rgba(255,188,52,${0.07 + pulse * 0.03})`);
+      glow.addColorStop(1, 'rgba(255,180,44,0)');
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
       const stars = [
-        [cx - 70, 38, 8.5], [cx + 72, 52, 7.5],
-        [cx - 48, 142, 6.5], [cx + 56, 148, 8],
-        [cx - 80, 96, 5.5], [cx + 80, 100, 6]
+        [cx - 72, 40, 8.5], [cx + 72, 52, 7.5],
+        [cx - 50, 142, 6.5], [cx + 56, 146, 8],
+        [cx - 80, 98, 5.5], [cx + 80, 100, 6]
       ];
       stars.forEach(([sx, sy, r], idx) => {
         const tw = calm ? 0.6 : 0.5 + 0.5 * Math.sin(animT * 4.2 + idx * 1.7);
-        const color = DRAGON_SPARKS[idx % DRAGON_SPARKS.length];
+        const color = HUANGPAO_SPARKS[idx % HUANGPAO_SPARKS.length];
         drawStarGlint(g, sx, sy, r * (0.55 + 0.45 * tw), color, 0.62 + 0.3 * tw, 8);
       });
     }
 
     /* 上升星塵：一般造型是金色星塵；黃袍加身是金色四芒星，不用圓點。 */
     unlockFxParticles.forEach(p => {
-      p.y -= p.vy * dt;
-      p.x += Math.sin(t * p.sway + p.phase) * 0.22;
-      if (p.y < -8) {
-        p.y = h + 8;
-        p.x = rand(6, w - 6);
+      if (!calm) {
+        p.y -= p.vy * dt;
+        p.x += Math.sin(t * p.sway + p.phase) * 0.22;
+        if (p.y < -8) {
+          p.y = h + 8;
+          p.x = rand(6, w - 6);
+        }
+        if (p.x < 2) p.x = 2;
+        if (p.x > w - 2) p.x = w - 2;
       }
-      if (p.x < 2) p.x = 2;
-      if (p.x > w - 2) p.x = w - 2;
-      const tw = 0.5 + 0.5 * Math.sin(t * p.twinkle + p.phase);
+      const tw = 0.5 + 0.5 * Math.sin(motionT * p.twinkle + p.phase + (calm ? 0.9 : 0));
       const alpha = 0.18 + tw * 0.62;
-      if (dragonMode) {
-        const color = DRAGON_SPARKS[p.colorIdx % DRAGON_SPARKS.length];
+      if (huangpaoMode) {
+        const color = HUANGPAO_SPARKS[p.colorIdx % HUANGPAO_SPARKS.length];
         const r = p.size * (1.5 + tw * 1.3);
         g.globalAlpha = alpha;
         g.fillStyle = color;
@@ -17316,8 +17222,8 @@ function startUnlockFx() {
       g.fill();
     });
 
-    if (!dragonMode) {
-      /* 一般造型的人物周圍柔和光暈。黃袍版改由盤旋金龍與金色星芒呈現，不用圓形光暈。 */
+    if (!huangpaoMode) {
+      /* 一般造型的人物周圍柔和光暈；黃袍版改由金陽霞光、祥雲與星芒呈現。 */
       const glow = g.createRadialGradient(cx, h / 2 - 8, 6, cx, h / 2 - 8, 82);
       glow.addColorStop(0, `rgba(255,222,120,${0.10 + pulse * 0.05})`);
       glow.addColorStop(1, 'rgba(255,222,120,0)');
@@ -17352,7 +17258,7 @@ function showUnlockScreen(cat, id) {
   unlockFxItem = { cat, id };
   unlockFxSide = S.side || 'roc';
   const unlockScreen = $('#unlockScreen');
-  if (unlockScreen) unlockScreen.classList.toggle('unlock-dragon', cat === 'outfit' && id === 'huangpao');
+  if (unlockScreen) unlockScreen.classList.toggle('unlock-radiance', cat === 'outfit' && id === 'huangpao');
   drawUnlockArt();
   if (unlockScreen) unlockScreen.classList.remove('hidden');
   startUnlockFx();
@@ -17364,7 +17270,7 @@ function closeUnlockScreen() {
   const unlockScreen = $('#unlockScreen');
   if (unlockScreen) {
     unlockScreen.classList.add('hidden');
-    unlockScreen.classList.remove('unlock-dragon');
+    unlockScreen.classList.remove('unlock-radiance');
   }
 }
 
@@ -17385,7 +17291,7 @@ function wearUnlockedItem() {
 
 /* 有 modal 開啟時暫停場景，避免玩者在換衣服時人物還在走。 */
 function isUiModalOpen() {
-  return ['#accountModal', '#wardrobeModal', '#unlockScreen', '#rulesModal', '#museumModal', '#settingsModal', '#guideModal'].some(sel => {
+  return ['#accountModal', '#wardrobeModal', '#unlockScreen', '#rulesModal', '#museumModal', '#settingsModal', '#guideModal', '#kickedModal'].some(sel => {
     const el = $(sel);
     return el && !el.classList.contains('hidden');
   });
@@ -18226,6 +18132,8 @@ async function saveNewPassword() {
       if (!ACCOUNT.user || ACCOUNT.user.key !== key) return;
       if (pulled.ok) REMOTE_SYNC.lastPullAt = Date.now();
       if (pulled.ok && pulled.badPass) {
+        REMOTE_SYNC.keyMismatch = true;
+        setRemoteSyncState('error');
         if (msg) { msg.textContent = '雲端密碼已在其他裝置變更，請先登出並用新密碼重新登入，再修改密碼。'; msg.className = 'account-msg bad'; }
         return;
       }
@@ -18247,8 +18155,10 @@ async function saveNewPassword() {
     }
     baseRec.pass = await hashPassword(newPass);
     if (!ACCOUNT.user || ACCOUNT.user.key !== key) return;
+    if (!baseRec.demo) ensureSessionId(baseRec, false);
     baseRec.updatedAt = Date.now();
     baseRec.remotePending = true;
+    baseRec.credPending = true;
     baseRec.cloud = true;
     const users2 = loadAccountRecords();
     users2[key] = baseRec;
@@ -18272,12 +18182,14 @@ async function saveNewPassword() {
     if (!ACCOUNT.user || ACCOUNT.user.key !== key) return;
     REMOTE_SYNC.epoch += 1;
     REMOTE_SYNC.material = newMaterial || null;
+    REMOTE_SYNC.keyMismatch = false;
     if (newMaterial) persistMaterial(key, newMaterial.rawB64);
     else persistMaterial(key, null);
     if (newMaterial) {
       if (msg) { msg.textContent = '正在以新密碼重新加密並同步雲端…'; msg.className = 'account-msg'; }
-      /* immediatePush 會讀取本機最新紀錄，並等在飛行中的舊推送結束後才送出新金鑰版本 */
-      const pushed = await immediatePush(key, baseRec, newMaterial);
+      /* immediatePush 會讀取本機最新紀錄，並等在飛行中的舊推送結束後才送出新金鑰版本；
+         只有密碼變更流程允許用新金鑰覆寫雲端上的舊金鑰密文。 */
+      const pushed = await immediatePush(key, baseRec, newMaterial, { allowKeyReplace: true });
       if (pushed) {
         finishedPush = true;
         REMOTE_SYNC.credDirty = false;
@@ -18285,7 +18197,7 @@ async function saveNewPassword() {
         addToast('密碼已更新 · 雲端同步完成', 'good');
       } else {
         const u2 = loadAccountRecords();
-        if (u2[key]) { u2[key].remotePending = true; writeJSON(ACCOUNT_STORE_KEY, u2); }
+        if (u2[key]) { u2[key].remotePending = true; u2[key].credPending = true; writeJSON(ACCOUNT_STORE_KEY, u2); }
         setRemoteSyncState('error');
         if (msg) { msg.textContent = '密碼已在本機更新；目前離線，連線後會用新密碼自動同步雲端。'; msg.className = 'account-msg good'; }
         addToast('密碼已更新 · 連線後自動同步', 'good');
@@ -18333,6 +18245,10 @@ async function confirmDeleteAccount() {
   REMOTE_SYNC.epoch += 1;
   REMOTE_SYNC.credBusy = false;
   REMOTE_SYNC.credDirty = false;
+  REMOTE_SYNC.keyMismatch = false;
+  REMOTE_SYNC.kicked = false;
+  REMOTE_SYNC.kickedRemote = null;
+  hideKickedModal();
   const deletedRemote = await deleteRemoteRecord(key);
   const users = loadAccountRecords();
   delete users[key];
@@ -18617,6 +18533,8 @@ function bindUI() {
     e.target.value = '';
   });
   $('#btnConfirmDelete').addEventListener('click', confirmDeleteAccount);
+  $('#btnReconnectSession').addEventListener('click', reconnectSession);
+  $('#btnExitKicked').addEventListener('click', exitKickedSession);
   document.querySelectorAll('[data-close-account-pane]').forEach(btn => {
     btn.addEventListener('click', hideAccountPanes);
   });
@@ -18676,6 +18594,7 @@ function bindUI() {
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (!$('#kickedModal').classList.contains('hidden')) return;
     if (!$('#guideModal').classList.contains('hidden')) { closeGuide(); return; }
     if (!$('#settingsModal').classList.contains('hidden')) { closeSettings(); return; }
     if (!$('#museumModal').classList.contains('hidden')) { closeMuseum(); return; }
