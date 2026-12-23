@@ -1962,6 +1962,240 @@ html.reduce-motion *::after {
   .guide-text { min-height: 74px; font-size: 12px; }
 }
 
+/* ============================================================
+   連機作戰：房間、加入者大廳與連機狀態列
+   ============================================================ */
+#netChip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 31;
+  max-width: 46%;
+  padding: 4px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 185, 95, .45);
+  background: rgba(7, 11, 15, .84);
+  color: #f0dc9a;
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .45);
+  pointer-events: auto;
+}
+#netChip:hover { background: rgba(28, 24, 14, .92); border-color: rgba(240, 220, 154, .85); }
+#netChip.warn { color: #f0b09a; border-color: rgba(224, 106, 92, .6); }
+
+.mp-card {
+  width: min(760px, 96%);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 26px 30px 24px;
+  text-align: left;
+}
+.mp-card h2 { text-align: center; margin-bottom: 6px; }
+.mp-lede {
+  margin: 0 auto 16px;
+  max-width: 640px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: rgba(236, 226, 200, .76);
+}
+.mp-pane { position: relative; }
+.mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mp-box {
+  padding: 14px 15px 13px;
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid rgba(216, 185, 95, .22);
+}
+.mp-box h3 {
+  margin: 0 0 10px;
+  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  font-size: 16px;
+  letter-spacing: .08em;
+  color: #f0dc9a;
+}
+.mp-field { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; font-size: 11.5px; color: rgba(236, 226, 200, .66); }
+.mp-field > span { flex: 0 0 64px; }
+.mp-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 9px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: #f2e7c8;
+  background: rgba(4, 8, 12, .72);
+  border: 1px solid rgba(216, 185, 95, .36);
+  outline: none;
+}
+.mp-field input:focus { border-color: rgba(240, 220, 154, .85); background: rgba(10, 14, 18, .9); }
+#mpJoinCode { text-transform: uppercase; letter-spacing: .28em; font-weight: 700; }
+.mp-box > .btn { width: 100%; padding: 9px 12px; }
+.mp-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.65; color: rgba(236, 226, 200, .5); }
+.mp-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 10px; }
+.mp-role {
+  padding: 8px 8px 7px;
+  text-align: left;
+  font-family: inherit;
+  color: rgba(236, 226, 200, .75);
+  background: rgba(8, 12, 16, .55);
+  border: 1px solid rgba(216, 185, 95, .24);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.mp-role b { display: block; font-size: 12.5px; letter-spacing: .04em; }
+.mp-role small { display: block; margin-top: 2px; font-size: 10px; color: rgba(236, 226, 200, .48); }
+.mp-role:hover { border-color: rgba(240, 220, 154, .6); }
+.mp-role.active {
+  color: #1d1607;
+  border-color: #f0dfa9;
+  background: linear-gradient(180deg, #e7cd82, #c9a74f);
+}
+.mp-role.active small { color: rgba(29, 22, 7, .68); }
+
+.mp-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: rgba(236, 226, 200, .62);
+  letter-spacing: .1em;
+}
+#mpRoomCode {
+  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: .18em;
+  color: #f4e2a8;
+  text-shadow: 0 0 18px rgba(240, 220, 154, .25);
+}
+.mp-slots { display: flex; flex-direction: column; gap: 7px; margin: 0 0 10px; }
+.mp-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid rgba(216, 185, 95, .18);
+  color: rgba(236, 226, 200, .78);
+}
+.mp-slot-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(216, 185, 95, .28); flex: 0 0 7px; }
+.mp-slot.on .mp-slot-dot { background: #8fc06a; box-shadow: 0 0 8px rgba(143, 192, 106, .7); }
+.mp-slot.on { border-color: rgba(143, 192, 106, .34); }
+.mp-slot.wait .mp-slot-dot { background: #d8b95f; }
+.mp-slot-role { flex: 0 0 74px; font-weight: 700; color: #f0dc9a; letter-spacing: .06em; }
+.mp-slot-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-slot-state { flex: 0 0 auto; font-size: 10.5px; color: rgba(236, 226, 200, .48); }
+.mp-slot.on .mp-slot-state { color: #a8d88f; }
+.mp-status { min-height: 18px; margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 1.6; color: rgba(240, 220, 154, .82); }
+.mp-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.mp-guest-head {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  color: rgba(236, 226, 200, .62);
+}
+.mp-guest-head b { color: #f0dc9a; letter-spacing: .08em; }
+#mpGuestTransport { color: rgba(143, 192, 106, .9); }
+.mp-x {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: rgba(236, 226, 200, .66);
+  background: transparent;
+  border: 1px solid rgba(216, 185, 95, .24);
+  cursor: pointer;
+}
+.mp-x:hover { color: #fff1bd; border-color: rgba(240, 220, 154, .8); background: rgba(34, 28, 14, .7); }
+
+#mpGuestLobby { z-index: 55; }
+.mp-lobby-card { width: min(520px, 94%); padding: 26px 28px 24px; }
+.mp-lobby-role {
+  margin: 2px 0 12px;
+  font-size: 13px;
+  letter-spacing: .05em;
+  color: #f0dc9a;
+}
+.mp-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.mp-lobby-grid .mp-stat {
+  padding: 8px 6px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(216, 185, 95, .18);
+}
+.mp-lobby-grid .mp-stat span { display: block; font-size: 9.5px; letter-spacing: .12em; color: rgba(236, 226, 200, .46); margin-bottom: 3px; }
+.mp-lobby-grid .mp-stat b { display: block; font-size: 12.5px; color: #f2e7c8; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-lobby-wait {
+  margin: 4px 0 8px;
+  padding: 9px 10px;
+  border-top: 1px solid rgba(216, 185, 95, .18);
+  border-bottom: 1px solid rgba(216, 185, 95, .18);
+  font-size: 12.5px;
+  color: rgba(240, 220, 154, .9);
+  letter-spacing: .04em;
+  animation: mpWait 1.8s ease-in-out infinite;
+}
+@keyframes mpWait { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.mp-lobby-card .mp-note { margin-bottom: 14px; }
+
+.is-mobile .mp-card { width: 94%; padding: 14px 14px 12px; max-height: 94vh; max-height: 94dvh; }
+.is-mobile .mp-card h2 { font-size: 19px; margin-bottom: 3px; }
+.is-mobile .mp-lede { font-size: 10.5px; line-height: 1.55; margin-bottom: 8px; }
+.is-mobile .mp-grid { gap: 8px; }
+.is-mobile .mp-box { padding: 8px 9px 7px; }
+.is-mobile .mp-box h3 { font-size: 12.5px; margin-bottom: 6px; }
+.is-mobile .mp-field { font-size: 10px; margin-bottom: 5px; gap: 5px; }
+.is-mobile .mp-field > span { flex-basis: 52px; }
+.is-mobile .mp-field input { padding: 4px 6px; font-size: 11.5px; }
+.is-mobile .mp-box > .btn { padding: 6px 8px; font-size: 11.5px; }
+.is-mobile .mp-role { padding: 5px 6px; }
+.is-mobile .mp-role b { font-size: 10.5px; }
+.is-mobile .mp-role small { font-size: 8px; }
+.is-mobile .mp-roles { gap: 5px; margin-bottom: 6px; }
+.is-mobile .mp-note { font-size: 8.5px; line-height: 1.45; margin-top: 5px; }
+.is-mobile #mpRoomCode { font-size: 24px; }
+.is-mobile .mp-code-row { margin-bottom: 7px; font-size: 10.5px; }
+.is-mobile .mp-slot { padding: 5px 8px; font-size: 10.5px; gap: 7px; }
+.is-mobile .mp-slot-role { flex-basis: 62px; }
+.is-mobile .mp-status { font-size: 10.5px; margin-top: 5px; }
+.is-mobile .mp-actions { margin-top: 8px; gap: 7px; }
+.is-mobile .mp-x { top: 5px; right: 5px; width: 24px; height: 24px; font-size: 16px; }
+.is-mobile .mp-lobby-card { padding: 14px 16px 12px; }
+.is-mobile .mp-lobby-role { font-size: 11px; margin-bottom: 7px; }
+.is-mobile .mp-lobby-grid { gap: 5px; margin-bottom: 7px; }
+.is-mobile .mp-lobby-grid .mp-stat { padding: 5px 3px; }
+.is-mobile .mp-lobby-grid .mp-stat span { font-size: 8px; margin-bottom: 1px; }
+.is-mobile .mp-lobby-grid .mp-stat b { font-size: 10px; }
+.is-mobile .mp-lobby-wait { font-size: 10.5px; margin: 2px 0 5px; padding: 5px 6px; }
+.is-mobile .mp-lobby-card .mp-note { margin-bottom: 8px; }
+.is-mobile #netChip { top: 4px; max-width: 40%; padding: 2px 8px; font-size: 8.5px; }
+.is-mobile #hudNetBtn { /* same as other hud buttons */ }
+@media (max-width: 560px) {
+  .mp-grid { grid-template-columns: 1fr; }
+}
 
 </style>
 </head>
@@ -1982,6 +2216,7 @@ html.reduce-motion *::after {
         <button id="musicToggle" class="music-btn" type="button" aria-label="背景音樂" title="背景音樂">♪</button>
         <button id="wardrobeBtn" class="music-btn wardrobe-btn" type="button" aria-label="服裝室" title="服裝室">服</button>
         <button id="hudMuseumBtn" class="music-btn wardrobe-btn" type="button" aria-label="戰史館" title="戰史館">史</button>
+        <button id="hudNetBtn" class="music-btn wardrobe-btn net-btn" type="button" aria-label="連機作戰" title="連機作戰">聯</button>
         <button id="hudAccountBtn" class="music-btn wardrobe-btn" type="button" aria-label="玩家帳號" title="玩家帳號">帳</button>
         <button id="hudSettingsBtn" class="music-btn wardrobe-btn" type="button" aria-label="設定" title="設定">設</button>
       </div>
@@ -2038,6 +2273,82 @@ html.reduce-motion *::after {
     <button id="battleSpeed" class="hidden" type="button" aria-label="戰鬥速度">1× <small>F</small></button>
 
     <div id="toast" class="hidden"></div>
+
+    <!-- 連機作戰：房間與加入 -->
+    <div id="mpModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+      <div class="card mp-card">
+        <div class="card-kicker">連機作戰 · 同一場烽火</div>
+        <h2 id="mpTitle">和朋友一起打仗</h2>
+        <p class="mp-lede" id="mpLede">在原本的主線戰役裡連線：隊友加入你的戰場並肩作戰，敵軍玩家操控敵方指揮官與你對抗。房主的章節進度、獎勵與戰果照常寫入存檔；加入者不會改動自己的存檔。</p>
+
+        <div id="mpHome" class="mp-pane">
+          <div class="mp-grid">
+            <div class="mp-box">
+              <h3>開房間（房主）</h3>
+              <label class="mp-field"><span>你的暱稱</span><input id="mpHostName" type="text" maxlength="10" placeholder="房主" autocomplete="off" /></label>
+              <button id="btnMpHost" class="btn primary" type="button">建立連機房間</button>
+              <p class="mp-note">房間開著時，照常按「開始遊戲／繼續進度」玩主線；每次你親自駕駛坦克或戰機，連上的隊友與敵軍就會一起進入同一場戰鬥。</p>
+            </div>
+            <div class="mp-box">
+              <h3>加入房間</h3>
+              <label class="mp-field"><span>房間代碼</span><input id="mpJoinCode" type="text" maxlength="6" placeholder="例如 K7M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label>
+              <label class="mp-field"><span>你的暱稱</span><input id="mpJoinName" type="text" maxlength="10" placeholder="隊友" autocomplete="off" /></label>
+              <div class="mp-roles">
+                <button type="button" class="mp-role active" data-mprole="ally"><b>並肩作戰</b><small>和房主一起出擊</small></button>
+                <button type="button" class="mp-role" data-mprole="enemy"><b>扮演敵軍</b><small>操控敵方指揮官</small></button>
+              </div>
+              <button id="btnMpJoin" class="btn primary" type="button">加入房間</button>
+              <p class="mp-note" id="mpJoinNote">加入者請在開場畫面加入；連線後會先在大廳等待，房主開始或正在進行戰鬥時，你會自動進入同一場戰場。</p>
+            </div>
+          </div>
+          <p id="mpHomeMsg" class="account-msg"></p>
+        </div>
+
+        <div id="mpHostPane" class="mp-pane hidden">
+          <div class="mp-code-row">
+            <span>房間代碼</span>
+            <b id="mpRoomCode">-----</b>
+            <button id="btnMpCopy" class="mini-btn" type="button">複製代碼</button>
+          </div>
+          <div class="mp-slots" id="mpHostSlots"></div>
+          <p class="mp-status" id="mpHostStatus"></p>
+          <p class="mp-note">把房間代碼給朋友，在他們的開場畫面點「連機作戰」→ 加入房間。你可以關閉這個視窗繼續玩主線，房間會保持開啟；HUD 的「聯」或上方連機列可隨時查看。</p>
+          <div class="mp-actions">
+            <button id="btnMpHostResume" class="btn primary" type="button">回到遊戲</button>
+            <button id="btnMpHostClose" class="btn ghost" type="button">關閉房間</button>
+          </div>
+        </div>
+
+        <div id="mpGuestPane" class="mp-pane hidden">
+          <div class="mp-guest-head">
+            <span>房間 <b id="mpGuestCode">-----</b></span>
+            <span>身分 <b id="mpGuestRole">隊友</b></span>
+            <span id="mpGuestTransport">連線中…</span>
+          </div>
+          <p class="mp-status" id="mpGuestStatus">正在連線…</p>
+          <div id="mpGuestFighters" class="mp-slots"></div>
+          <p class="mp-note" id="mpGuestInfo">加入後不會改動你原本的存檔；戰鬥結果與獎勵只寫入房主的存檔。</p>
+          <div class="mp-actions">
+            <button id="btnMpGuestLeave" class="btn ghost" type="button">離開房間</button>
+          </div>
+        </div>
+        <button id="btnMpClose" class="mp-x" type="button" aria-label="關閉">×</button>
+      </div>
+    </div>
+
+    <!-- 加入者大廳：等待房主開戰 -->
+    <div id="mpGuestLobby" class="overlay hidden">
+      <div class="card mp-lobby-card">
+        <div class="card-kicker" id="mpLobbyKicker">連機作戰 · 大廳</div>
+        <h2 id="mpLobbyTitle">已加入房主的戰場</h2>
+        <p class="mp-lobby-role" id="mpLobbyRole"></p>
+        <div id="mpLobbyCampaign" class="mp-lobby-grid"></div>
+        <p class="mp-lobby-wait" id="mpLobbyWait">等待房主展開戰鬥…</p>
+        <p class="mp-note">房主開始（或正在進行）坦克、戰機戰鬥時，你會自動進入同一場戰場；戰果只計入房主的存檔。</p>
+        <button id="btnMpLobbyLeave" class="btn ghost" type="button">離開房間</button>
+      </div>
+    </div>
+    <button id="netChip" class="hidden" type="button"></button>
 
     <!-- 大地圖行動按鈕 -->
     <div id="mapActions" class="hidden">
@@ -2133,6 +2444,7 @@ html.reduce-motion *::after {
 
         <div class="title-actions">
           <button id="btnStart" class="btn primary big">開始遊戲</button>
+          <button id="btnMultiplayer" class="btn ghost" type="button">連機作戰</button>
           <button id="btnRules" class="btn ghost">遊戲說明</button>
         </div>
         <div class="title-foot">
@@ -2168,6 +2480,7 @@ html.reduce-motion *::after {
           <li class="mobile-only"><b>地圖視角：</b>手機版戰略地圖是全螢幕的，預設跟隨你的位置；可用「全圖」按鈕看整個中國。點城市會自動走過去，走到城市附近再用下方按鈕進攻或增兵。</li>
           <li><b>簡化戰爭：</b>在大地圖走到自己的城市可按 E 徵兵；走到敵方城市可按 E 進攻。勝負會直接改變控制區。每章主動進攻敵城有次數上限（國軍 2 次、共軍 4 次）；失敗或撤退算 1 次，取消不算，中立進駐不計次數，章節切換時重置。</li>
           <li><b>親自出擊：</b>進攻敵方城市時，可選擇親自駕駛戰機或坦克。戰機要擊落敵機與王牌；坦克要擊毀敵軍裝甲排與指揮車。操作取勝可拿下城市，撤退或戰敗會打擊民心。</li>
+          <li><b>連機作戰：</b>在開場畫面按「連機作戰」，可建立房間或輸入 5 碼房間代碼加入。房主照常玩原本的主線戰役；每當房主親自駕駛坦克或戰機，連上的「隊友」會以第二輛我方載具一起作戰，「敵軍」玩家則操控敵方指揮車或王牌戰機加入同一場戰鬥；戰鬥結果、領土、民心與獎勵都照原本規則計入房主的存檔，加入者不會改動自己的存檔。房間連線優先以 WebRTC 直連，若網路受限會自動改走中繼。房主的遊戲中可按 HUD 的「聯」查看房間；加入者在開場畫面加入後會先在大廳等待，房主開戰時自動進入戰場。</li>
           <li class="desktop-only"><b>戰鬥操作：</b>WASD／方向鍵移動，<b>空白鍵</b>射擊，<b>E</b> 使用炸彈或煙幕，<b>F</b> 切換 1×／2×／3× 戰鬥速度，<b>Esc</b> 撤退。坦克的砲塔會跟著滑鼠瞄準；戰機需按住射擊鍵開火。</li>
           <li class="mobile-only"><b>戰鬥操作：</b>滑動螢幕移動，右下「射擊」按住開火，「炸彈／煙幕」按鈕使用特殊武器；右上可切換戰鬥速度或撤退。</li>
           <li><b>結局：</b>「全國底定」與隱藏台灣線只在最後一章結束時結算；提前統一不會跳過剩餘劇情，敵軍仍會反撲。所有章節結束後，依最終戰局、關鍵城市與你的選擇，走向不同結局。</li>
@@ -8578,6 +8891,8 @@ function startBattle(type, city) {
   };
   if (type === 'tank') initTankBattle(b);
   else initPlaneBattle(b);
+  mpHostOnBattleCreated(b);
+  b.netHost = !!b.net;
 
   S.battle = b;
   keys[' '] = false;
@@ -8613,6 +8928,7 @@ function finishBattle(win, kind = '') {
 function retreatBattle() {
   const b = S.battle;
   if (!b || b.state !== 'fight' || S.card) return;
+  if (b.netGuest) { mpGuestLeaveRoom('已離開連機戰場'); return; }
   finishBattle(false, 'retreat');
 }
 
@@ -8645,7 +8961,7 @@ function showBattleResult() {
     `投入兵力 2 · 目前兵力 ${S.troops} · 民心 ${Math.round(S.morale)}` +
     (battleGold ? `<br>戰利品：金幣 +${battleGold}${dailyBonus ? `（含每日首勝 +${dailyBonus}）` : ''}` : '');
 
-  showCard({
+  const cardOpts = {
     kicker: win ? '親自出擊 · 勝利' : (retreat ? '親自出擊 · 撤退' : '親自出擊 · 戰敗'),
     title: win ? `攻克 ${city.name}` : (retreat ? `撤離 ${city.name}` : `${city.name} 攻勢受挫`),
     date: S.date,
@@ -8666,7 +8982,14 @@ function showBattleResult() {
       updateTouchUI();
       addToast(win ? `${city.name}已在我方控制之下` : '部隊已撤回，整補後再戰', win ? 'good' : 'bad');
     }
-  });
+  };
+  const hostContinue = cardOpts.onContinue;
+  cardOpts.onContinue = () => {
+    hostContinue();
+    mpHostAfterBattleCard(b);
+  };
+  if (b.netHost) mpHostSendBattleEnd(b, cardOpts);
+  showCard(cardOpts);
 }
 
 /* ---------------- 戰機／坦克共用 ---------------- */
@@ -8680,6 +9003,7 @@ function updateBattle(dt) {
 
 function updateBattleStep(b, dt) {
   if (!b) return;
+  if (b.netGuest) { updateNetGuestBattle(b, dt); return; }
   b.t += dt;
   b.shake = SETTINGS.motion ? Math.max(0, b.shake - dt * 22) : 0;
   b.hitFlash = Math.max(0, b.hitFlash - dt * 2.4);
@@ -8699,6 +9023,7 @@ function updateBattleStep(b, dt) {
 function cycleBattleSpeed() {
   const b = S.battle;
   if (!b || b.state !== 'fight') return;
+  if (b.netGuest) { addToast('連機戰鬥的節奏由房主掌控', 'good'); return; }
   b.speed = (clamp(Math.round(Number(b.speed) || 1), 1, 3) % 3) + 1;
   SETTINGS.battleSpeed = b.speed;
   saveSettings();
@@ -8711,7 +9036,7 @@ function syncBattleSpeedButton() {
   const btn = $('#battleSpeed');
   if (!btn) return;
   const b = S.battle;
-  const show = S.mode === 'battle' && !S.card;
+  const show = S.mode === 'battle' && !S.card && !(b && b.netGuest);
   btn.classList.toggle('hidden', !show);
   if (show) {
     const label = String(b && b.speed ? b.speed : 1);
@@ -8725,6 +9050,7 @@ function syncBattleSpeedButton() {
 function fireBattle() {
   const b = S.battle;
   if (!b || b.state !== 'fight' || S.card) return;
+  if (b.netGuest) { b.netTapFire = true; return; }
   if (b.type === 'tank') tankFire(b);
   else planeFire(b);
 }
@@ -8732,6 +9058,11 @@ function fireBattle() {
 function battleSpecial() {
   const b = S.battle;
   if (!b || b.state !== 'fight' || S.card) return;
+  if (b.netGuest) {
+    b.netSpecialSeq = (b.netSpecialSeq || 0) + 1;
+    mpGuestSendInput(b, true);
+    return;
+  }
   if (b.type === 'tank') tankSmoke(b);
   else planeBomb(b);
 }
@@ -8739,6 +9070,7 @@ function battleSpecial() {
 function addBattleFloat(b, text, x, y, color = '#f0dc9a') {
   b.floats.push({ text, x, y, t: 0, life: 1.1, color });
   if (b.floats.length > 24) b.floats.shift();
+  if (b.netHost && b.net && b.net.captureEvents) netHostEvent(b, ['fl', text, Math.round(x), Math.round(y), color]);
 }
 
 function updateBattleFloats(b, dt) {
@@ -8747,7 +9079,7 @@ function updateBattleFloats(b, dt) {
 }
 
 function addBattleEffect(b, kind, x, y, opts = {}) {
-  b.effects.push({
+  const eff = {
     kind, x, y,
     t: 0,
     life: opts.life || 0.5,
@@ -8756,8 +9088,19 @@ function addBattleEffect(b, kind, x, y, opts = {}) {
     vx: opts.vx || 0,
     vy: opts.vy || 0,
     rot: opts.rot || 0
-  });
+  };
+  b.effects.push(eff);
   if (b.effects.length > 220) b.effects.shift();
+  if (b.netHost && b.net && b.net.captureEvents) {
+    netHostEvent(b, ['fx', kind, Math.round(x * 10) / 10, Math.round(y * 10) / 10, {
+      r: Math.round(eff.r * 10) / 10,
+      life: Math.round(eff.life * 100) / 100,
+      color: eff.color,
+      vx: Math.round(eff.vx),
+      vy: Math.round(eff.vy),
+      rot: Math.round(eff.rot * 1000) / 1000
+    }]);
+  }
 }
 
 function battleExplosion(b, x, y, size = 1, color = '#f0a050') {
@@ -8807,6 +9150,9 @@ function battleNoise(ac) {
 }
 
 function battleSfx(kind) {
+  if (S.battle && S.battle.netHost && S.battle.net && S.battle.net.captureEvents) {
+    netHostEvent(S.battle, ['sfx', kind]);
+  }
   try {
     if (!window.Music || !Music.ctx || Music.enabled === false) return;
     const ac = Music.ctx;
@@ -9817,6 +10163,7 @@ function spawnTankEnemy(b, at) {
   const vp = b.city.vp || 2;
   const hp = Math.round((44 + S.diff * 9 + vp * 3) * sc.hp);
   b.enemies.push({
+    id: netEntityId(),
     x: pt.x, y: pt.y,
     hull: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
     turret: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
@@ -9836,6 +10183,7 @@ function spawnTankElite(b) {
   const sc = b.scale || battleScaling(b.city);
   const hp = Math.round((110 + S.diff * 14 + (b.city.vp || 2) * 6) * sc.hp);
   b.enemies.push({
+    id: netEntityId(),
     x: pt.x, y: pt.y,
     hull: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
     turret: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
@@ -9938,9 +10286,19 @@ function updateTankBattle(b, dt) {
   p.turret = angleLerp(p.turret, tankAimAngle(b), Math.min(1, dt * 12));
 
   if ((keys[' '] || keys['j']) && p.cooldown <= 0) tankFire(b);
+  if (b.ally) updateTankAlly(b, dt);
   updateBattleCamera(b, dt);
 
-  if (!b.aceSpawned && b.kills >= b.aceAt) {
+  if (b.netAceMode) {
+    /* 連機敵軍：指揮車從開戰就在場上，一般敵軍持續補充到足以達成擊毀目標 */
+    const regular = b.enemies.reduce((n, e) => n + (e === b.netAce ? 0 : 1), 0);
+    const need = Math.max(0, b.goal - b.kills - (b.aceDead ? 0 : 1));
+    b.spawnTimer -= dt;
+    if (b.spawnTimer <= 0 && regular < b.maxAlive && regular < need) {
+      spawnTankEnemy(b);
+      b.spawnTimer = Math.max(0.85, 2.4 - S.diff * 0.15 - (b.city.tier || 1) * 0.07) + Math.random() * 0.7;
+    }
+  } else if (!b.aceSpawned && b.kills >= b.aceAt) {
     spawnTankElite(b);
   } else if (!b.aceSpawned) {
     b.spawnTimer -= dt;
@@ -9970,7 +10328,8 @@ function updateTankBattle(b, dt) {
 }
 
 function updateTankEnemy(b, e, dt) {
-  const p = b.player;
+  if (e.netOwner) { updateTankNetEnemy(b, e, dt); return; }
+  const p = tankAIPickTarget(b, e);
   e.hit = Math.max(0, e.hit - dt);
   const dx = p.x - e.x, dy = p.y - e.y;
   const dist = Math.hypot(dx, dy) || 1;
@@ -10049,7 +10408,7 @@ function tankLineClear(b, x1, y1, x2, y2) {
 }
 
 function tankEnemyFire(b, e) {
-  const p = b.player;
+  const p = tankAIPickTarget(b, e);
   let a = Math.atan2(p.y - e.y, p.x - e.x);
   if (b.smoke > 0) a += (Math.random() - 0.5) * 0.55;
   const shots = e.elite ? 2 : 1;
@@ -10112,6 +10471,11 @@ function updateTankBullets(b, dt) {
     }
     if (Math.hypot(p.x - s.x, p.y - s.y) < p.r + 5) {
       damageTankPlayer(b, s.damage, s.x, s.y);
+      b.ebullets.splice(i, 1);
+      continue;
+    }
+    if (b.ally && b.ally.alive && Math.hypot(b.ally.x - s.x, b.ally.y - s.y) < b.ally.r + 5) {
+      damageTankAlly(b, s.damage, s.x, s.y);
       b.ebullets.splice(i, 1);
     }
   }
@@ -10226,6 +10590,7 @@ function spawnPlaneEnemy(b) {
   const hp = Math.max(1, Math.round((diver ? 1 : 2) * sc.hp));
   const x = 70 + Math.random() * 820;
   b.enemies.push({
+    id: netEntityId(),
     x, y: -50,
     baseX: x,
     vx: 0,
@@ -10249,6 +10614,7 @@ function spawnPlaneAce(b) {
   const baseHp = 10 + S.diff * 2 + tier * 2.2;
   const hp = Math.max(8, Math.round(baseHp * (0.85 + (sc.hp - 1) * 0.45)));
   b.enemies.push({
+    id: netEntityId(),
     x: 480, y: -60,
     baseX: 480,
     vx: 0,
@@ -10322,6 +10688,7 @@ function updatePlaneBattle(b, dt) {
   p.bank += ((p.vx / 300) * 0.32 - p.bank) * Math.min(1, dt * 8);
 
   if (keys[' '] || keys['j']) planeFire(b);
+  if (b.ally) updatePlaneAlly(b, dt);
 
   b.scroll += dt * 72;
   b.clouds.forEach(c => {
@@ -10329,7 +10696,15 @@ function updatePlaneBattle(b, dt) {
     if (c.y > 640) { c.y = -80; c.x = Math.random() * 1060 - 50; }
   });
 
-  if (!b.aceSpawned && b.kills >= b.aceAt) {
+  if (b.netAceMode) {
+    const regular = b.enemies.reduce((n, e) => n + (e === b.netAce ? 0 : 1), 0);
+    const need = Math.max(0, b.goal - b.kills - (b.aceDead ? 0 : 1));
+    b.spawnTimer -= dt;
+    if (b.spawnTimer <= 0 && regular < b.maxAlive && regular < need) {
+      spawnPlaneEnemy(b);
+      b.spawnTimer = Math.max(0.55, 1.65 - S.diff * 0.12 - (b.city.tier || 1) * 0.05) + Math.random() * 0.55;
+    }
+  } else if (!b.aceSpawned && b.kills >= b.aceAt) {
     spawnPlaneAce(b);
   } else if (!b.aceSpawned) {
     b.spawnTimer -= dt;
@@ -10339,17 +10714,21 @@ function updatePlaneBattle(b, dt) {
     }
   }
 
+  const ally = b.ally && b.ally.alive ? b.ally : null;
   for (let i = b.enemies.length - 1; i >= 0; i--) {
     const e = b.enemies[i];
     e.hit = Math.max(0, e.hit - dt);
-    if (e.type === 'ace') {
+    if (e.netOwner) {
+      updatePlaneNetEnemy(b, e, dt);
+    } else if (e.type === 'ace') {
       if (e.y < 112) e.y += e.vy * dt;
       e.x = 480 + Math.sin(b.t * 0.8) * 300;
       e.angle = Math.PI / 2;
     } else if (e.type === 'diver') {
+      const tp = planeAIPickTarget(b, e);
       e.y += e.vy * dt;
-      e.x += (p.x - e.x) * Math.min(1, dt * 0.7);
-      e.angle = Math.atan2(p.y - e.y, p.x - e.x);
+      e.x += (tp.x - e.x) * Math.min(1, dt * 0.7);
+      e.angle = Math.atan2(tp.y - e.y, tp.x - e.x);
     } else {
       e.y += e.vy * dt;
       e.x = e.baseX + Math.sin(b.t * 1.4 + e.phase) * e.sway;
@@ -10357,11 +10736,13 @@ function updatePlaneBattle(b, dt) {
     }
     e.x = clamp(e.x, 24, 936);
 
-    e.fireCd -= dt;
-    if (e.fireCd <= 0 && e.y > 8 && e.y < 430) {
-      planeEnemyFire(b, e);
-      e.fireCd = (e.elite ? 1.3 : 1.7) * (b.scale ? b.scale.fire : 1) + Math.random() * 1.2 - S.diff * 0.05;
-      e.fireCd = Math.max(0.65, e.fireCd);
+    if (!e.netOwner) {
+      e.fireCd -= dt;
+      if (e.fireCd <= 0 && e.y > 8 && e.y < 430) {
+        planeEnemyFire(b, e);
+        e.fireCd = (e.elite ? 1.3 : 1.7) * (b.scale ? b.scale.fire : 1) + Math.random() * 1.2 - S.diff * 0.05;
+        e.fireCd = Math.max(0.65, e.fireCd);
+      }
     }
 
     if (!e.elite && (e.y > 600 || e.x < -80 || e.x > 1040)) {
@@ -10379,6 +10760,16 @@ function updatePlaneBattle(b, dt) {
         e.hp -= 2;
       }
     }
+    if (ally && b.enemies.includes(e) && Math.hypot(e.x - ally.x, e.y - ally.y) < e.r + ally.r) {
+      const sc = b.scale || battleScaling(b.city);
+      if (!e.elite) {
+        damagePlaneEnemy(b, e, 99);
+        damagePlaneAlly(b, Math.round(20 * sc.dmg), ally.x, ally.y);
+      } else {
+        damagePlaneAlly(b, Math.round(26 * sc.dmg), ally.x, ally.y);
+        e.hp -= 2;
+      }
+    }
   }
 
   updatePlaneBullets(b, dt);
@@ -10387,7 +10778,7 @@ function updatePlaneBattle(b, dt) {
 }
 
 function planeEnemyFire(b, e) {
-  const p = b.player;
+  const p = planeAIPickTarget(b, e);
   const base = Math.atan2(p.y - e.y, p.x - e.x);
   const sc = b.scale || battleScaling(b.city);
   const shots = e.elite ? [-0.18, 0, 0.18] : [(Math.random() - 0.5) * 0.1];
@@ -10437,6 +10828,11 @@ function updatePlaneBullets(b, dt) {
     }
     if (Math.hypot(p.x - s.x, p.y - s.y) < p.r + s.r) {
       damagePlanePlayer(b, s.damage, s.x, s.y);
+      b.ebullets.splice(i, 1);
+      continue;
+    }
+    if (b.ally && b.ally.alive && Math.hypot(b.ally.x - s.x, b.ally.y - s.y) < b.ally.r + s.r) {
+      damagePlaneAlly(b, s.damage, s.x, s.y);
       b.ebullets.splice(i, 1);
     }
   }
@@ -13130,6 +13526,7 @@ function renderBattle() {
   if (b.type === 'tank') renderTankBattle(b);
   else renderPlaneBattle(b);
   drawBattleHud(b);
+  if (b.netGuest) drawNetGuestHud(b);
 }
 
 function battleShake(b) {
@@ -13152,9 +13549,10 @@ function renderTankBattle(b) {
   drawTankPickups(b);
 
   const units = b.enemies.map(e => ({ e, player: false }));
+  if (b.ally && b.ally.alive) units.push({ e: b.ally, player: true, ally: true });
   units.push({ e: b.player, player: true });
   units.sort((a, c) => a.e.y - c.e.y);
-  units.forEach(u => drawTankUnit(ctx, u.e, u.player, b));
+  units.forEach(u => drawTankUnit(ctx, u.e, u.player, b, null, u.ally ? 'default' : undefined));
 
   b.bullets.forEach(s => {
     ctx.save();
@@ -13354,7 +13752,9 @@ function battlePalette(kind, side, elite) {
 }
 
 function battlePlayerPalette(kind) {
-  return battlePalette(kind, S.side, false);
+  const b = S.battle;
+  const side = (b && b.netGuest && b.netSide) ? b.netSide : S.side;
+  return battlePalette(kind, side, false);
 }
 
 function battleEnemyPalette(kind, b, elite) {
@@ -13583,6 +13983,12 @@ function drawTankUnit(g, e, isPlayer, b, palOverride, skinOverride) {
   }
   g.restore();
 
+  if (isPlayer && e.isAlly) {
+    g.fillStyle = '#bfe0ff';
+    g.font = 'bold 9px "Noto Sans TC", sans-serif';
+    g.textAlign = 'center';
+    g.fillText('隊友', 0, -32);
+  }
   if (isPlayer) {
     const pulse = 0.55 + 0.35 * Math.sin(S.time * 4);
     g.strokeStyle = `rgba(${pal.ring},${pulse})`;
@@ -13621,6 +14027,7 @@ function renderPlaneBattle(b) {
   drawPlanePickups(b);
 
   b.enemies.slice().sort((a, c) => a.y - c.y).forEach(e => drawPlaneUnit(ctx, e, false, b));
+  if (b.ally && b.ally.alive) drawPlaneUnit(ctx, b.ally, true, b, null, 'default');
   drawPlaneUnit(ctx, b.player, true, b);
 
   b.bullets.forEach(s => {
@@ -14493,6 +14900,15 @@ function drawPlaneUnit(g, e, isPlayer, b, palOverride, skinOverride) {
   }
   g.restore();
 
+  if (isPlayer && e.isAlly) {
+    g.save();
+    g.fillStyle = '#bfe0ff';
+    g.font = 'bold 9px "Noto Sans TC", sans-serif';
+    g.textAlign = 'center';
+    g.fillText('隊友', e.x, e.y - 36);
+    g.restore();
+  }
+
   if (!isPlayer && e.hp < e.maxHp) {
     const w = e.elite ? 56 : 34;
     const pct = clamp(e.hp / e.maxHp, 0, 1);
@@ -14682,7 +15098,8 @@ function drawBattleHud(b) {
 
   let special;
   if (b.type === 'tank') {
-    special = b.smoke > 0 ? `煙幕掩護 ${Math.ceil(b.smoke)}s` : (b.smokeCd > 0 ? `煙幕 ${Math.ceil(b.smokeCd)}s` : '煙幕就緒 · E');
+    const cd = b.netGuest && b.netRole === 'ally' ? Math.max(0, b.netAllySmokeCd || 0) : Math.max(0, b.smokeCd || 0);
+    special = b.smoke > 0 ? `煙幕掩護 ${Math.ceil(b.smoke)}s` : (cd > 0 ? `煙幕 ${Math.ceil(cd)}s` : '煙幕就緒 · E');
   } else {
     special = `炸彈 ×${b.bombs} · E`;
   }
@@ -14696,9 +15113,20 @@ function drawBattleHud(b) {
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(236,226,200,.5)';
     ctx.font = '11px "Noto Sans TC", sans-serif';
-    const hint = b.type === 'plane'
-      ? 'WASD／方向鍵移動 · 按住空白鍵射擊 · E 投彈 · Esc 撤退'
-      : 'WASD／方向鍵移動 · 空白鍵射擊 · 滑鼠瞄準 · E 煙幕 · Esc 撤退';
+    let hint;
+    if (b.netGuest) {
+      hint = b.netRole === 'ally'
+        ? (b.type === 'plane'
+          ? 'WASD／方向鍵移動 · 按住空白鍵射擊 · E 投彈 · Esc 離開房間'
+          : 'WASD／方向鍵移動 · 空白鍵射擊 · 滑鼠瞄準 · E 煙幕 · Esc 離開房間')
+        : (b.type === 'plane'
+          ? 'WASD／方向鍵移動敵機 · 按住空白鍵射擊 · Esc 離開房間'
+          : 'WASD／方向鍵移動指揮車 · 空白鍵射擊 · 滑鼠瞄準 · Esc 離開房間');
+    } else {
+      hint = b.type === 'plane'
+        ? 'WASD／方向鍵移動 · 按住空白鍵射擊 · E 投彈 · Esc 撤退'
+        : 'WASD／方向鍵移動 · 空白鍵射擊 · 滑鼠瞄準 · E 煙幕 · Esc 撤退';
+    }
     ctx.fillText(T(hint), 480, 526);
     ctx.restore();
   }
@@ -14776,7 +15204,15 @@ function setObjective(text) {
 
 function updateHud() {
   const battleExit = $('#battleExit');
-  if (battleExit) battleExit.classList.toggle('hidden', S.mode !== 'battle' || !!S.card);
+  if (battleExit) {
+    battleExit.classList.toggle('hidden', S.mode !== 'battle' || !!S.card);
+    const guestFight = S.mode === 'battle' && S.battle && S.battle.netGuest;
+    const label = guestFight ? '離開房間 <small>Esc</small>' : '撤退 <small>Esc</small>';
+    if (battleExit.dataset.label !== label) {
+      battleExit.dataset.label = label;
+      battleExit.innerHTML = label;
+    }
+  }
   syncBattleSpeedButton();
   if (S.mode === 'battle') {
     $('#hud').classList.add('hidden');
@@ -14906,6 +15342,7 @@ function fadeTo(fn) {
 window.addEventListener('keydown', e => {
   const kickedEl = $('#kickedModal');
   if (kickedEl && !kickedEl.classList.contains('hidden')) { e.preventDefault(); return; }
+  if (e.defaultPrevented || isUiModalOpen()) return;
   const k = e.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'enter'].includes(k)) e.preventDefault();
   keys[k] = true;
@@ -17291,7 +17728,7 @@ function wearUnlockedItem() {
 
 /* 有 modal 開啟時暫停場景，避免玩者在換衣服時人物還在走。 */
 function isUiModalOpen() {
-  return ['#accountModal', '#wardrobeModal', '#unlockScreen', '#rulesModal', '#museumModal', '#settingsModal', '#guideModal', '#kickedModal'].some(sel => {
+  return ['#accountModal', '#wardrobeModal', '#unlockScreen', '#rulesModal', '#museumModal', '#settingsModal', '#guideModal', '#kickedModal', '#mpModal', '#mpGuestLobby'].some(sel => {
     const el = $(sel);
     return el && !el.classList.contains('hidden');
   });
@@ -18451,6 +18888,7 @@ function bindUI() {
     startPrologue();
   };
   $('#btnStart').addEventListener('click', startGame);
+  $('#btnMultiplayer').addEventListener('click', openMultiplayer);
   $('#nameInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); startGame(); }
   });
@@ -18595,17 +19033,2776 @@ function bindUI() {
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!$('#kickedModal').classList.contains('hidden')) return;
-    if (!$('#guideModal').classList.contains('hidden')) { closeGuide(); return; }
-    if (!$('#settingsModal').classList.contains('hidden')) { closeSettings(); return; }
-    if (!$('#museumModal').classList.contains('hidden')) { closeMuseum(); return; }
-    if (!$('#unlockScreen').classList.contains('hidden')) { closeUnlockScreen(); return; }
-    if (!$('#wardrobeModal').classList.contains('hidden')) { closeWardrobe(); return; }
-    if (!$('#accountModal').classList.contains('hidden')) { closeAccountModal(); return; }
-    if (!$('#rulesModal').classList.contains('hidden')) { $('#rulesModal').classList.add('hidden'); }
+    const dismiss = fn => { e.preventDefault(); e.stopPropagation(); fn(); };
+    if (!$('#guideModal').classList.contains('hidden')) return dismiss(closeGuide);
+    if (!$('#settingsModal').classList.contains('hidden')) return dismiss(closeSettings);
+    if (!$('#museumModal').classList.contains('hidden')) return dismiss(closeMuseum);
+    if (!$('#unlockScreen').classList.contains('hidden')) return dismiss(closeUnlockScreen);
+    if (!$('#wardrobeModal').classList.contains('hidden')) return dismiss(closeWardrobe);
+    if (!$('#accountModal').classList.contains('hidden')) return dismiss(closeAccountModal);
+    if (!$('#rulesModal').classList.contains('hidden')) return dismiss(() => $('#rulesModal').classList.add('hidden'));
   });
 
   bindTouchControls();
 }
+
+/* ============================================================
+   連機作戰（房主權威模擬）
+   ============================================================ */
+/* ===== mp_part01.js ===== */
+/* ============================================================
+   連機作戰：在原本的主線戰役裡連線
+   - 房主權威模擬：房主照常走原本 startBattle／finishBattle／showBattleResult
+   - 加入者（隊友／敵軍）只鏡像房主傳來的戰場，不改動自己的存檔
+   - 訊號與中繼使用 textdb.online 的 fh1945mp- 專用鍵，
+     不碰既有 fh1945-* 帳號存檔鍵，也不上傳帳密或存檔內容
+   ============================================================ */
+const MP_BASE = 'https://textdb.online';
+const MP_ICE = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' }
+];
+const MP_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const MP_ROLE_LABEL = { ally: '隊友', enemy: '敵軍' };
+const MP_ROLE_DESC = {
+  ally: '並肩作戰 · 操控我方第二台坦克／戰機',
+  enemy: '扮演敵軍 · 操控敵方指揮車／王牌飛行員'
+};
+const MP_HOST = {
+  active: false, busy: false, code: '', hid: '', name: '',
+  slots: {}, seenJoinRids: {}, battleSeq: 0,
+  signalTimer: null, tickTimer: null, roomTimer: null,
+  signalBusy: false, roomBusy: false, uiSig: '',
+  lastRoomPostAt: 0, createdAt: 0
+};
+const MP_GUEST = {
+  active: false, busy: false, stage: '', code: '', gid: '', name: '', role: 'ally',
+  joinRid: '', joined: false, hostName: '', campaign: {}, lobbyPhase: 'lobby', hostSide: '',
+  loopTimer: null, ctrlSeq: 0, ctrl: [], ctrlAck: [], seenCtrl: {},
+  outSeq: 0, inputSeq: 0, lastJoinPostAt: 0, lastRelayPostAt: 0, lastOutPostAt: 0,
+  lastHostSeq: 0, lastHostTs: 0, lastHostAt: 0, joinStartedAt: 0, lastPollAt: 0,
+  joinBusy: false, pollBusy: false, relayBusy: false, relayDirty: false,
+  transport: 'relay', rtcAttempt: 0, rtcOfferId: 0, rtcOfferMsgId: 0, rtcStarting: false,
+  pc: null, dc: null, rtcTimer: null, rtcOpenedAt: 0, lastDcRecvAt: 0,
+  input: { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: 0 },
+  inBattle: false, bid: '', stageBeforeResult: '',
+  prevMode: 'title', prevBattle: null, prevTitleHidden: true, prevDialogue: null,
+  prevCard: null, prevBattleSelect: null,
+  lastFocusX: null, lastFocusY: null, lastSnapAt: 0,
+  uiSig: '', lastUiAt: 0
+};
+let mpJoinRole = 'ally';
+let mpEntitySeq = 0;
+let mpUiLastRefresh = 0;
+
+function netEntityId() { return ++mpEntitySeq; }
+function mpSleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+function mpEl(id) { return document.getElementById(id); }
+function mpSetText(el, text) {
+  const node = typeof el === 'string' ? mpEl(el) : el;
+  if (node && node.textContent !== String(text)) node.textContent = String(text);
+}
+function mpRoomKey(code) { return `fh1945mp-${code}-room`; }
+function mpLobbyKey(code) { return `fh1945mp-${code}-lobby`; }
+function mpHostKey(gid) { return `fh1945mp-${gid}-h`; }
+function mpGuestKey(gid) { return `fh1945mp-${gid}-j`; }
+
+function mpRandomCode(n) {
+  let s = '';
+  try {
+    const buf = new Uint8Array(n);
+    crypto.getRandomValues(buf);
+    for (let i = 0; i < n; i++) s += MP_CODE_CHARS[buf[i] % MP_CODE_CHARS.length];
+  } catch (_) {
+    for (let i = 0; i < n; i++) s += MP_CODE_CHARS[Math.floor(Math.random() * MP_CODE_CHARS.length)];
+  }
+  return s;
+}
+function mpRandomId(n = 12) {
+  const chars = 'abcdef0123456789';
+  let s = '';
+  try {
+    const buf = new Uint8Array(n);
+    crypto.getRandomValues(buf);
+    for (let i = 0; i < n; i++) s += chars[buf[i] % chars.length];
+  } catch (_) {
+    for (let i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return s;
+}
+function mpNormalizeCode(v) {
+  return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+}
+function mpValidCode(code) {
+  return code.length === 5 && Array.from(code).every(ch => MP_CODE_CHARS.includes(ch));
+}
+function mpSanitizeName(raw, fallback) {
+  const clean = String(raw == null ? '' : raw)
+    .replace(/[\u0000-\u001f\u007f<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const out = Array.from(clean).slice(0, 10).join('');
+  return out || fallback || '玩家';
+}
+function mpTransportLabel(t) { return t === 'rtc' ? '直連' : '中繼'; }
+function mpHostSlotsArray() {
+  return Object.keys(MP_HOST.slots).map(k => MP_HOST.slots[k]).filter(s => s && !s.removed);
+}
+function mpFindSlotByRole(role) {
+  return mpHostSlotsArray().find(s => s.role === role) || null;
+}
+function mpSeenMark(map, id) {
+  const key = String(id);
+  if (map[key]) return false;
+  map[key] = Date.now();
+  const keys = Object.keys(map);
+  if (keys.length > 160) {
+    keys.sort((a, b) => map[a] - map[b]);
+    keys.slice(0, 80).forEach(k => { delete map[k]; });
+  }
+  return true;
+}
+
+/* ---------------- 連機網路小工具 ---------------- */
+async function mpHttpGet(key, timeout = 3500) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, timeout) : null;
+  try {
+    const res = await fetch(`${MP_BASE}/${encodeURIComponent(key)}`, {
+      method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!res.ok) return { ok: false, status: res.status, text: '' };
+    return { ok: true, text: (await res.text()).trim() };
+  } catch (_) {
+    return { ok: false, status: 0, text: '' };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+async function mpHttpPost(key, value, timeout = 3500, keepalive = false) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, timeout) : null;
+  try {
+    const body = new URLSearchParams();
+    body.set('key', key);
+    body.set('value', value);
+    const res = await fetch(`${MP_BASE}/update`, {
+      method: 'POST', body, redirect: 'follow', cache: 'no-store',
+      keepalive: !!keepalive, signal: ctrl ? ctrl.signal : undefined
+    });
+    return { ok: res.ok, status: res.status };
+  } catch (_) {
+    return { ok: false, status: 0 };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+function mpParseJson(text) {
+  if (!text) return null;
+  try {
+    const obj = JSON.parse(text);
+    return obj && typeof obj === 'object' ? obj : null;
+  } catch (_) { return null; }
+}
+function mpWaitIce(pc, ms) {
+  return new Promise(resolve => {
+    if (!pc || pc.iceGatheringState === 'complete') { resolve(); return; }
+    let done = false;
+    let timer = null;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      try { pc.removeEventListener('icegatheringstatechange', onChange); } catch (_) {}
+      if (timer) clearTimeout(timer);
+      resolve();
+    };
+    const onChange = () => { if (pc.iceGatheringState === 'complete') finish(); };
+    try { pc.addEventListener('icegatheringstatechange', onChange); } catch (_) {}
+    timer = setTimeout(finish, ms || 2500);
+  });
+}
+function mpR1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
+function mpR2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+function mpR3(n) { return Math.round((Number(n) || 0) * 1000) / 1000; }
+
+/* ---------------- 連機 UI ---------------- */
+function mpHomeMessage(text, kind) {
+  const el = mpEl('mpHomeMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'account-msg' + (kind ? ' ' + kind : '');
+}
+function mpShowPane(name) {
+  const ids = { home: 'mpHome', host: 'mpHostPane', guest: 'mpGuestPane' };
+  Object.keys(ids).forEach(k => {
+    const el = mpEl(ids[k]);
+    if (el) el.classList.toggle('hidden', k !== name);
+  });
+}
+function mpFillStats(container, items) {
+  if (!container) return;
+  container.textContent = '';
+  items.forEach(it => {
+    const box = document.createElement('div');
+    box.className = 'mp-stat';
+    const label = document.createElement('span');
+    label.textContent = it[0];
+    const value = document.createElement('b');
+    value.textContent = it[1] == null || it[1] === '' ? '—' : String(it[1]);
+    box.appendChild(label);
+    box.appendChild(value);
+    container.appendChild(box);
+  });
+}
+function mpSlotRow(roleLabel, slot, emptyText) {
+  const row = document.createElement('div');
+  row.className = 'mp-slot' + (slot ? ' on' : '');
+  const dot = document.createElement('span');
+  dot.className = 'mp-slot-dot';
+  const role = document.createElement('span');
+  role.className = 'mp-slot-role';
+  role.textContent = roleLabel;
+  const name = document.createElement('span');
+  name.className = 'mp-slot-name';
+  name.textContent = slot ? slot.name : (emptyText || '等待加入…');
+  const state = document.createElement('span');
+  state.className = 'mp-slot-state';
+  if (!slot) state.textContent = '空位';
+  else if (slot.respawn > 0) state.textContent = `重組 ${Math.ceil(slot.respawn)}s`;
+  else state.textContent = `${mpTransportLabel(slot.transport)}${slot.inBattle ? ' · 戰鬥中' : ' · 待命'}`;
+  row.appendChild(dot);
+  row.appendChild(role);
+  row.appendChild(name);
+  row.appendChild(state);
+  return row;
+}
+function mpRenderHostPane() {
+  if (!MP_HOST.active) return;
+  mpSetText('mpRoomCode', MP_HOST.code);
+  const ally = mpFindSlotByRole('ally');
+  const enemy = mpFindSlotByRole('enemy');
+  const b = S.battle;
+  let status;
+  if (b && b.netHost && b.net && b.state === 'fight') {
+    status = `戰鬥進行中：${b.city.name} · 擊毀 ${b.kills}／${b.goal}`;
+    if (isUiModalOpen()) status += ' · 視窗開啟時戰鬥暫停';
+  } else if (!ally && !enemy) {
+    status = '房間已開啟，把代碼給朋友，等他們加入。';
+  } else {
+    const n = (ally ? 1 : 0) + (enemy ? 1 : 0);
+    const direct = (ally && ally.transport === 'rtc' ? 1 : 0) + (enemy && enemy.transport === 'rtc' ? 1 : 0);
+    status = `房間開放中 · ${n} 人已加入${direct ? `（${direct} 人直連）` : '（中繼連線）'}`;
+  }
+  mpSetText('mpHostStatus', status);
+  const sig = [MP_HOST.code, status,
+    ally ? `${ally.name}|${ally.transport}|${ally.inBattle}|${Math.ceil(ally.respawn || 0)}` : '-',
+    enemy ? `${enemy.name}|${enemy.transport}|${enemy.inBattle}|${Math.ceil(enemy.respawn || 0)}` : '-'
+  ].join(';');
+  if (MP_HOST.uiSig !== sig) {
+    MP_HOST.uiSig = sig;
+    const box = mpEl('mpHostSlots');
+    if (box) {
+      box.textContent = '';
+      box.appendChild(mpSlotRow('隊友', ally ? { name: ally.name, transport: ally.transport, inBattle: ally.inBattle, respawn: ally.respawn || 0 } : null, '等待隊友加入…'));
+      box.appendChild(mpSlotRow('敵軍', enemy ? { name: enemy.name, transport: enemy.transport, inBattle: enemy.inBattle, respawn: enemy.respawn || 0 } : null, '等待敵軍玩家…'));
+    }
+  }
+}
+function mpRenderGuestPane() {
+  if (!MP_GUEST.active) return;
+  mpSetText('mpGuestCode', MP_GUEST.code || '-----');
+  mpSetText('mpGuestRole', MP_ROLE_LABEL[MP_GUEST.role] || '隊友');
+  mpSetText('mpGuestTransport', MP_GUEST.joined
+    ? (MP_GUEST.transport === 'rtc' ? '直連' : '中繼')
+    : '連線中…');
+  let status = '正在尋找房主的房間…';
+  if (MP_GUEST.joined && MP_GUEST.stage === 'lobby') status = '已加入房間，在大廳等待房主開戰。';
+  else if (MP_GUEST.joined && MP_GUEST.stage === 'battle') status = `戰鬥中：${S.battle && S.battle.city ? S.battle.city.name : '房主的戰場'}`;
+  else if (MP_GUEST.joined && MP_GUEST.stage === 'result') status = '戰鬥結束，等候結算。';
+  else if (MP_GUEST.joined) status = '已連上房主，準備進入大廳…';
+  mpSetText('mpGuestStatus', status);
+  const sig = [MP_GUEST.code, MP_GUEST.hostName, MP_GUEST.name, MP_GUEST.role, MP_GUEST.transport,
+    MP_GUEST.stage, MP_GUEST.joined, status].join(';');
+  if (MP_GUEST.uiSig !== sig) {
+    MP_GUEST.uiSig = sig;
+    const box = mpEl('mpGuestFighters');
+    if (box) {
+      box.textContent = '';
+      box.appendChild(mpSlotRow('房主', MP_GUEST.joined ? {
+        name: MP_GUEST.hostName || '房主', transport: MP_GUEST.transport,
+        inBattle: MP_GUEST.stage === 'battle', respawn: 0
+      } : null, '連線中…'));
+      box.appendChild(mpSlotRow('你', MP_GUEST.joined ? {
+        name: MP_GUEST.name, transport: MP_GUEST.transport,
+        inBattle: MP_GUEST.stage === 'battle', respawn: 0
+      } : null, '尚未加入'));
+    }
+  }
+}
+function mpRenderLobby() {
+  if (!MP_GUEST.active || !MP_GUEST.joined) return;
+  const c = MP_GUEST.campaign || {};
+  mpSetText('mpLobbyTitle', `已加入 ${MP_GUEST.hostName || '房主'} 的戰場`);
+  mpSetText('mpLobbyRole', `你的身分：${MP_ROLE_DESC[MP_GUEST.role] || '隊友'} · ${mpTransportLabel(MP_GUEST.transport)}`);
+  const grid = mpEl('mpLobbyCampaign');
+  if (grid) {
+    const sig = [c.hostName, c.sideName, c.chapter, c.date, c.place, c.activity, MP_GUEST.transport].join(';');
+    if (grid.dataset.sig !== sig) {
+      grid.dataset.sig = sig;
+      mpFillStats(grid, [
+        ['房主', c.hostName || MP_GUEST.hostName],
+        ['陣營', c.sideName],
+        ['章節', c.chapter],
+        ['日期', c.date],
+        ['位置', c.place],
+        ['戰局', c.activity]
+      ]);
+    }
+  }
+  let wait = '等待房主展開下一場戰鬥…';
+  if (MP_GUEST.lobbyPhase === 'battle' || /戰鬥/.test(String(c.activity || ''))) {
+    wait = '房主正在戰鬥中，下一場開始時你會自動進場。';
+  }
+  mpSetText('mpLobbyWait', wait);
+}
+function mpUpdateChip() {
+  const chip = mpEl('netChip');
+  if (!chip) return;
+  let text = '';
+  let warn = false;
+  let show = false;
+  if (MP_HOST.active) {
+    const ally = mpFindSlotByRole('ally');
+    const enemy = mpFindSlotByRole('enemy');
+    text = `聯 · 房主 ${MP_HOST.code} · 隊友 ${ally ? 1 : 0}／敵軍 ${enemy ? 1 : 0}`;
+    const b = S.battle;
+    if (b && b.netHost && b.net && b.state === 'fight') {
+      text = `聯 · 戰鬥中 ${b.kills}／${b.goal} · 房間 ${MP_HOST.code}`;
+    }
+    show = true;
+  } else if (MP_GUEST.active) {
+    if (!MP_GUEST.joined) {
+      text = MP_GUEST.stage === 'joining' ? '聯 · 連線中…' : '聯 · 尚未連線';
+      warn = true;
+    } else {
+      const role = MP_ROLE_LABEL[MP_GUEST.role] || '隊友';
+      const tr = mpTransportLabel(MP_GUEST.transport);
+      const stageLabel = MP_GUEST.stage === 'battle' ? '戰鬥中' : (MP_GUEST.stage === 'result' ? '結算' : '大廳');
+      text = `聯 · ${role} · ${tr} · ${stageLabel} · 房間 ${MP_GUEST.code}`;
+    }
+    show = true;
+  }
+  chip.classList.toggle('hidden', !show);
+  chip.classList.toggle('warn', warn);
+  if (chip.textContent !== text) chip.textContent = text;
+}
+function mpUpdateUi() {
+  const now = Date.now();
+  const modal = mpEl('mpModal');
+  const modalOpen = !!(modal && !modal.classList.contains('hidden'));
+  const lobby = mpEl('mpGuestLobby');
+  const lobbyOpen = !!(lobby && !lobby.classList.contains('hidden'));
+  if (modalOpen) {
+    if (MP_HOST.active) mpRenderHostPane();
+    else if (MP_GUEST.active) mpRenderGuestPane();
+  }
+  if (lobbyOpen) mpRenderLobby();
+  mpUpdateChip();
+  mpUiLastRefresh = now;
+}
+function openMultiplayer() {
+  const modal = mpEl('mpModal');
+  if (!modal) return;
+  if (MP_HOST.active) {
+    mpShowPane('host');
+  } else if (MP_GUEST.active) {
+    mpShowPane('guest');
+  } else {
+    mpShowPane('home');
+    const nameInput = mpEl('mpHostName');
+    if (nameInput && !nameInput.value) {
+      nameInput.value = mpSanitizeName(S.playerName || (ACCOUNT.user && ACCOUNT.user.name) || '房主', '房主');
+    }
+    const joinName = mpEl('mpJoinName');
+    if (joinName && !joinName.value) {
+      joinName.value = mpSanitizeName(S.playerName || (ACCOUNT.user && ACCOUNT.user.name) || '', '');
+    }
+    const joinCode = mpEl('mpJoinCode');
+    if (joinCode && !joinCode.value && MP_GUEST.lastCode) joinCode.value = MP_GUEST.lastCode;
+    mpHomeMessage('');
+  }
+  document.querySelectorAll('.mp-role').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mprole === mpJoinRole);
+  });
+  modal.classList.remove('hidden');
+  keys[' '] = false;
+  keys['e'] = false;
+  keys['j'] = false;
+  mpUpdateUi();
+}
+function closeMultiplayerModal() {
+  const modal = mpEl('mpModal');
+  if (modal) modal.classList.add('hidden');
+  updateTouchUI();
+}
+
+/* ===== mp_part02.js ===== */
+/* ---------------- 房主：開房、房間資訊與訊號 ---------------- */
+function mpHostCampaign() {
+  const sideName = S.side ? ((typeof SIDE_NAME !== 'undefined' && SIDE_NAME[S.side]) || S.side) : '尚未選擇陣營';
+  let chapter = '序章';
+  if (S.mode === 'title' && !S.side) chapter = '尚未開始';
+  else if (S.chapter && S.chapter.title) chapter = S.chapter.title;
+  let place = '—';
+  if (S.mode === 'title') place = '開場畫面';
+  else if (S.mode === 'world') place = S.dest ? `前往 ${S.dest.name}` : (S.mapInspect ? '戰略地圖' : '大地圖');
+  else if (S.chapter) {
+    if (S.chapter.place && S.chapter.place.name) place = S.chapter.place.name;
+    else if (S.chapter.city) {
+      try { place = cityGeo(S.chapter.city).name; } catch (_) { place = ''; }
+    }
+  }
+  let activity = '備戰中';
+  if (S.mode === 'title') activity = '尚未出擊';
+  else if (S.mode === 'battle' && S.battle) activity = `戰鬥中 · ${S.battle.city ? S.battle.city.name : ''}`;
+  else if (S.dialogue) activity = '對話中';
+  else if (S.mode === 'scene') activity = '劇情進行中';
+  return {
+    hostName: MP_HOST.name, side: S.side || '', sideName,
+    chapter, date: S.date || '', place, activity,
+    troops: S.troops, morale: Math.round(S.morale), gold: Math.max(0, Math.floor(Number(S.gold) || 0))
+  };
+}
+function mpHostRoomPayload() {
+  const b = S.battle;
+  const inBattle = !!(b && b.netHost);
+  return {
+    v: 1, app: 'fenghuo1945mp', kind: 'room',
+    code: MP_HOST.code, hid: MP_HOST.hid, hostName: MP_HOST.name,
+    stamp: Date.now(), phase: inBattle ? 'battle' : 'lobby',
+    battle: inBattle ? { type: b.type, city: b.city.name, kills: b.kills, goal: b.goal } : null,
+    campaign: mpHostCampaign()
+  };
+}
+async function mpHostPublishRoom() {
+  if (!MP_HOST.active) return false;
+  MP_HOST.lastRoomPostAt = Date.now();
+  const res = await mpHttpPost(mpRoomKey(MP_HOST.code), JSON.stringify(mpHostRoomPayload()), 3000);
+  return !!res.ok;
+}
+function mpHostTeardownTimers() {
+  clearInterval(MP_HOST.signalTimer); MP_HOST.signalTimer = null;
+  clearInterval(MP_HOST.tickTimer); MP_HOST.tickTimer = null;
+  clearInterval(MP_HOST.roomTimer); MP_HOST.roomTimer = null;
+  MP_HOST.signalBusy = false;
+  MP_HOST.roomBusy = false;
+}
+async function mpHostStart() {
+  if (MP_HOST.active || MP_HOST.busy) return;
+  const btn = mpEl('btnMpHost');
+  const nameInput = mpEl('mpHostName');
+  const name = mpSanitizeName(nameInput && nameInput.value, '房主');
+  MP_HOST.busy = true;
+  if (btn) btn.disabled = true;
+  mpHomeMessage('正在建立連機房間…');
+  let started = false;
+  try {
+    let code = '';
+    for (let i = 0; i < 4 && !code; i++) {
+      const candidate = mpRandomCode(5);
+      const got = await mpHttpGet(mpRoomKey(candidate), 2500);
+      if (got.ok && !got.text) code = candidate;
+    }
+    if (!code) throw new Error('room-code');
+    MP_HOST.active = true;
+    MP_HOST.code = code;
+    MP_HOST.hid = mpRandomId(10);
+    MP_HOST.name = name;
+    MP_HOST.slots = {};
+    MP_HOST.seenJoinRids = {};
+    MP_HOST.battleSeq = 0;
+    MP_HOST.createdAt = Date.now();
+    MP_HOST.lastRoomPostAt = 0;
+    MP_HOST.uiSig = '';
+    mpShowPane('host');
+    mpRenderHostPane();
+    mpUpdateChip();
+    const ok = await mpHostPublishRoom();
+    if (!ok) throw new Error('room-publish');
+    MP_HOST.signalTimer = setInterval(mpHostSignalLoop, 340);
+    MP_HOST.roomTimer = setInterval(mpHostRoomLoop, 2500);
+    MP_HOST.tickTimer = setInterval(mpHostTick, 66);
+    started = true;
+    addToast(`連機房間已開啟：${code}`, 'good');
+    mpHomeMessage('');
+  } catch (_) {
+    MP_HOST.active = false;
+    MP_HOST.slots = {};
+    mpHostTeardownTimers();
+    mpShowPane('home');
+    mpHomeMessage('建立房間失敗，請檢查網路後再試一次。', 'bad');
+  } finally {
+    MP_HOST.busy = false;
+    if (btn) btn.disabled = false;
+    if (!started && !MP_HOST.active) mpUpdateChip();
+  }
+}
+function mpHostStop(reason, notify = true) {
+  if (!MP_HOST.active) return;
+  const slots = mpHostSlotsArray();
+  const code = MP_HOST.code;
+  MP_HOST.active = false;
+  mpHostTeardownTimers();
+  MP_HOST.slots = {};
+  const b = S.battle;
+  if (b && b.netHost) mpHostDetachBattle(b);
+  const reasonText = reason || '房主已關閉房間';
+  const closedEnv = JSON.stringify({
+    v: 1, from: 'h', ts: Date.now(), closed: true,
+    ctrl: [{ id: 1, kind: 'room_closed', data: { reason: reasonText } }]
+  });
+  slots.forEach(slot => {
+    mpHostCloseRtc(slot);
+    mpHttpPost(mpHostKey(slot.gid), closedEnv, 2500, true);
+  });
+  mpHttpPost(mpRoomKey(code), JSON.stringify({ v: 1, closed: true, ts: Date.now(), code }), 2500, true);
+  MP_HOST.uiSig = '';
+  const modal = mpEl('mpModal');
+  if (modal && !modal.classList.contains('hidden')) {
+    mpShowPane('home');
+    mpHomeMessage(reasonText, 'good');
+  }
+  if (notify) addToast(reasonText, 'good');
+  mpUpdateChip();
+}
+async function mpHostCopyCode() {
+  if (!MP_HOST.active) return;
+  const code = MP_HOST.code;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(code);
+      ok = true;
+    }
+  } catch (_) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok = true;
+    } catch (_) {}
+  }
+  addToast(ok ? `已複製房間代碼 ${code}` : `房間代碼：${code}`, ok ? 'good' : 'bad');
+}
+async function mpHostRoomLoop() {
+  if (!MP_HOST.active || MP_HOST.roomBusy) return;
+  MP_HOST.roomBusy = true;
+  try {
+    await mpHostPublishRoom();
+    const campaign = mpHostCampaign();
+    const b = S.battle;
+    const phase = b && b.netHost ? 'battle' : 'lobby';
+    mpHostSlotsArray().forEach(slot => {
+      if (slot.removed) return;
+      mpHostCtrl(slot, 'room_info', { campaign, phase });
+      if (Date.now() - (slot.lastRelayPostAt || 0) > 1800) mpHostFlushSlot(slot);
+    });
+    mpUpdateUi();
+  } finally {
+    MP_HOST.roomBusy = false;
+  }
+}
+function mpHostSendReject(gid, reason) {
+  if (!gid) return;
+  const env = {
+    v: 1, from: 'h', ts: Date.now(),
+    ctrl: [{ id: 1, kind: 'rejected', data: { reason: reason || '無法加入房間' } }]
+  };
+  mpHttpPost(mpHostKey(gid), JSON.stringify(env), 2500);
+}
+function mpHostHandleJoinRequest(req) {
+  if (!MP_HOST.active || !req || req.kind !== 'join' || req.code !== MP_HOST.code) return;
+  const gid = String(req.gid || '').slice(0, 32);
+  if (!/^[a-f0-9]{6,32}$/.test(gid)) return;
+  const role = req.role === 'enemy' ? 'enemy' : 'ally';
+  const rid = String(req.rid || `${gid}:${req.ts || ''}`);
+  if (MP_HOST.seenJoinRids[rid]) return;
+  MP_HOST.seenJoinRids[rid] = Date.now();
+  const rids = Object.keys(MP_HOST.seenJoinRids);
+  if (rids.length > 80) {
+    rids.sort((a, b) => MP_HOST.seenJoinRids[a] - MP_HOST.seenJoinRids[b]);
+    rids.slice(0, 40).forEach(k => { delete MP_HOST.seenJoinRids[k]; });
+  }
+  let slot = MP_HOST.slots[gid];
+  if (slot) { slot.lastSeenAt = Date.now(); return; }
+  if (mpFindSlotByRole(role)) {
+    mpHostSendReject(gid, `「${MP_ROLE_LABEL[role]}」已經有玩家加入，請選另一個身分。`);
+    return;
+  }
+  slot = {
+    gid, role, name: mpSanitizeName(req.name, MP_ROLE_LABEL[role]),
+    joinedAt: Date.now(), lastSeenAt: Date.now(), lastGuestSeq: 0, outSeq: 0,
+    transport: 'relay', pc: null, dc: null, lastOfferId: 0,
+    ctrlSeq: 0, ctrl: [], seenGuestCtrl: {}, ackGuest: [],
+    input: { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: 0 }, inputSeq: 0,
+    inBattle: false, battleId: 0, entityId: 0, respawn: 0, readyBid: 0,
+    lastRelayPostAt: 0, relayBusy: false, relayDirty: false, pendingSnap: null,
+    lastDcSendAt: 0, needFlush: false
+  };
+  MP_HOST.slots[gid] = slot;
+  mpHostCtrl(slot, 'hello', {
+    gid, role, hostName: MP_HOST.name, roomCode: MP_HOST.code,
+    campaign: mpHostCampaign(), hostSide: S.side || ''
+  });
+  mpHostFlushSlot(slot);
+  const live = S.battle;
+  if (live && live.netHost && live.net && live.state === 'fight') {
+    mpHostAttachSlotToBattle(live, slot);
+  }
+  addToast(`${MP_ROLE_LABEL[role]}「${slot.name}」加入連機房間`, 'good');
+  mpUpdateUi();
+}
+async function mpHostSignalLoop() {
+  if (!MP_HOST.active || MP_HOST.signalBusy) return;
+  MP_HOST.signalBusy = true;
+  try {
+    const tasks = [];
+    const rolesFull = !!(mpFindSlotByRole('ally') && mpFindSlotByRole('enemy'));
+    MP_HOST.lobbySkip = (MP_HOST.lobbySkip || 0) + 1;
+    if (!rolesFull || MP_HOST.lobbySkip % 6 === 0) {
+      tasks.push(mpHttpGet(mpLobbyKey(MP_HOST.code), 2800).then(res => {
+        if (!MP_HOST.active || !res.ok) return;
+        const req = mpParseJson(res.text);
+        if (req) mpHostHandleJoinRequest(req);
+      }));
+    }
+    mpHostSlotsArray().forEach(slot => {
+      if (slot.removed) return;
+      if (slot.dc && slot.dc.readyState === 'open') return;
+      tasks.push(mpHttpGet(mpGuestKey(slot.gid), 2800).then(res => {
+        if (!MP_HOST.active || !res.ok || !res.text || slot.removed) return;
+        const env = mpParseJson(res.text);
+        if (env && env.from === 'g' && env.gid === slot.gid) mpHostHandleEnvelope(slot, env, 'relay');
+      }));
+    });
+    await Promise.all(tasks);
+    mpHostHousekeeping();
+  } finally {
+    MP_HOST.signalBusy = false;
+  }
+}
+function mpHostHousekeeping() {
+  if (!MP_HOST.active) return;
+  const now = Date.now();
+  mpHostSlotsArray().forEach(slot => {
+    if (slot.removed) return;
+    const dcOpen = !!(slot.dc && slot.dc.readyState === 'open');
+    if (dcOpen) {
+      const lastDc = slot.lastDcRecvAt || slot.lastSeenAt || slot.joinedAt;
+      if (now - lastDc > 9000) {
+        /* 直連通道沉默過久：先退回中繼，讓正常逾時機制接手 */
+        slot.lastSeenAt = now;
+        mpHostCloseRtc(slot);
+        slot.needFlush = true;
+        mpHostRelayKick(slot);
+        mpUpdateUi();
+      }
+      return;
+    }
+    if (now - (slot.lastSeenAt || slot.joinedAt) > 18000) {
+      mpHostRemoveSlot(slot, `${MP_ROLE_LABEL[slot.role]}「${slot.name}」連線逾時，已交由 AI 接管`);
+    }
+  });
+}
+function mpHostCtrl(slot, kind, data) {
+  if (!slot || slot.removed) return;
+  if (kind === 'room_info') slot.ctrl = slot.ctrl.filter(m => m.kind !== 'room_info');
+  slot.ctrl.push({ id: ++slot.ctrlSeq, kind, data: data == null ? null : data });
+  if (slot.ctrl.length > 40) slot.ctrl.splice(0, slot.ctrl.length - 40);
+  slot.needFlush = true;
+  if (!MP_HOST.active) return;
+  if (slot.dc && slot.dc.readyState === 'open') {
+    mpHostSendDc(slot, null);
+    slot.needFlush = false;
+  } else {
+    mpHostRelayKick(slot);
+  }
+}
+function mpHostBuildEnvelope(slot, snap) {
+  return {
+    v: 1, from: 'h', ts: Date.now(), seq: ++slot.outSeq,
+    ctrlAck: slot.ackGuest.slice(-30),
+    ctrl: slot.ctrl,
+    snap: snap || null
+  };
+}
+function mpHostSendDc(slot, snap) {
+  if (!slot || slot.removed || !slot.dc || slot.dc.readyState !== 'open') return false;
+  try {
+    slot.dc.send(JSON.stringify(mpHostBuildEnvelope(slot, snap)));
+    slot.lastDcSendAt = Date.now();
+    return true;
+  } catch (_) {
+    slot.transport = 'relay';
+    return false;
+  }
+}
+function mpHostRelayKick(slot) {
+  if (!MP_HOST.active || !slot || slot.removed) return;
+  if (slot.dc && slot.dc.readyState === 'open') {
+    if (slot.pendingSnap || slot.needFlush) {
+      mpHostSendDc(slot, slot.pendingSnap || null);
+      slot.pendingSnap = null;
+      slot.needFlush = false;
+    }
+    return;
+  }
+  if (slot.relayBusy) { slot.relayDirty = true; return; }
+  slot.relayBusy = true;
+  slot.needFlush = false;
+  const snap = slot.pendingSnap || null;
+  slot.pendingSnap = null;
+  const json = JSON.stringify(mpHostBuildEnvelope(slot, snap));
+  mpHttpPost(mpHostKey(slot.gid), json, 3200).then(res => {
+    slot.relayBusy = false;
+    slot.lastRelayPostAt = Date.now();
+    if (!res.ok) {
+      slot.relayDirty = true;
+      if (MP_HOST.active && !slot.removed) {
+        setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 700);
+      }
+      return;
+    }
+    if (MP_HOST.active && !slot.removed && (slot.relayDirty || slot.needFlush)) {
+      slot.relayDirty = false;
+      setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 30);
+    }
+  }).catch(() => {
+    slot.relayBusy = false;
+    slot.relayDirty = true;
+    if (MP_HOST.active && !slot.removed) {
+      setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 800);
+    }
+  });
+}
+function mpHostFlushSlot(slot) {
+  if (!slot || slot.removed) return;
+  if (slot.dc && slot.dc.readyState === 'open') {
+    mpHostSendDc(slot, slot.pendingSnap || null);
+    slot.pendingSnap = null;
+    slot.needFlush = false;
+  } else {
+    mpHostRelayKick(slot);
+  }
+}
+function mpHostHandleEnvelope(slot, env, via) {
+  if (!slot || slot.removed || !MP_HOST.active) return;
+  if (!env || env.from !== 'g' || env.gid !== slot.gid) return;
+  const seq = Number(env.seq) || 0;
+  if (seq && seq <= (slot.lastGuestSeq || 0)) return;
+  if (seq) slot.lastGuestSeq = seq;
+  slot.lastSeenAt = Date.now();
+  if (Array.isArray(env.ctrlAck) && env.ctrlAck.length) {
+    const before = slot.ctrl.length;
+    slot.ctrl = slot.ctrl.filter(m => !env.ctrlAck.includes(m.id));
+    if (slot.ctrl.length !== before) slot.needFlush = true;
+  }
+  if (env.input && typeof env.input === 'object') {
+    const inp = env.input;
+    const iseq = Number(inp.seq) || 0;
+    if (!iseq || iseq >= (slot.inputSeq || 0)) {
+      if (iseq) slot.inputSeq = iseq;
+      slot.input = {
+        mx: clamp(Number(inp.mx) || 0, -1, 1),
+        my: clamp(Number(inp.my) || 0, -1, 1),
+        fire: inp.fire ? 1 : 0,
+        boost: inp.boost ? 1 : 0,
+        spec: Math.max(0, Math.floor(Number(inp.spec) || 0)),
+        aim: (inp.aim == null || !Number.isFinite(Number(inp.aim))) ? null : Number(inp.aim),
+        seq: iseq
+      };
+    }
+  }
+  if (Array.isArray(env.ctrl)) {
+    env.ctrl.forEach(msg => {
+      if (msg && msg.id != null) mpHostHandleGuestCtrl(slot, msg);
+    });
+  }
+  if (via === 'rtc') slot.lastDcRecvAt = Date.now();
+  mpUpdateUi();
+}
+function mpHostHandleGuestCtrl(slot, msg) {
+  if (!slot || slot.removed) return;
+  if (!mpSeenMark(slot.seenGuestCtrl, msg.id)) return;
+  slot.ackGuest.push(msg.id);
+  if (slot.ackGuest.length > 40) slot.ackGuest = slot.ackGuest.slice(-40);
+  const data = msg.data || {};
+  if (msg.kind === 'offer') {
+    mpHostApplyOffer(slot, msg).catch(() => {});
+  } else if (msg.kind === 'leave') {
+    mpHostRemoveSlot(slot, `${MP_ROLE_LABEL[slot.role]}「${slot.name}」離開房間，已交由 AI 接管`, true);
+  } else if (msg.kind === 'battle_ready') {
+    if (Number(data.bid) === Number(slot.battleId)) slot.readyBid = slot.battleId;
+  } else if (msg.kind === 'battle_ack') {
+    if (!data.bid || Number(data.bid) === Number(slot.battleId)) {
+      slot.battleId = 0;
+      slot.inBattle = false;
+      slot.readyBid = 0;
+    }
+  }
+}
+function mpHostRemoveSlot(slot, reason, silent) {
+  if (!slot || slot.removed) return;
+  if (slot.gid) {
+    try {
+      mpHttpPost(mpHostKey(slot.gid), JSON.stringify({
+        v: 1, from: 'h', ts: Date.now(), closed: true,
+        ctrl: [{ id: ++slot.ctrlSeq, kind: 'room_closed', data: { reason: reason || '已離開房間' } }]
+      }), 2200, true);
+    } catch (_) {}
+  }
+  slot.removed = true;
+  delete MP_HOST.slots[slot.gid];
+  mpHostCloseRtc(slot);
+  const b = S.battle;
+  if (b && b.netHost && b.net && Number(slot.battleId) === Number(b.net.bid)) {
+    if (slot.role === 'ally' && b.ally && b.ally.netOwner === slot.gid) b.ally = null;
+    (b.enemies || []).forEach(e => { if (e.netOwner === slot.gid) delete e.netOwner; });
+    if (b.netAce && b.netAce.netOwner === slot.gid) delete b.netAce.netOwner;
+  }
+  if (!silent) {
+    addToast(reason || `${MP_ROLE_LABEL[slot.role]}「${slot.name}」已離線，交由 AI 接管`, 'bad');
+  }
+  MP_HOST.uiSig = '';
+  mpUpdateUi();
+}
+function mpHostDetachBattle(b) {
+  if (!b) return;
+  if (b.ally && b.ally.netOwner) b.ally = null;
+  (b.enemies || []).forEach(e => { if (e.netOwner) delete e.netOwner; });
+  b.netHost = false;
+  b.net = null;
+  b.netEvents = [];
+}
+
+/* ---------------- 房主：WebRTC 直連 ---------------- */
+function mpHostCloseRtc(slot) {
+  if (!slot) return;
+  const dc = slot.dc;
+  slot.dc = null;
+  if (dc) {
+    try { dc.onopen = null; dc.onmessage = null; dc.onclose = null; dc.onerror = null; } catch (_) {}
+    try { dc.close(); } catch (_) {}
+  }
+  const pc = slot.pc;
+  slot.pc = null;
+  if (pc) {
+    try { pc.ondatachannel = null; pc.onconnectionstatechange = null; } catch (_) {}
+    try { pc.close(); } catch (_) {}
+  }
+  slot.transport = 'relay';
+}
+function mpHostAttachDc(slot, pc, dc) {
+  slot.dc = dc;
+  dc.onopen = () => {
+    if (slot.dc !== dc) return;
+    slot.transport = 'rtc';
+    slot.lastSeenAt = Date.now();
+    slot.lastDcSendAt = 0;
+    slot.lastDcRecvAt = Date.now();
+    mpHostSendDc(slot, slot.pendingSnap || null);
+    slot.pendingSnap = null;
+    slot.needFlush = true;
+    mpUpdateUi();
+    addToast(`「${slot.name}」已直連，低延遲連線中`, 'good');
+  };
+  dc.onmessage = ev => {
+    if (slot.dc !== dc) return;
+    const env = mpParseJson(ev.data);
+    if (env) mpHostHandleEnvelope(slot, env, 'rtc');
+  };
+  dc.onclose = () => {
+    if (slot.dc !== dc) return;
+    slot.dc = null;
+    slot.transport = 'relay';
+    slot.needFlush = true;
+    mpHostRelayKick(slot);
+    mpUpdateUi();
+  };
+  dc.onerror = () => {};
+}
+async function mpHostApplyOffer(slot, msg) {
+  if (!slot || slot.removed) return;
+  const data = msg.data || {};
+  if (!data.sdp || slot.lastOfferId === msg.id) return;
+  slot.lastOfferId = msg.id;
+  mpHostCloseRtc(slot);
+  let pc = null;
+  try {
+    if (!window.RTCPeerConnection) return;
+    pc = new RTCPeerConnection({ iceServers: MP_ICE });
+  } catch (_) { return; }
+  slot.pc = pc;
+  pc.onconnectionstatechange = () => {
+    if (slot.pc !== pc) return;
+    if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+      if (slot.dc) { try { slot.dc.close(); } catch (_) {} slot.dc = null; }
+      slot.transport = 'relay';
+      mpUpdateUi();
+    }
+  };
+  pc.ondatachannel = ev => {
+    if (slot.pc !== pc) return;
+    mpHostAttachDc(slot, pc, ev.channel);
+  };
+  try {
+    await pc.setRemoteDescription({ type: 'offer', sdp: data.sdp });
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    await mpWaitIce(pc, 2500);
+    if (slot.pc !== pc || slot.removed) return;
+    const sdp = pc.localDescription && pc.localDescription.sdp;
+    if (!sdp) throw new Error('no-answer');
+    mpHostCtrl(slot, 'answer', {
+      offerId: Number(data.offerId) || msg.id,
+      sdp,
+      attempt: Number(data.attempt) || 0
+    });
+    mpHostFlushSlot(slot);
+  } catch (_) {
+    if (slot.pc === pc) mpHostCloseRtc(slot);
+    slot.transport = 'relay';
+    mpUpdateUi();
+  }
+}
+
+/* ===== mp_part03.js ===== */
+/* ---------------- 房主：戰場同步與結算 ---------------- */
+function mpHostSlotByGid(gid) {
+  return gid ? (MP_HOST.slots[gid] || null) : null;
+}
+function netHostEvent(b, ev) {
+  if (!b || !b.net || !b.net.captureEvents) return;
+  const list = b.net.events || (b.net.events = []);
+  list.push(ev);
+  if (list.length > 240) list.splice(0, list.length - 240);
+}
+
+function mpHostSpawnAlly(b, slot) {
+  if (!b || !slot) return null;
+  if (b.type === 'tank') {
+    let x = clamp(b.player.x - 72, 50, b.world.w - 50);
+    let y = clamp(b.player.y + 46, 50, b.world.h - 50);
+    if (tankBlocked(b, x, y, 15)) {
+      for (let i = 0; i < 40; i++) {
+        const a = Math.PI * (0.4 + Math.random() * 1.2);
+        const d = 60 + Math.random() * 70;
+        const tx = clamp(b.player.x + Math.cos(a) * d, 50, b.world.w - 50);
+        const ty = clamp(b.player.y + Math.sin(a) * d, 50, b.world.h - 50);
+        if (!tankBlocked(b, tx, ty, 15)) { x = tx; y = ty; break; }
+      }
+    }
+    b.ally = {
+      id: netEntityId(), isAlly: true, netOwner: slot.gid,
+      x, y, vx: 0, vy: 0,
+      hull: Math.atan2(b.player.y - y, b.player.x - x),
+      turret: Math.atan2(b.player.y - y, b.player.x - x),
+      hp: 100, maxHp: 100, r: 15,
+      alive: true, respawn: 0, inv: 1.2, hit: 0, cooldown: 0, smokeCd: 0, lastSpec: 0
+    };
+  } else {
+    b.ally = {
+      id: netEntityId(), isAlly: true, netOwner: slot.gid,
+      x: clamp(b.player.x - 76, 30, b.world.w - 30),
+      y: clamp(b.player.y + 24, 70, b.world.h - 40),
+      vx: 0, vy: 0, hp: 100, maxHp: 100, r: 12,
+      alive: true, respawn: 0, inv: 1.6, hit: 0, fireCd: 0, bank: 0,
+      bombs: 2, lastSpec: 0, lastShotSfx: 0
+    };
+  }
+  return b.ally;
+}
+
+function mpHostNewNetAce(b) {
+  if (!b) return null;
+  if (b.type === 'tank') {
+    let pt = null;
+    for (let i = 0; i < 60 && !pt; i++) {
+      const a = Math.PI * (1.05 + Math.random() * 0.9);
+      const d = 250 + Math.random() * 130;
+      const tx = clamp(b.player.x + Math.cos(a) * d, 60, b.world.w - 60);
+      const ty = clamp(b.player.y + Math.sin(a) * d, 60, b.world.h - 60);
+      if (!tankBlocked(b, tx, ty, 20) && tankLineClear(b, tx, ty, b.player.x, b.player.y)) pt = { x: tx, y: ty };
+    }
+    if (!pt) pt = { x: clamp(b.player.x, 70, b.world.w - 70), y: clamp(b.player.y - 280, 70, b.world.h - 70) };
+    const sc = b.scale || battleScaling(b.city);
+    const hp = Math.max(30, Math.round((92 + S.diff * 12 + (b.city.vp || 2) * 5) * sc.hp * 0.82));
+    const e = {
+      id: netEntityId(), x: pt.x, y: pt.y,
+      hull: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
+      turret: Math.atan2(b.player.y - pt.y, b.player.x - pt.x),
+      hp, maxHp: hp, r: 18,
+      speed: (56 + S.diff * 6) * sc.speed,
+      fireCd: 1.0, hit: 0, elite: true, wobble: Math.random() * 6, vx: 0, vy: 0
+    };
+    b.enemies.push(e);
+    addBattleFloat(b, '敵軍指揮車登場', pt.x, pt.y - 34, '#ff9a82');
+    return e;
+  }
+  const sc = b.scale || battleScaling(b.city);
+  const tier = b.city.tier || 1;
+  const hp = Math.max(6, Math.round((9 + S.diff * 2 + tier * 2) * (0.8 + (sc.hp - 1) * 0.4)));
+  const e = {
+    id: netEntityId(), x: 480, y: 28, baseX: 480, vx: 0, vy: 90,
+    hp, maxHp: hp, r: 20, type: 'ace', fireCd: 1.0, hit: 0,
+    phase: 0, sway: 0, elite: true, angle: Math.PI / 2
+  };
+  b.enemies.push(e);
+  addBattleFloat(b, '敵軍王牌登場', 480, 170, '#ff9a82');
+  return e;
+}
+
+function mpHostUnitInit(e, withAI) {
+  if (!e) return null;
+  const out = {
+    id: e.id, x: mpR1(e.x), y: mpR1(e.y),
+    hp: mpR1(e.hp), mhp: mpR1(e.maxHp), r: e.r,
+    hull: mpR3(e.hull || 0), turret: mpR3(e.turret == null ? (e.hull || 0) : e.turret),
+    ang: mpR3(e.angle == null ? Math.PI / 2 : e.angle),
+    hit: mpR2(e.hit || 0), el: e.elite ? 1 : 0, tp: e.type || '',
+    vx: mpR1(e.vx || 0), vy: mpR1(e.vy || 0),
+    bank: mpR3(e.bank || 0), alive: e.alive === false ? 0 : 1,
+    resp: mpR1(e.respawn || 0), inv: mpR2(e.inv || 0)
+  };
+  if (withAI) {
+    out.bx = mpR1(e.baseX || 0); out.sw = mpR1(e.sway || 0);
+    out.ph = mpR3(e.phase || 0); out.spd = mpR1(e.speed || 0);
+  }
+  return out;
+}
+function mpHostBattleInit(b, slot) {
+  return {
+    v: 1, bid: b.net.bid, type: b.type,
+    city: b.city, enemySide: b.enemySide, hostSide: S.side || '',
+    hostName: MP_HOST.name, role: slot.role, youName: slot.name,
+    world: b.world, scale: b.scale,
+    goal: b.goal, aceAt: b.aceAt, maxAlive: b.maxAlive, bombs: b.bombs || 0,
+    netAceMode: !!b.netAceMode,
+    obstacles: b.type === 'tank' ? (b.obstacles || []).map(o => ({ x: mpR1(o.x), y: mpR1(o.y), r: mpR1(o.r), type: o.type, seed: mpR1(o.seed) })) : null,
+    clouds: b.type === 'plane' ? (b.clouds || []).map(c => ({ x: mpR1(c.x), y: mpR1(c.y), r: mpR1(c.r), speed: mpR1(c.speed), alpha: mpR2(c.alpha) })) : null,
+    aceId: b.netAce ? b.netAce.id : 0,
+    allyId: b.ally ? b.ally.id : 0,
+    snap: mpBuildSnapshot(b),
+    events: (b.net.events || []).slice()
+  };
+}
+function mpHostAttachSlotToBattle(b, slot) {
+  if (!b || !b.netHost || !b.net || !slot || slot.removed) return;
+  const bid = b.net.bid;
+  slot.inBattle = true;
+  slot.battleId = bid;
+  slot.readyBid = 0;
+  slot.respawn = 0;
+  slot.respawnBid = 0;
+  slot.inputSeq = (slot.inputSeq || 0) + 1;
+  slot.input = { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: slot.inputSeq };
+  if (slot.role === 'ally') {
+    let ally = b.ally;
+    if (!ally || ally.netOwner !== slot.gid) {
+      b.ally = null;
+      ally = mpHostSpawnAlly(b, slot);
+    }
+    slot.entityId = ally ? ally.id : 0;
+  } else {
+    const ace = mpHostEnsureNetAce(b, slot);
+    slot.entityId = ace ? ace.id : 0;
+  }
+  mpHostCtrl(slot, 'battle_start', mpHostBattleInit(b, slot));
+}
+
+function mpHostEnsureNetAce(b, slot) {
+  if (!b) return null;
+  let ace = b.netAce;
+  if (!ace || !(b.enemies || []).includes(ace)) {
+    ace = (b.enemies || []).find(e => e.elite) || null;
+  }
+  if (!ace) {
+    const before = b.enemies.length;
+    if (b.type === 'tank') spawnTankElite(b);
+    else spawnPlaneAce(b);
+    if (b.enemies.length > before) {
+      ace = b.enemies[b.enemies.length - 1];
+    } else {
+      ace = mpHostNewNetAce(b);
+    }
+  }
+  if (ace) {
+    b.netAce = ace;
+    b.aceSpawned = true;
+    b.netAceMode = true;
+    b.aceDead = false;
+    if (b.type === 'tank') {
+      ace.wobble = ace.wobble || 0;
+      if (ace.vx == null) ace.vx = 0;
+      if (ace.vy == null) ace.vy = 0;
+    }
+    (b.enemies || []).forEach(e => {
+      if (e !== ace && e.netOwner) delete e.netOwner;
+    });
+    if (slot) {
+      ace.netOwner = slot.gid;
+      slot.entityId = ace.id;
+    }
+  }
+  return ace;
+}
+
+function mpHostOnBattleCreated(b) {
+  if (!MP_HOST.active || !b) return;
+  b.netHost = true;
+  b.net = { bid: ++MP_HOST.battleSeq, captureEvents: true, events: [], endCard: null };
+  b.netAceMode = false;
+  b.ally = null;
+  b.netAce = null;
+  b.aceSpawned = false;
+  b.aceDead = false;
+
+  (b.enemies || []).forEach(e => { if (e.netOwner) delete e.netOwner; });
+  mpHostSlotsArray().forEach(slot => { if (!slot.removed) slot.inBattle = false; });
+  const allySlot = mpFindSlotByRole('ally');
+  if (allySlot) b.ally = mpHostSpawnAlly(b, allySlot);
+  const enemySlot = mpFindSlotByRole('enemy');
+  if (enemySlot) mpHostEnsureNetAce(b, enemySlot);
+
+  const events = (b.net.events || []).slice();
+  b.net.events = [];
+  mpHostSlotsArray().forEach(slot => {
+    if (slot.removed) return;
+    slot.inBattle = true;
+    slot.battleId = b.net.bid;
+    slot.readyBid = 0;
+    slot.respawn = 0;
+    slot.respawnBid = 0;
+    slot.inputSeq = (slot.inputSeq || 0) + 1;
+    slot.input = { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: slot.inputSeq };
+    slot.entityId = slot.role === 'ally' ? (b.ally ? b.ally.id : 0) : (b.netAce ? b.netAce.id : 0);
+    const init = mpHostBattleInit(b, slot);
+    init.events = events.slice();
+    mpHostCtrl(slot, 'battle_start', init);
+  });
+  mpUpdateUi();
+}
+
+function mpBuildSnapshot(b) {
+  if (!b) return null;
+  const tank = b.type === 'tank';
+  const p = b.player;
+  const snap = {
+    t: mpR1(b.t || 0),
+    st: b.state === 'fight' ? 0 : (b.state === 'won' ? 1 : (b.state === 'retreat' ? 2 : 3)),
+    k: b.kills, g: b.goal,
+    sc: mpR1(b.shake || 0), hf: mpR2(b.hitFlash || 0), fl: mpR2(b.flash || 0),
+    sm: mpR1(b.smoke || 0), smc: mpR1(b.smokeCd || 0),
+    ac: b.ally ? mpR1(b.ally.smokeCd || 0) : 0,
+    ace: b.aceSpawned ? 1 : 0, ak: b.aceDead ? 1 : 0,
+    aid: b.netAce ? b.netAce.id : 0,
+    ab: b.ally && b.type === 'plane' ? Math.max(0, Math.floor(Number(b.ally.bombs) || 0)) : 0,
+    rs: (function () {
+      const s = mpFindSlotByRole('enemy');
+      return (s && s.inBattle && b.net && Number(s.battleId) === Number(b.net.bid)) ? mpR1(s.respawn || 0) : 0;
+    })(),
+    cam: tank ? [mpR1(b.cam.x), mpR1(b.cam.y)] : [0, 0],
+    p: [mpR1(p.x), mpR1(p.y), mpR1(p.hp), mpR1(p.maxHp),
+      mpR3(p.hull || 0), mpR3(p.turret == null ? (p.hull || 0) : p.turret),
+      mpR3(p.bank || 0), mpR2(p.inv || 0), mpR2(p.hit || 0)],
+    al: b.ally ? [mpR1(b.ally.x), mpR1(b.ally.y), mpR1(b.ally.hp), mpR1(b.ally.maxHp),
+      mpR3(b.ally.hull || 0), mpR3(b.ally.turret == null ? 0 : b.ally.turret),
+      mpR3(b.ally.bank || 0), mpR2(b.ally.inv || 0), mpR2(b.ally.hit || 0),
+      b.ally.alive === false ? 0 : 1, mpR1(b.ally.respawn || 0), b.ally.id || 0] : null,
+    en: (b.enemies || []).map(e => [
+      e.id, mpR1(e.x), mpR1(e.y), mpR1(e.hp), mpR1(e.maxHp), mpR2(e.r),
+      e.elite ? 1 : 0, e.type === 'ace' ? 2 : (e.type === 'diver' ? 1 : 0),
+      mpR3(e.hull || 0), mpR3(e.turret == null ? 0 : e.turret),
+      mpR3(e.angle == null ? Math.PI / 2 : e.angle),
+      mpR2(e.hit || 0), mpR1(e.vx || 0), mpR1(e.vy || 0)
+    ]),
+    bl: (b.bullets || []).map(s => [mpR1(s.x), mpR1(s.y), mpR2(s.life), mpR2(s.r || 3), mpR1(s.vx), mpR1(s.vy), mpR1(s.damage || 1)]),
+    eb: (b.ebullets || []).map(s => [mpR1(s.x), mpR1(s.y), mpR2(s.life), mpR2(s.r || 3), mpR1(s.vx), mpR1(s.vy), mpR1(s.damage || 1)]),
+    pk: (b.pickups || []).map(it => [mpR1(it.x), mpR1(it.y), mpR1(it.vy || 0), it.type === 'repair' ? 0 : 1, mpR2(it.t || 0)]),
+    cl: tank ? null : (b.clouds || []).map(c => [mpR1(c.x), mpR1(c.y), mpR1(c.r), mpR1(c.speed), mpR2(c.alpha)]),
+    sp: tank ? null : { b: b.bombs || 0, s: mpR1(b.scroll || 0) },
+    fo: (b.floats || []).map(f => [f.text, mpR1(f.x), mpR1(f.y), mpR2(f.t || 0), mpR2(f.life || 1.1), f.color || '#f0dc9a'])
+  };
+  return snap;
+}
+
+function mpHostSendBattleEnd(b, cardOpts) {
+  if (!b || !b.netHost || !b.net) return;
+  let card = {
+    kicker: String(cardOpts.kicker || ''), title: String(cardOpts.title || ''),
+    date: String(cardOpts.date || ''), text: String(cardOpts.text || ''),
+    report: String(cardOpts.report || ''), button: String(cardOpts.button || '返回大廳')
+  };
+  b.net.endCard = card;
+  const payload = { bid: b.net.bid, card };
+  mpHostSlotsArray().forEach(slot => {
+    if (slot.removed) return;
+    if (!slot.inBattle || Number(slot.battleId) !== Number(b.net.bid)) return;
+    mpHostCtrl(slot, 'battle_end', payload);
+  });
+}
+
+function mpHostAfterBattleCard(b) {
+  if (!b) return;
+  const bid = b.net ? b.net.bid : 0;
+  mpHostSlotsArray().forEach(slot => {
+    if (slot.removed) return;
+    if (slot.inBattle || (bid && Number(slot.battleId) === Number(bid))) {
+      slot.inBattle = false;
+      slot.battleId = 0;
+      slot.readyBid = 0;
+      slot.respawn = 0;
+      slot.respawnBid = 0;
+      slot.entityId = 0;
+    }
+  });
+  b.netHost = false;
+  if (b.net) b.net.captureEvents = false;
+  b.net = null;
+  b.netEvents = [];
+  mpUpdateUi();
+}
+
+function mpHostTick() {
+  if (!MP_HOST.active) return;
+  const slots = mpHostSlotsArray();
+  const b = S.battle;
+  const liveBattle = !!(b && b.netHost && b.net && !b.resultShown);
+  let snap = null;
+  let anyInBattle = false;
+  if (liveBattle) {
+    anyInBattle = slots.some(s => s.inBattle && Number(s.battleId) === Number(b.net.bid));
+    if (anyInBattle) {
+      snap = mpBuildSnapshot(b);
+      const evs = b.net.events || [];
+      if (evs.length) {
+        snap.ev = evs.splice(0, evs.length);
+      }
+    } else if (b.net.events && b.net.events.length) {
+      b.net.events.length = 0;
+    }
+  }
+  MP_HOST.tickCount = (MP_HOST.tickCount || 0) + 1;
+  const relayTick = MP_HOST.tickCount % 4 === 0;
+  slots.forEach(slot => {
+    if (!slot.removed) {
+      if (liveBattle && slot.role === 'enemy' && slot.inBattle && Number(slot.battleId) === Number(b.net.bid)) {
+        mpHostTickEnemyRespawn(b, slot);
+      }
+      if (liveBattle && slot.role === 'ally' && slot.inBattle && Number(slot.battleId) === Number(b.net.bid)) {
+        slot.respawn = b.ally ? Math.max(0, b.ally.respawn || 0) : 0;
+      }
+    }
+  });
+  slots.forEach(slot => {
+    if (slot.removed) return;
+    const mine = !!(liveBattle && slot.inBattle && Number(slot.battleId) === Number(b.net.bid));
+    const dcOpen = !!(slot.dc && slot.dc.readyState === 'open');
+    if (dcOpen) {
+      if (mine && snap) mpHostSendDc(slot, snap);
+      else if (slot.needFlush) { mpHostSendDc(slot, null); slot.needFlush = false; }
+      slot.pendingSnap = null;
+      return;
+    }
+    if (mine && snap) slot.pendingSnap = snap;
+    if (mine && relayTick) {
+      mpHostRelayKick(slot);
+    } else if (slot.needFlush || slot.ctrl.length) {
+      mpHostRelayKick(slot);
+    }
+  });
+}
+
+function mpHostTickEnemyRespawn(b, slot) {
+  const ace = b.netAce;
+  const alive = !!(ace && (b.enemies || []).includes(ace));
+  if (alive) {
+    if (ace.netOwner !== slot.gid) ace.netOwner = slot.gid;
+    slot.respawn = 0;
+    slot.respawnBid = 0;
+    return;
+  }
+  if (b.state !== 'fight') return;
+  if (Number(slot.respawnBid) !== Number(b.net.bid)) {
+    slot.respawnBid = b.net.bid;
+    slot.respawn = 4;
+    slot.entityId = 0;
+    return;
+  }
+  slot.respawn = Math.max(0, (Number(slot.respawn) || 0) - 0.066);
+  if (slot.respawn <= 0) {
+    const e = mpHostNewNetAce(b);
+    if (e) {
+      e.netOwner = slot.gid;
+      b.netAce = e;
+      b.aceDead = false;
+      slot.entityId = e.id;
+      slot.respawn = 0;
+      mpHostCtrl(slot, 'you_spawn', { bid: b.net.bid, role: 'enemy', id: e.id, respawn: 0 });
+    }
+  }
+}
+
+/* ===== mp_part04.js ===== */
+/* ---------------- 戰場模擬：隊友（連機加入者）與敵軍玩家 ---------------- */
+function tankAIPickTarget(b, e) {
+  const p = b.player, a = b.ally;
+  if (a && a.alive) {
+    const ex = e ? e.x : 0, ey = e ? e.y : 0;
+    const dp = Math.hypot(p.x - ex, p.y - ey);
+    const da = Math.hypot(a.x - ex, a.y - ey);
+    if (da < dp * 0.92) return a;
+  }
+  return p;
+}
+function planeAIPickTarget(b, e) {
+  return tankAIPickTarget(b, e);
+}
+
+function mpHostAllySpawnPoint(b, a) {
+  if (b.type === 'tank') {
+    let x = clamp(b.player.x - 68, 48, b.world.w - 48);
+    let y = clamp(b.player.y + 48, 48, b.world.h - 48);
+    if (!tankBlocked(b, x, y, a.r)) return { x, y };
+    for (let i = 0; i < 48; i++) {
+      const ang = Math.PI * 2 * (i / 48);
+      const d = 56 + (i % 4) * 22;
+      const tx = clamp(b.player.x + Math.cos(ang) * d, 48, b.world.w - 48);
+      const ty = clamp(b.player.y + Math.sin(ang) * d, 48, b.world.h - 48);
+      if (!tankBlocked(b, tx, ty, a.r)) return { x: tx, y: ty };
+    }
+    return { x, y };
+  }
+  return {
+    x: clamp(b.player.x - 78, 30, b.world.w - 30),
+    y: clamp(b.player.y + 22, 70, b.world.h - 40)
+  };
+}
+
+function updateTankAlly(b, dt) {
+  const a = b.ally;
+  if (!a) return;
+  const slot = mpHostSlotByGid(a.netOwner);
+  a.hit = Math.max(0, (a.hit || 0) - dt);
+  a.smokeCd = Math.max(0, (a.smokeCd || 0) - dt);
+  if (!a.alive) {
+    a.respawn = Math.max(0, (a.respawn || 0) - dt);
+    if (slot) slot.respawn = a.respawn;
+    if (a.respawn <= 0) {
+      const pt = mpHostAllySpawnPoint(b, a);
+      a.x = pt.x; a.y = pt.y; a.vx = 0; a.vy = 0;
+      a.hp = a.maxHp; a.alive = true; a.inv = 1.8; a.respawn = 0; a.cooldown = 0;
+      if (slot) slot.respawn = 0;
+      addBattleFloat(b, '隊友重返戰場', a.x, a.y - 34, '#bfe0ff');
+      addBattleEffect(b, 'smoke', a.x, a.y, { r: 20, life: 0.6, color: 'rgba(190,210,230,.35)' });
+    }
+    return;
+  }
+  a.inv = Math.max(0, (a.inv || 0) - dt);
+  a.cooldown = Math.max(0, (a.cooldown || 0) - dt);
+
+  const inp = slot ? slot.input : null;
+  let dx = inp ? Number(inp.mx) || 0 : 0;
+  let dy = inp ? Number(inp.my) || 0 : 0;
+  const len = Math.hypot(dx, dy);
+  if (len > 1) { dx /= len; dy /= len; }
+  const speed = inp && inp.boost ? 205 : 150;
+  const k = Math.min(1, dt * 7);
+  a.vx += (dx * speed - a.vx) * k;
+  a.vy += (dy * speed - a.vy) * k;
+  if (Math.abs(a.vx) < 1) a.vx = 0;
+  if (Math.abs(a.vy) < 1) a.vy = 0;
+
+  const nx = a.x + a.vx * dt;
+  if (!tankBlocked(b, nx, a.y, a.r)) a.x = nx; else a.vx *= -0.12;
+  const ny = a.y + a.vy * dt;
+  if (!tankBlocked(b, a.x, ny, a.r)) a.y = ny; else a.vy *= -0.12;
+  a.x = clamp(a.x, 38, b.world.w - 38);
+  a.y = clamp(a.y, 38, b.world.h - 38);
+
+  if (Math.hypot(a.vx, a.vy) > 10) {
+    a.hull = angleLerp(a.hull || 0, Math.atan2(a.vy, a.vx), Math.min(1, dt * 7));
+  }
+  let aim = inp && Number.isFinite(inp.aim) ? inp.aim : null;
+  if (aim == null) {
+    let best = null, bd = 560;
+    (b.enemies || []).forEach(e => {
+      const d = Math.hypot(e.x - a.x, e.y - a.y);
+      if (d < bd && tankLineClear(b, a.x, a.y, e.x, e.y)) { bd = d; best = e; }
+    });
+    if (best) aim = Math.atan2(best.y - a.y, best.x - a.x);
+  }
+  if (aim != null) a.turret = angleLerp(a.turret == null ? (a.hull || 0) : a.turret, aim, Math.min(1, dt * 12));
+  else if (Math.hypot(a.vx, a.vy) > 10) a.turret = angleLerp(a.turret == null ? a.hull : a.turret, a.hull || 0, Math.min(1, dt * 5));
+
+  if (inp && inp.spec > (a.lastSpec || 0)) {
+    a.lastSpec = inp.spec;
+    if ((a.smokeCd || 0) <= 0) {
+      a.smokeCd = 20;
+      b.smoke = Math.max(b.smoke || 0, 4.5);
+      for (let i = 0; i < 12; i++) {
+        addBattleEffect(b, 'smoke', a.x + (Math.random() - 0.5) * 76, a.y + (Math.random() - 0.5) * 66, {
+          r: 24 + Math.random() * 20, life: 1.3 + Math.random() * 1.3, color: 'rgba(190,196,190,.36)'
+        });
+      }
+      addBattleFloat(b, '隊友煙幕展開', a.x, a.y - 36, '#cfe0ea');
+      battleSfx('smoke');
+    } else {
+      addBattleFloat(b, `煙幕 ${Math.ceil(a.smokeCd)} 秒`, a.x, a.y - 34, '#a8c0d8');
+    }
+  }
+
+  if (inp && inp.fire && a.cooldown <= 0) {
+    a.cooldown = 0.52;
+    const ang = a.turret == null ? (a.hull || 0) : a.turret;
+    const mx = a.x + Math.cos(ang) * 30;
+    const my = a.y + Math.sin(ang) * 30;
+    b.bullets.push({
+      x: mx, y: my,
+      vx: Math.cos(ang) * 620, vy: Math.sin(ang) * 620,
+      life: 1.5, damage: 55 + S.diff * 2
+    });
+    addBattleEffect(b, 'muzzle', mx, my, { r: 12, life: 0.16, color: '#ffe0a0', rot: ang });
+    addBattleEffect(b, 'smoke', mx, my, { r: 10, life: 0.45, color: 'rgba(220,210,190,.32)' });
+    b.shake = Math.max(b.shake || 0, 1.6);
+    battleSfx('shot');
+  }
+}
+
+function damageTankAlly(b, dmg, x, y) {
+  const a = b.ally;
+  if (!a || !a.alive || b.state !== 'fight') return;
+  if ((a.inv || 0) > 0) return;
+  a.hp -= dmg;
+  a.hit = 0.12;
+  a.inv = 0.28;
+  addBattleEffect(b, 'spark', x, y, { r: 8, life: 0.3, color: '#ff9a70' });
+  battleSfx('hit');
+  if (a.hp <= 0) {
+    a.hp = 0;
+    a.alive = false;
+    a.respawn = 4;
+    a.vx = 0; a.vy = 0;
+    const slot = mpHostSlotByGid(a.netOwner);
+    if (slot) slot.respawn = a.respawn;
+    battleExplosion(b, a.x, a.y, 1.25, '#f0a050');
+    addBattleFloat(b, '隊友被擊毀 · 4 秒後重返', a.x, a.y - 34, '#ffb09a');
+  }
+}
+
+function mpHostAllyBomb(b, a) {
+  if ((a.bombs == null ? 2 : a.bombs) <= 0) {
+    addBattleFloat(b, '沒有炸彈了', a.x, a.y - 30, '#a8c0d8');
+    return;
+  }
+  a.bombs = Math.max(0, (a.bombs == null ? 2 : a.bombs) - 1);
+  b.flash = 1;
+  b.shake = Math.max(b.shake || 0, 11);
+  (b.ebullets || []).forEach(s => addBattleEffect(b, 'spark', s.x, s.y, { r: 4, life: 0.25, color: '#ffd090' }));
+  b.ebullets = [];
+  [...(b.enemies || [])].forEach(e => damagePlaneEnemy(b, e, 5));
+  addBattleFloat(b, '隊友投彈！', a.x, a.y - 38, '#ffe0a0');
+  battleSfx('bomb');
+}
+
+function updatePlaneAlly(b, dt) {
+  const a = b.ally;
+  if (!a) return;
+  const slot = mpHostSlotByGid(a.netOwner);
+  a.hit = Math.max(0, (a.hit || 0) - dt);
+  if (!a.alive) {
+    a.respawn = Math.max(0, (a.respawn || 0) - dt);
+    if (slot) slot.respawn = a.respawn;
+    if (a.respawn <= 0) {
+      const pt = mpHostAllySpawnPoint(b, a);
+      a.x = pt.x; a.y = pt.y; a.vx = 0; a.vy = 0; a.bank = 0;
+      a.hp = a.maxHp; a.alive = true; a.inv = 1.8; a.respawn = 0; a.fireCd = 0; a.bombs = 2;
+      if (slot) slot.respawn = 0;
+      addBattleFloat(b, '隊友重返空域', a.x, a.y - 34, '#bfe0ff');
+    }
+    return;
+  }
+  a.inv = Math.max(0, (a.inv || 0) - dt);
+  a.fireCd = Math.max(0, (a.fireCd || 0) - dt);
+  const inp = slot ? slot.input : null;
+  let dx = inp ? Number(inp.mx) || 0 : 0;
+  let dy = inp ? Number(inp.my) || 0 : 0;
+  const len = Math.hypot(dx, dy);
+  if (len > 1) { dx /= len; dy /= len; }
+  const speed = inp && inp.boost ? 390 : 300;
+  const k = Math.min(1, dt * 10);
+  a.vx += (dx * speed - a.vx) * k;
+  a.vy += (dy * speed - a.vy) * k;
+  if (Math.abs(a.vx) < 1) a.vx = 0;
+  if (Math.abs(a.vy) < 1) a.vy = 0;
+  a.x = clamp(a.x + a.vx * dt, 26, b.world.w - 26);
+  a.y = clamp(a.y + a.vy * dt, 66, b.world.h - 38);
+  a.bank += ((a.vx / 300) * 0.32 - (a.bank || 0)) * Math.min(1, dt * 8);
+
+  if (inp && inp.spec > (a.lastSpec || 0)) {
+    a.lastSpec = inp.spec;
+    mpHostAllyBomb(b, a);
+  }
+  if (inp && inp.fire && a.fireCd <= 0) {
+    a.fireCd = 0.135;
+    [-8, 8].forEach(off => {
+      b.bullets.push({ x: a.x + off, y: a.y - 15, vx: 0, vy: -690, life: 1.2, damage: 1, r: 3 });
+      addBattleEffect(b, 'muzzle', a.x + off, a.y - 16, { r: 5, life: 0.1, color: '#ffe0a0' });
+    });
+    if ((b.t || 0) - (a.lastShotSfx || 0) > 0.18) {
+      a.lastShotSfx = b.t || 0;
+      battleSfx('shot');
+    }
+  }
+}
+
+function damagePlaneAlly(b, dmg, x, y) {
+  const a = b.ally;
+  if (!a || !a.alive || b.state !== 'fight') return;
+  if ((a.inv || 0) > 0) return;
+  a.hp -= dmg;
+  a.hit = 0.1;
+  a.inv = 1.05;
+  b.hitFlash = Math.max(b.hitFlash || 0, 0.45);
+  b.shake = Math.max(b.shake || 0, 6);
+  addBattleEffect(b, 'spark', x, y, { r: 9, life: 0.3, color: '#ff9a70' });
+  battleSfx('hit');
+  if (a.hp <= 0) {
+    a.hp = 0;
+    a.alive = false;
+    a.respawn = 4;
+    a.vx = 0; a.vy = 0;
+    const slot = mpHostSlotByGid(a.netOwner);
+    if (slot) slot.respawn = a.respawn;
+    battleExplosion(b, a.x, a.y, 1.25, '#f0a050');
+    addBattleFloat(b, '隊友被擊落 · 4 秒後重返', a.x, a.y - 34, '#ffb09a');
+  }
+}
+
+/* ---------------- 敵軍玩家：操控指揮車／王牌 ---------------- */
+function updateTankNetEnemy(b, e, dt) {
+  const slot = mpHostSlotByGid(e.netOwner);
+  if (!slot || slot.removed || !slot.inBattle || Number(slot.battleId) !== Number(b.net && b.net.bid)) {
+    delete e.netOwner;
+    return;
+  }
+  e.hit = Math.max(0, (e.hit || 0) - dt);
+  const inp = slot.input || {};
+  let mx = Number(inp.mx) || 0;
+  let my = Number(inp.my) || 0;
+  const len = Math.hypot(mx, my);
+  if (len > 1) { mx /= len; my /= len; }
+  const sp = (e.speed || 72) * 1.42 * (inp.boost ? 1.2 : 1);
+  const ox = e.x, oy = e.y;
+  const nx = e.x + mx * sp * dt;
+  if (!tankBlocked(b, nx, e.y, e.r)) e.x = nx;
+  const ny = e.y + my * sp * dt;
+  if (!tankBlocked(b, e.x, ny, e.r)) e.y = ny;
+  e.x = clamp(e.x, 40, b.world.w - 40);
+  e.y = clamp(e.y, 40, b.world.h - 40);
+  e.vx = (e.x - ox) / Math.max(dt, 0.001);
+  e.vy = (e.y - oy) / Math.max(dt, 0.001);
+  if (Math.hypot(mx, my) > 0.1) e.hull = angleLerp(e.hull || 0, Math.atan2(my, mx), Math.min(1, dt * 6));
+  const turret = e.turret == null ? (e.hull || 0) : e.turret;
+  if (Number.isFinite(inp.aim)) {
+    e.turret = angleLerp(turret, inp.aim, Math.min(1, dt * 12));
+  } else {
+    const t = tankAIPickTarget(b, e);
+    e.turret = angleLerp(turret, Math.atan2(t.y - e.y, t.x - e.x), Math.min(1, dt * 5));
+  }
+  e.fireCd = Math.max(0, (e.fireCd || 0) - dt);
+  if (inp.fire && e.fireCd <= 0) {
+    tankEnemyFire(b, e);
+    e.fireCd = e.elite ? 0.85 : 1.15;
+  }
+}
+
+function updatePlaneNetEnemy(b, e, dt) {
+  const slot = mpHostSlotByGid(e.netOwner);
+  if (!slot || slot.removed || !slot.inBattle || Number(slot.battleId) !== Number(b.net && b.net.bid)) {
+    delete e.netOwner;
+    return;
+  }
+  e.hit = Math.max(0, (e.hit || 0) - dt);
+  const inp = slot.input || {};
+  let mx = Number(inp.mx) || 0;
+  let my = Number(inp.my) || 0;
+  const len = Math.hypot(mx, my);
+  if (len > 1) { mx /= len; my /= len; }
+  const sc = b.scale || {};
+  const sp = 235 * (sc.speed || 1) * (inp.boost ? 1.25 : 1);
+  e.x = clamp(e.x + mx * sp * dt, 24, b.world.w - 24);
+  e.y = clamp(e.y + my * sp * dt, 26, b.world.h - 60);
+  if (Math.hypot(mx, my) > 0.1) {
+    e.angle = angleLerp(e.angle == null ? Math.PI / 2 : e.angle, Math.atan2(my, mx), Math.min(1, dt * 7));
+  } else {
+    e.angle = angleLerp(e.angle == null ? Math.PI / 2 : e.angle, Math.PI / 2, Math.min(1, dt * 5));
+  }
+  e.fireCd = Math.max(0, (e.fireCd || 0) - dt);
+  if (inp.fire && e.fireCd <= 0) {
+    planeEnemyFire(b, e);
+    e.fireCd = 0.52;
+  }
+}
+
+/* ===== mp_part05a.js ===== */
+/* ---------------- 賓端：加入房間、訊號與 WebRTC ---------------- */
+function mpGuestResetState() {
+  const keepCode = MP_GUEST.lastCode || '';
+  Object.assign(MP_GUEST, {
+    active: false, busy: false, stage: '', code: '', gid: '', name: '', role: 'ally',
+    joinRid: '', joined: false, hostName: '', campaign: {}, lobbyPhase: 'lobby', hostSide: '',
+    loopTimer: null, ctrlSeq: 0, ctrl: [], ctrlAck: [], seenCtrl: {},
+    outSeq: 0, inputSeq: 0, lastJoinPostAt: 0, lastRelayPostAt: 0, lastOutPostAt: 0,
+    lastHostSeq: 0, lastHostTs: 0, lastHostAt: 0, joinStartedAt: 0, lastPollAt: 0,
+    joinBusy: false, pollBusy: false, relayBusy: false, relayDirty: false,
+    transport: 'relay', rtcAttempt: 0, rtcOfferId: 0, rtcOfferMsgId: 0, rtcStarting: false,
+    pc: null, dc: null, rtcTimer: null, rtcOpenedAt: 0, lastDcRecvAt: 0,
+    input: { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: 0 },
+    inBattle: false, bid: 0, stageBeforeResult: '',
+    prevMode: 'title', prevBattle: null, prevTitleHidden: true, prevDialogue: null,
+    prevCard: null, prevBattleSelect: null,
+    lastFocusX: null, lastFocusY: null, lastSnapAt: 0,
+    uiSig: '', lastUiAt: 0,
+    lastCode: keepCode, lastHostContact: 0, lastDcSendAt: 0, lastRtcTryAt: 0, rtcNextAt: 0,
+    rtcAnswerTimer: null, inputAcc: 0, lastFlushAt: 0, lastCtrlFlushAt: 0, rtcFailCount: 0,
+    loopErrCount: 0, lastLoopErr: ''
+  });
+}
+function mpGuestCloseRtc() {
+  clearTimeout(MP_GUEST.rtcAnswerTimer);
+  MP_GUEST.rtcAnswerTimer = null;
+  const dc = MP_GUEST.dc;
+  MP_GUEST.dc = null;
+  if (dc) {
+    try { dc.onopen = null; dc.onmessage = null; dc.onclose = null; dc.onerror = null; } catch (_) {}
+    try { dc.close(); } catch (_) {}
+  }
+  const pc = MP_GUEST.pc;
+  MP_GUEST.pc = null;
+  if (pc) {
+    try { pc.onconnectionstatechange = null; pc.oniceconnectionstatechange = null; } catch (_) {}
+    try { pc.close(); } catch (_) {}
+  }
+  MP_GUEST.transport = 'relay';
+}
+function mpGuestTeardown() {
+  clearInterval(MP_GUEST.loopTimer);
+  MP_GUEST.loopTimer = null;
+  mpGuestCloseRtc();
+  MP_GUEST.joinBusy = false;
+  MP_GUEST.pollBusy = false;
+  MP_GUEST.relayBusy = false;
+  MP_GUEST.rtcStarting = false;
+}
+
+async function mpGuestJoin() {
+  if (MP_GUEST.active || MP_GUEST.busy) return;
+  const codeInput = mpEl('mpJoinCode');
+  const nameInput = mpEl('mpJoinName');
+  const btn = mpEl('btnMpJoin');
+  const code = mpNormalizeCode(codeInput && codeInput.value);
+  const name = mpSanitizeName(nameInput && nameInput.value, '');
+  if (!mpValidCode(code)) {
+    mpHomeMessage('房間代碼是 5 位英數字，請確認房主畫面上的代碼。', 'bad');
+    if (codeInput) codeInput.focus();
+    return;
+  }
+  if (!name) {
+    mpHomeMessage('請先填寫你的暱稱（最多 10 個字）。', 'bad');
+    if (nameInput) nameInput.focus();
+    return;
+  }
+  if (S.mode !== 'title' || S.battle || S.card || S.dialogue || S.battleSelect) {
+    mpHomeMessage('請先回到開場畫面再加入連機房間；你原來的主線進度不會受影響。', 'bad');
+    return;
+  }
+  MP_GUEST.busy = true;
+  if (btn) btn.disabled = true;
+  mpHomeMessage('');
+  mpGuestResetState();
+  MP_GUEST.busy = true;
+  MP_GUEST.active = true;
+  MP_GUEST.stage = 'joining';
+  MP_GUEST.code = code;
+  MP_GUEST.lastCode = code;
+  MP_GUEST.gid = mpRandomId(10);
+  MP_GUEST.joinRid = mpRandomId(14);
+  MP_GUEST.name = name;
+  MP_GUEST.role = mpJoinRole === 'enemy' ? 'enemy' : 'ally';
+  MP_GUEST.joinStartedAt = Date.now();
+  MP_GUEST.lastHostContact = Date.now();
+  MP_GUEST.prevMode = 'title';
+  MP_GUEST.uiSig = '';
+  mpShowPane('guest');
+  mpRenderGuestPane();
+  mpUpdateChip();
+  mpGuestLoop();
+  MP_GUEST.loopTimer = setInterval(() => {
+    try { mpGuestLoop(); } catch (err) {
+      MP_GUEST.loopErrCount = (MP_GUEST.loopErrCount || 0) + 1;
+      MP_GUEST.lastLoopErr = String(err && err.stack || err).slice(0, 400);
+      try { console.error('mpGuestLoop', err); } catch (_) {}
+    }
+  }, 220);
+  const started = Date.now();
+  while (MP_GUEST.active && MP_GUEST.stage === 'joining' && !MP_GUEST.joined && Date.now() - started < 46000) {
+    await mpSleep(130);
+  }
+  MP_GUEST.busy = false;
+  if (btn) btn.disabled = false;
+}
+
+function mpGuestQueueCtrl(kind, data) {
+  const id = ++MP_GUEST.ctrlSeq;
+  MP_GUEST.ctrl.push({ id, kind, data: data == null ? null : data });
+  if (MP_GUEST.ctrl.length > 24) MP_GUEST.ctrl.splice(0, MP_GUEST.ctrl.length - 24);
+  return id;
+}
+
+function mpGuestFlush(force) {
+  if (!MP_GUEST.active || !MP_GUEST.joined) return;
+  const now = Date.now();
+  const gid = MP_GUEST.gid;
+  const dc = MP_GUEST.dc;
+  if (dc && dc.readyState === 'open') {
+    if (!force && now - (MP_GUEST.lastDcSendAt || 0) < 55) return;
+    try {
+      MP_GUEST.outSeq++;
+      const env = {
+        v: 1, from: 'g', ts: now, gid, seq: MP_GUEST.outSeq,
+        ctrlAck: MP_GUEST.ctrlAck.slice(-30), ctrl: MP_GUEST.ctrl, input: MP_GUEST.input
+      };
+      dc.send(JSON.stringify(env));
+      MP_GUEST.lastDcSendAt = now;
+      MP_GUEST.lastFlushAt = now;
+      return;
+    } catch (_) {}
+  }
+  if (MP_GUEST.relayBusy) {
+    if (force) MP_GUEST.relayDirty = true;
+    return;
+  }
+  if (!force && now - (MP_GUEST.lastRelayPostAt || 0) < 120) return;
+  MP_GUEST.relayBusy = true;
+  MP_GUEST.relayDirty = false;
+  MP_GUEST.lastRelayPostAt = now;
+  MP_GUEST.lastFlushAt = now;
+  MP_GUEST.outSeq++;
+  const env = {
+    v: 1, from: 'g', ts: now, gid, seq: MP_GUEST.outSeq,
+    ctrlAck: MP_GUEST.ctrlAck.slice(-30), ctrl: MP_GUEST.ctrl, input: MP_GUEST.input
+  };
+  mpHttpPost(mpGuestKey(gid), JSON.stringify(env), 3200).then(res => {
+    if (MP_GUEST.gid !== gid) return;
+    MP_GUEST.relayBusy = false;
+    if (!res.ok) {
+      if (MP_GUEST.active && MP_GUEST.joined && MP_GUEST.ctrl.length) MP_GUEST.relayDirty = true;
+      return;
+    }
+    if (MP_GUEST.active && MP_GUEST.joined && MP_GUEST.relayDirty) {
+      MP_GUEST.relayDirty = false;
+      setTimeout(() => { if (MP_GUEST.active && MP_GUEST.joined && MP_GUEST.gid === gid) mpGuestFlush(true); }, 25);
+    }
+  }).catch(() => {
+    if (MP_GUEST.gid === gid) {
+      MP_GUEST.relayBusy = false;
+      if (MP_GUEST.active && MP_GUEST.joined && MP_GUEST.ctrl.length) MP_GUEST.relayDirty = true;
+    }
+  });
+}
+
+function mpGuestPollHost() {
+  if (!MP_GUEST.active || !MP_GUEST.gid || MP_GUEST.pollBusy) return;
+  if (MP_GUEST.dc && MP_GUEST.dc.readyState === 'open') return;
+  MP_GUEST.pollBusy = true;
+  const gid = MP_GUEST.gid;
+  mpHttpGet(mpHostKey(gid), 2800).then(res => {
+    if (MP_GUEST.gid !== gid) return;
+    MP_GUEST.pollBusy = false;
+    if (!MP_GUEST.active || !res.ok || !res.text) return;
+    if (MP_GUEST.dc && MP_GUEST.dc.readyState === 'open') return;
+    const env = mpParseJson(res.text);
+    if (env) mpGuestHandleEnvelope(env, 'relay');
+  }).catch(() => { if (MP_GUEST.gid === gid) MP_GUEST.pollBusy = false; });
+}
+
+function mpGuestHandleEnvelope(env, via) {
+  if (!MP_GUEST.active || !env || env.from !== 'h') return;
+  if (env.closed) {
+    mpGuestLeaveRoom('房主已關閉房間。', { fromHost: true });
+    return;
+  }
+  MP_GUEST.lastHostContact = Date.now();
+  if (via === 'rtc') MP_GUEST.lastDcRecvAt = Date.now();
+  const seq = Number(env.seq) || 0;
+  if (seq && seq <= (MP_GUEST.lastHostSeq || 0)) return;
+  if (seq) MP_GUEST.lastHostSeq = seq;
+  if (Array.isArray(env.ctrlAck) && env.ctrlAck.length && MP_GUEST.ctrl.length) {
+    MP_GUEST.ctrl = MP_GUEST.ctrl.filter(m => !env.ctrlAck.includes(m.id));
+  }
+  let hadCtrl = false;
+  if (Array.isArray(env.ctrl)) {
+    env.ctrl.forEach(msg => {
+      if (!msg || typeof msg !== 'object' || msg.id == null) return;
+      if (MP_GUEST.seenCtrl[msg.id]) return;
+      MP_GUEST.seenCtrl[msg.id] = 1;
+      const seenKeys = Object.keys(MP_GUEST.seenCtrl);
+      if (seenKeys.length > 160) seenKeys.slice(0, 80).forEach(k => { delete MP_GUEST.seenCtrl[k]; });
+      MP_GUEST.ctrlAck.push(msg.id);
+      if (MP_GUEST.ctrlAck.length > 40) MP_GUEST.ctrlAck = MP_GUEST.ctrlAck.slice(-40);
+      hadCtrl = true;
+      mpGuestOnCtrl(msg);
+    });
+  }
+  if (env.snap && MP_GUEST.active && MP_GUEST.joined && S.battle && S.battle.netGuest && !S.card) {
+    mpGuestApplySnap(S.battle, env.snap);
+  }
+  if (hadCtrl) mpUpdateUi();
+}
+
+function mpGuestOnCtrl(msg) {
+  const data = msg && msg.data && typeof msg.data === 'object' ? msg.data : {};
+  if (!MP_GUEST.active) return;
+  if (msg.kind === 'hello') {
+    if (MP_GUEST.joined) return;
+    MP_GUEST.joined = true;
+    MP_GUEST.stage = 'lobby';
+    MP_GUEST.lobbyPhase = data.phase || 'lobby';
+    MP_GUEST.hostName = mpSanitizeName(data.hostName, '房主');
+    MP_GUEST.campaign = data.campaign && typeof data.campaign === 'object' ? data.campaign : {};
+    MP_GUEST.hostSide = data.hostSide || '';
+    if (data.role === 'enemy' || data.role === 'ally') MP_GUEST.role = data.role;
+    MP_GUEST.lastHostContact = Date.now();
+    MP_GUEST.rtcNextAt = Date.now() + 80;
+    closeMultiplayerModal();
+    const title = mpEl('titleScreen');
+    if (title) title.classList.add('hidden');
+    const lobby = mpEl('mpGuestLobby');
+    if (lobby) lobby.classList.remove('hidden');
+    keys[' '] = false; keys['e'] = false; keys['j'] = false;
+    MP_GUEST.uiSig = '';
+    addToast(`已加入 ${MP_GUEST.hostName} 的連機房間`, 'good');
+    mpGuestFlush(false);
+    mpUpdateUi();
+  } else if (msg.kind === 'room_info') {
+    if (data.campaign && typeof data.campaign === 'object') MP_GUEST.campaign = data.campaign;
+    if (data.phase) MP_GUEST.lobbyPhase = data.phase;
+    mpUpdateUi();
+  } else if (msg.kind === 'answer') {
+    mpGuestApplyAnswer(msg);
+  } else if (msg.kind === 'battle_start') {
+    if (MP_GUEST.joined) mpGuestEnterBattle(data);
+  } else if (msg.kind === 'battle_end') {
+    if (MP_GUEST.joined) mpGuestShowResult(data);
+  } else if (msg.kind === 'you_spawn') {
+    /* 敵軍玩家載具重生：下一個快照會帶新座標；這裡只重置輸入節奏 */
+    MP_GUEST.inputAcc = 0;
+  } else if (msg.kind === 'rejected') {
+    const reason = typeof data.reason === 'string' ? data.reason.slice(0, 80) : '無法加入房間';
+    mpGuestLeaveRoom(reason, { reject: true });
+  } else if (msg.kind === 'room_closed') {
+    const reason = typeof data.reason === 'string' ? data.reason.slice(0, 80) : '房主已關閉房間。';
+    mpGuestLeaveRoom(reason, { fromHost: true });
+  }
+}
+
+function mpGuestLoop() {
+  if (!MP_GUEST.active) return;
+  const now = Date.now();
+  if (!MP_GUEST.joined) {
+    if (now - MP_GUEST.joinStartedAt > 45000) {
+      mpGuestLeaveRoom('找不到房間或房主沒有回應，請確認代碼後再試。', { reject: true });
+      return;
+    }
+    if (!MP_GUEST.joinBusy && now - MP_GUEST.lastJoinPostAt > 1000) {
+      MP_GUEST.lastJoinPostAt = now;
+      MP_GUEST.joinBusy = true;
+      const gid = MP_GUEST.gid;
+      const req = {
+        v: 1, app: 'fenghuo1945mp', kind: 'join', rid: MP_GUEST.joinRid,
+        code: MP_GUEST.code, gid, name: MP_GUEST.name, role: MP_GUEST.role, ts: now
+      };
+      mpHttpPost(mpLobbyKey(MP_GUEST.code), JSON.stringify(req), 2800).then(() => {
+        if (MP_GUEST.gid === gid) MP_GUEST.joinBusy = false;
+      }).catch(() => { if (MP_GUEST.gid === gid) MP_GUEST.joinBusy = false; });
+    }
+    mpGuestPollHost();
+    mpUpdateUi();
+    return;
+  }
+  if (now - (MP_GUEST.lastHostContact || MP_GUEST.joinStartedAt) > 25000) {
+    const hold = MP_GUEST.stage === 'result' || !!S.card;
+    if (!hold) {
+      mpGuestLeaveRoom('與房主的連線中斷，已離開房間。', { fromHost: true });
+      return;
+    }
+  }
+  let dcOpen = !!(MP_GUEST.dc && MP_GUEST.dc.readyState === 'open');
+  if (dcOpen) {
+    const dcLast = Math.max(MP_GUEST.lastDcRecvAt || 0, MP_GUEST.rtcOpenedAt || 0);
+    if (now - dcLast > 9000) {
+      /* 直連沉默過久（通道未觸發 close）：主動關閉並退回中繼 */
+      mpGuestCloseRtc();
+      MP_GUEST.rtcNextAt = now + 2500;
+      dcOpen = false;
+      addToast('直連無回應，已切換中繼連線', 'bad');
+      mpGuestFlush(true);
+      mpUpdateUi();
+    }
+  }
+  if (!dcOpen) mpGuestPollHost();
+  if (!dcOpen && !MP_GUEST.rtcStarting && now >= (MP_GUEST.rtcNextAt || 0)) {
+    const canTry = MP_GUEST.rtcAttempt < 4 || now - (MP_GUEST.lastRtcTryAt || 0) > 30000;
+    if (canTry) mpGuestTryRtc();
+    else MP_GUEST.rtcNextAt = now + 3000;
+  }
+  const pendingCtrl = MP_GUEST.ctrl.length > 0;
+  if (now - (MP_GUEST.lastFlushAt || 0) > 1400 || (pendingCtrl && now - (MP_GUEST.lastCtrlFlushAt || 0) > 500)) {
+    if (pendingCtrl) MP_GUEST.lastCtrlFlushAt = now;
+    mpGuestFlush(pendingCtrl);
+  }
+  mpUpdateUi();
+}
+
+/* ---------------- 賓端：WebRTC 直連 ---------------- */
+async function mpGuestTryRtc() {
+  if (!MP_GUEST.active || !MP_GUEST.joined || MP_GUEST.rtcStarting) return;
+  if (MP_GUEST.dc && MP_GUEST.dc.readyState === 'open') return;
+  if (typeof RTCPeerConnection === 'undefined') return;
+  const now = Date.now();
+  if (MP_GUEST.rtcAttempt >= 4 && now - (MP_GUEST.lastRtcTryAt || 0) < 30000) return;
+  MP_GUEST.rtcStarting = true;
+  const gid = MP_GUEST.gid;
+  mpGuestCloseRtc();
+  let pc = null;
+  try {
+    pc = new RTCPeerConnection({ iceServers: MP_ICE });
+    MP_GUEST.pc = pc;
+    MP_GUEST.rtcAttempt = (MP_GUEST.rtcAttempt || 0) + 1;
+    MP_GUEST.lastRtcTryAt = now;
+    const dc = pc.createDataChannel('fh1945mp', { ordered: true });
+    MP_GUEST.dc = dc;
+    mpGuestAttachDc(dc, pc);
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    await mpWaitIce(pc, 2600);
+    if (!MP_GUEST.active || MP_GUEST.pc !== pc || MP_GUEST.gid !== gid) return;
+    if (dc.readyState === 'open') return;
+    const sdp = pc.localDescription && pc.localDescription.sdp;
+    if (!sdp) throw new Error('no-offer');
+    const offerId = ++MP_GUEST.rtcOfferId;
+    MP_GUEST.rtcOfferMsgId = mpGuestQueueCtrl('offer', { offerId, sdp, attempt: MP_GUEST.rtcAttempt });
+    mpGuestFlush(true);
+    clearTimeout(MP_GUEST.rtcAnswerTimer);
+    MP_GUEST.rtcAnswerTimer = setTimeout(() => {
+      if (MP_GUEST.pc === pc && !(MP_GUEST.dc && MP_GUEST.dc.readyState === 'open')) {
+        mpGuestCloseRtc();
+        MP_GUEST.rtcNextAt = Date.now() + 1500 + (MP_GUEST.rtcAttempt || 1) * 700;
+        mpUpdateUi();
+      }
+    }, 9000);
+  } catch (_) {
+    if (MP_GUEST.pc === pc) {
+      mpGuestCloseRtc();
+      MP_GUEST.rtcNextAt = Date.now() + 1800 + (MP_GUEST.rtcAttempt || 1) * 700;
+    }
+  } finally {
+    MP_GUEST.rtcStarting = false;
+  }
+}
+
+function mpGuestAttachDc(dc, pc) {
+  dc.onopen = () => {
+    if (MP_GUEST.dc !== dc || !MP_GUEST.active) return;
+    MP_GUEST.transport = 'rtc';
+    MP_GUEST.rtcOpenedAt = Date.now();
+    MP_GUEST.lastDcRecvAt = Date.now();
+    MP_GUEST.lastHostContact = Date.now();
+    MP_GUEST.rtcAttempt = 0;
+    clearTimeout(MP_GUEST.rtcAnswerTimer);
+    MP_GUEST.rtcAnswerTimer = null;
+    mpGuestFlush(true);
+    addToast('已與房主直連，低延遲作戰中', 'good');
+    mpUpdateUi();
+  };
+  dc.onmessage = ev => {
+    if (MP_GUEST.dc !== dc || !MP_GUEST.active) return;
+    const env = mpParseJson(ev.data);
+    if (env) mpGuestHandleEnvelope(env, 'rtc');
+  };
+  dc.onclose = () => {
+    if (MP_GUEST.dc !== dc) return;
+    MP_GUEST.dc = null;
+    MP_GUEST.transport = 'relay';
+    if (MP_GUEST.pc === pc) mpGuestCloseRtc();
+    if (MP_GUEST.active && MP_GUEST.joined) {
+      MP_GUEST.rtcNextAt = Date.now() + 2500;
+      addToast('直連中斷，已切換中繼連線', 'bad');
+      mpGuestFlush(true);
+      mpUpdateUi();
+    }
+  };
+  dc.onerror = () => {};
+  pc.onconnectionstatechange = () => {
+    if (MP_GUEST.pc !== pc) return;
+    if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') &&
+        !(MP_GUEST.dc && MP_GUEST.dc.readyState === 'open')) {
+      mpGuestCloseRtc();
+      if (MP_GUEST.active) MP_GUEST.rtcNextAt = Date.now() + 2200;
+    }
+  };
+}
+
+function mpGuestApplyAnswer(msg) {
+  const d = msg && msg.data && typeof msg.data === 'object' ? msg.data : {};
+  if (!MP_GUEST.pc || !d.sdp) return;
+  if (Number(d.offerId) !== Number(MP_GUEST.rtcOfferId)) return;
+  const pc = MP_GUEST.pc;
+  if (pc.signalingState !== 'have-local-offer') return;
+  pc.setRemoteDescription({ type: 'answer', sdp: String(d.sdp) }).catch(() => {
+    if (MP_GUEST.pc === pc) {
+      mpGuestCloseRtc();
+      MP_GUEST.rtcNextAt = Date.now() + 2500;
+      mpUpdateUi();
+    }
+  });
+}
+
+function mpGuestLeaveRoom(message, opts) {
+  opts = opts || {};
+  const wasActive = MP_GUEST.active;
+  const wasJoined = MP_GUEST.joined;
+  const wasInBattle = !!(S.battle && S.battle.netGuest);
+  const wasStage = MP_GUEST.stage;
+  if (wasActive && wasJoined && !opts.fromHost) {
+    mpGuestQueueCtrl('leave', { reason: String(message || '').slice(0, 60) });
+    mpGuestFlush(true);
+  }
+  mpGuestTeardown();
+  const modal = mpEl('mpModal');
+  const modalOpen = !!(modal && !modal.classList.contains('hidden'));
+  if (wasInBattle) {
+    S.battle = null;
+    S.card = null;
+    S.mode = 'title';
+    const cc = mpEl('chapterCard');
+    if (cc) cc.classList.add('hidden');
+    keys[' '] = false; keys['e'] = false; keys['j'] = false;
+  }
+  const code = MP_GUEST.code || MP_GUEST.lastCode || '';
+  mpGuestResetState();
+  MP_GUEST.lastCode = code;
+  MP_GUEST.pendingBattle = null;
+  const lobby = mpEl('mpGuestLobby');
+  if (lobby) lobby.classList.add('hidden');
+  const title = mpEl('titleScreen');
+  if (title) title.classList.remove('hidden');
+  document.body.classList.remove('battle-open');
+  touchUiSig = '';
+  if (modalOpen) {
+    if (opts.reject) {
+      mpShowPane('home');
+      mpHomeMessage(message || '無法加入房間', 'bad');
+    } else if (opts.fromHost) {
+      modal.classList.add('hidden');
+    } else {
+      modal.classList.add('hidden');
+    }
+  }
+  if (message && !opts.silent && !(opts.reject && modalOpen)) addToast(message, opts.fromHost || opts.reject ? 'bad' : 'good');
+  if (wasActive || wasInBattle) mpUpdateUi();
+  updateHud();
+  updateTouchUI();
+  if (wasStage === 'battle' && wasJoined && !wasInBattle) {
+    /* 少見：已離開但戰場已不在，仍確保 UI 回到開場 */
+    document.body.classList.remove('battle-open');
+  }
+}
+
+/* ===== mp_part05b.js ===== */
+/* ---------------- 賓端：鏡像戰場、輸入與結算 ---------------- */
+function mpGuestOwnUnit(b) {
+  if (!b) return null;
+  if (b.netRole === 'ally') return b.ally || null;
+  const id = Number(b.netAceId) || 0;
+  if (!id) return null;
+  return (b.enemies || []).find(e => Number(e.id) === id) || null;
+}
+function mpGuestSafeReport(v) {
+  return String(v == null ? '' : v).slice(0, 1400)
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+    .replace(/&lt;(\/?)b&gt;/gi, '<?v=20261223ab>');
+}
+function mpGuestApplyEvent(b, ev) {
+  if (!b || !Array.isArray(ev) || !ev.length) return;
+  const kind = ev[0];
+  if (kind === 'fl') {
+    const text = String(ev[1] == null ? '' : ev[1]).slice(0, 40);
+    const x = Number(ev[2]) || 0;
+    const y = Number(ev[3]) || 0;
+    b.floats.push({
+      text, x, y, t: 0, life: 1.1,
+      color: typeof ev[4] === 'string' ? ev[4].slice(0, 32) : '#f0dc9a'
+    });
+    if (b.floats.length > 30) b.floats.shift();
+  } else if (kind === 'fx') {
+    const opts = ev[4] && typeof ev[4] === 'object' ? ev[4] : {};
+    addBattleEffect(b, String(ev[1] || 'spark').slice(0, 20), Number(ev[2]) || 0, Number(ev[3]) || 0, {
+      r: clamp(Number(opts.r) || 10, 1, 120),
+      life: clamp(Number(opts.life) || 0.5, 0.05, 4),
+      color: typeof opts.color === 'string' ? opts.color.slice(0, 40) : '#f0b060',
+      vx: Number(opts.vx) || 0,
+      vy: Number(opts.vy) || 0,
+      rot: Number(opts.rot) || 0
+    });
+  } else if (kind === 'sfx') {
+    battleSfx(String(ev[1] || 'hit').slice(0, 16));
+  }
+}
+function mpGuestApplyUnit(u, x, y, hp, maxHp, hull, turret, bank, inv, hit) {
+  if (!u) return;
+  const tx = Number(x) || 0;
+  const ty = Number(y) || 0;
+  if (Math.hypot((u.x || 0) - tx, (u.y || 0) - ty) > 420) { u.x = tx; u.y = ty; }
+  u._tx = tx;
+  u._ty = ty;
+  u.hp = Number(hp) || 0;
+  u.maxHp = Math.max(1, Number(maxHp) || 1);
+  u._th = Number(hull) || 0;
+  u._tt = turret == null ? (Number(hull) || 0) : (Number(turret) || 0);
+  u._tb = Number(bank) || 0;
+  u.inv = Math.max(0, Number(inv) || 0);
+  u.hit = Math.max(0, Number(hit) || 0);
+}
+function mpGuestMakeAlly(type, row) {
+  const u = {
+    id: Number(row[11]) || 0,
+    isAlly: true,
+    x: Number(row[0]) || 0, y: Number(row[1]) || 0,
+    vx: 0, vy: 0,
+    hp: Number(row[2]) || 100, maxHp: Math.max(1, Number(row[3]) || 100),
+    r: type === 'tank' ? 15 : 12,
+    hull: Number(row[4]) || 0, turret: Number(row[5]) || 0, bank: Number(row[6]) || 0,
+    inv: Number(row[7]) || 0, hit: Number(row[8]) || 0,
+    alive: row[9] !== 0, respawn: Number(row[10]) || 0,
+    phase: 0
+  };
+  u._tx = u.x; u._ty = u.y;
+  u._th = u.hull; u._tt = u.turret; u._tb = u.bank;
+  return u;
+}
+function mpGuestMakeEnemy(row) {
+  const id = Number(row[0]) || 0;
+  const u = {
+    id,
+    x: Number(row[1]) || 0, y: Number(row[2]) || 0,
+    hp: Number(row[3]) || 1, maxHp: Math.max(1, Number(row[4]) || 1),
+    r: Number(row[5]) || 12,
+    elite: !!row[6],
+    type: row[7] === 2 ? 'ace' : (row[7] === 1 ? 'diver' : 'fighter'),
+    hull: Number(row[8]) || 0,
+    turret: Number(row[9]) || 0,
+    angle: Number(row[10]) || Math.PI / 2,
+    hit: Number(row[11]) || 0,
+    vx: Number(row[12]) || 0,
+    vy: Number(row[13]) || 0,
+    bank: 0, inv: 0,
+    phase: (id * 1.7) % (Math.PI * 2)
+  };
+  u._tx = u.x; u._ty = u.y;
+  u._th = u.hull; u._tt = u.turret; u._ta = u.angle;
+  return u;
+}
+function mpGuestSyncBullets(b, key, rows, type) {
+  const old = b[key] || [];
+  old.forEach(s => { s._keep = false; });
+  const out = [];
+  const limit = type === 'tank' ? 260 : 320;
+  rows.forEach(row => {
+    const x = Number(row[0]) || 0;
+    const y = Number(row[1]) || 0;
+    let best = null;
+    let bd = Infinity;
+    old.forEach(s => {
+      if (s._keep) return;
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d < bd) { bd = d; best = s; }
+    });
+    if (best && bd < limit) {
+      best._keep = true;
+      best.x += (x - best.x) * 0.18;
+      best.y += (y - best.y) * 0.18;
+      best.vx = Number(row[4]) || 0;
+      best.vy = Number(row[5]) || 0;
+      best.life = Number(row[2]) || 0.1;
+      best.r = Number(row[3]) || 3;
+      best.damage = Number(row[6]) || 1;
+      out.push(best);
+    } else {
+      out.push({
+        x, y,
+        vx: Number(row[4]) || 0,
+        vy: Number(row[5]) || 0,
+        life: Number(row[2]) || 0.1,
+        r: Number(row[3]) || 3,
+        damage: Number(row[6]) || 1
+      });
+    }
+  });
+  b[key] = out;
+}
+function mpGuestSyncClouds(b, rows) {
+  if (!Array.isArray(rows)) return;
+  if (!b.clouds || b.clouds.length !== rows.length) {
+    b.clouds = rows.map(r => ({
+      x: Number(r[0]) || 0, y: Number(r[1]) || 0,
+      r: Number(r[2]) || 30, speed: Number(r[3]) || 20,
+      alpha: Number(r[4]) || 0.12
+    }));
+    return;
+  }
+  rows.forEach((r, i) => {
+    const c = b.clouds[i];
+    const x = Number(r[0]) || 0;
+    const y = Number(r[1]) || 0;
+    if (Math.abs(c.y - y) > 140 || Math.abs(c.x - x) > 240) { c.x = x; c.y = y; }
+    c.r = Number(r[2]) || c.r;
+    c.speed = Number(r[3]) || c.speed;
+    c.alpha = Number(r[4]) || c.alpha;
+  });
+}
+
+function mpGuestApplySnap(b, snap, opts) {
+  if (!b || !snap || typeof snap !== 'object') return;
+  opts = opts || {};
+  b.netSnapCount = (b.netSnapCount || 0) + 1;
+  b.netSnapAt = Date.now();
+  b.kills = Math.max(0, Number(snap.k) || 0);
+  if (snap.g != null) b.goal = Math.max(0, Number(snap.g) || 0);
+  if (snap.st === 1) b.state = 'won';
+  else if (snap.st === 2) b.state = 'retreat';
+  else if (snap.st === 3) b.state = 'lost';
+  else b.state = 'fight';
+  b.aceSpawned = !!snap.ace;
+  b.aceDead = !!snap.ak;
+  b.smoke = Math.max(0, Number(snap.sm) || 0);
+  b.smokeCd = Math.max(0, Number(snap.smc) || 0);
+  b.shake = Math.max(b.shake || 0, Number(snap.sc) || 0);
+  b.hitFlash = Math.max(b.hitFlash || 0, Number(snap.hf) || 0);
+  b.flash = Math.max(b.flash || 0, Number(snap.fl) || 0);
+  b.netRespawn = Math.max(0, Number(snap.rs) || 0);
+  if (snap.aid != null) b.netAceId = Math.max(0, Number(snap.aid) || 0);
+  if (snap.sp && typeof snap.sp === 'object') {
+    b.bombs = Math.max(0, Math.floor(Number(snap.sp.b) || 0));
+  }
+  if (snap.ab != null) b.netAllyBombs = Math.max(0, Math.floor(Number(snap.ab) || 0));
+  if (snap.ac != null) b.netAllySmokeCd = Math.max(0, Number(snap.ac) || 0);
+
+  if (Array.isArray(snap.p) && snap.p.length >= 9) {
+    mpGuestApplyUnit(b.player, snap.p[0], snap.p[1], snap.p[2], snap.p[3], snap.p[4], snap.p[5], snap.p[6], snap.p[7], snap.p[8]);
+  }
+  if (Array.isArray(snap.al) && snap.al.length >= 10) {
+    if (!b.ally) b.ally = mpGuestMakeAlly(b.type, snap.al);
+    else mpGuestApplyUnit(b.ally, snap.al[0], snap.al[1], snap.al[2], snap.al[3], snap.al[4], snap.al[5], snap.al[6], snap.al[7], snap.al[8]);
+    b.ally.alive = snap.al[9] !== 0;
+    b.ally.respawn = Math.max(0, Number(snap.al[10]) || 0);
+  } else if (snap.al === null) {
+    b.ally = null;
+  }
+
+  if (Array.isArray(snap.en)) {
+    const old = new Map();
+    (b.enemies || []).forEach(e => old.set(String(e.id), e));
+    const list = [];
+    snap.en.forEach(row => {
+      if (!Array.isArray(row) || row.length < 11) return;
+      const id = Number(row[0]) || 0;
+      let e = old.get(String(id));
+      if (!e) {
+        e = mpGuestMakeEnemy(row);
+      } else {
+        mpGuestApplyUnit(e, row[1], row[2], row[3], row[4], row[8], row[9], 0, 0, row[11]);
+        e.r = Number(row[5]) || e.r;
+        e.elite = !!row[6];
+        e.type = row[7] === 2 ? 'ace' : (row[7] === 1 ? 'diver' : 'fighter');
+        e._ta = Number(row[10]) || Math.PI / 2;
+        e.vx = Number(row[12]) || 0;
+        e.vy = Number(row[13]) || 0;
+      }
+      list.push(e);
+    });
+    b.enemies = list;
+    const ownId = Number(b.netAceId) || 0;
+    b.netAce = ownId ? (list.find(e => Number(e.id) === ownId) || null) : null;
+  }
+  if (Array.isArray(snap.bl)) mpGuestSyncBullets(b, 'bullets', snap.bl, b.type);
+  if (Array.isArray(snap.eb)) mpGuestSyncBullets(b, 'ebullets', snap.eb, b.type);
+  if (Array.isArray(snap.pk)) {
+    b.pickups = snap.pk.map(it => ({
+      x: Number(it[0]) || 0, y: Number(it[1]) || 0,
+      vy: Number(it[2]) || 0, type: 'repair', t: Number(it[4]) || 0
+    }));
+  }
+  if (b.type === 'plane' && Array.isArray(snap.cl)) mpGuestSyncClouds(b, snap.cl);
+  if (Array.isArray(snap.ev)) snap.ev.forEach(ev => mpGuestApplyEvent(b, ev));
+  if (opts.floats && Array.isArray(snap.fo)) {
+    b.floats = snap.fo.map(f => ({
+      text: String(f[0] == null ? '' : f[0]).slice(0, 40),
+      x: Number(f[1]) || 0, y: Number(f[2]) || 0,
+      t: Math.max(0, Number(f[3]) || 0),
+      life: Math.max(0.2, Number(f[4]) || 1.1),
+      color: typeof f[5] === 'string' ? f[5].slice(0, 32) : '#f0dc9a'
+    }));
+  }
+}
+
+function mpGuestEnterBattle(init) {
+  if (!MP_GUEST.active || !MP_GUEST.joined || !init || !init.bid) return;
+  if (S.card) { MP_GUEST.pendingBattle = init; return; }
+  if (S.battle && S.battle.netGuest && Number(S.battle.netBid) === Number(init.bid)) return;
+  const type = init.type === 'plane' ? 'plane' : 'tank';
+  if (!MP_GUEST.prevBattle && S.mode !== 'battle') {
+    MP_GUEST.prevMode = S.mode || 'title';
+    MP_GUEST.prevBattle = S.battle || null;
+    MP_GUEST.prevTitleHidden = !!(mpEl('titleScreen') && mpEl('titleScreen').classList.contains('hidden'));
+    MP_GUEST.prevDialogue = S.dialogue || null;
+    MP_GUEST.prevCard = S.card || null;
+    MP_GUEST.prevBattleSelect = S.battleSelect || null;
+  }
+  const b = {
+    type,
+    city: init.city || { name: '戰場', region: '', terrain: 'plain', tier: 1 },
+    enemySide: init.enemySide || '',
+    speed: 1,
+    t: 0,
+    state: 'fight',
+    endTimer: 0,
+    resultShown: false,
+    shake: 0,
+    hitFlash: 0,
+    flash: 0,
+    kills: 0,
+    goal: Math.max(0, Number(init.goal) || 0),
+    aceAt: Math.max(0, Number(init.aceAt) || 0),
+    aceSpawned: !!init.netAceMode,
+    aceDead: false,
+    enemies: [],
+    bullets: [],
+    ebullets: [],
+    effects: [],
+    floats: [],
+    pickups: [],
+    pointer: { x: 480, y: 270, active: false, touch: false },
+    world: init.world || { w: type === 'tank' ? 1800 : 960, h: type === 'tank' ? 1200 : 540 },
+    scale: init.scale || { hp: 1, speed: 1, fire: 1, dmg: 1, goalBonus: 0, extraAlive: 0, extraStart: 0 },
+    obstacles: type === 'tank' ? (Array.isArray(init.obstacles) ? init.obstacles : []) : [],
+    clouds: type === 'plane' ? (Array.isArray(init.clouds) ? init.clouds : []) : null,
+    bombs: Math.max(0, Number(init.bombs) || 0),
+    scroll: 0,
+    maxAlive: Math.max(0, Number(init.maxAlive) || 0),
+    netAceMode: true,
+    netGuest: true,
+    netBid: init.bid,
+    netRole: init.role === 'enemy' ? 'enemy' : 'ally',
+    netSide: init.hostSide || '',
+    netHostName: init.hostName || '房主',
+    netAceId: Math.max(0, Number(init.aceId) || 0),
+    netAllyId: Math.max(0, Number(init.allyId) || 0),
+    netAllyBombs: 2,
+    netAllySmokeCd: 0,
+    netRespawn: 0,
+    netSpecialSeq: 0,
+    netTapFire: false,
+    netSnapAt: 0,
+    netSnapCount: 0,
+    netResultShown: false,
+    netEnded: false,
+    netOwnDead: false,
+    cam: { x: 0, y: 0 },
+    player: {
+      x: 0, y: 0, vx: 0, vy: 0, hp: 100, maxHp: 100,
+      r: type === 'tank' ? 15 : 12,
+      hull: 0, turret: 0, bank: 0, inv: 0, hit: 0
+    },
+    ally: null
+  };
+  mpGuestApplySnap(b, init.snap || {}, { floats: !(Array.isArray(init.events) && init.events.length) });
+  if (Array.isArray(init.events)) init.events.forEach(ev => mpGuestApplyEvent(b, ev));
+  if (type === 'tank') {
+    const own = mpGuestOwnUnit(b);
+    const fx = own ? own.x : b.player.x;
+    const fy = own ? own.y : b.player.y;
+    b.cam.x = clamp(fx - 480, 0, Math.max(0, b.world.w - 960));
+    b.cam.y = clamp(fy - 270, 0, Math.max(0, b.world.h - 540));
+  }
+  S.battle = b;
+  S.mode = 'battle';
+  S.dialogue = null;
+  S.card = null;
+  S.battleSelect = null;
+  const bs = mpEl('battleSelect');
+  if (bs) bs.classList.add('hidden');
+  const title = mpEl('titleScreen');
+  if (title) title.classList.add('hidden');
+  const lobby = mpEl('mpGuestLobby');
+  if (lobby) lobby.classList.add('hidden');
+  closeMultiplayerModal();
+  document.body.classList.add('battle-open');
+  keys[' '] = false; keys['e'] = false; keys['j'] = false; keys['shift'] = false;
+  MP_GUEST.stage = 'battle';
+  MP_GUEST.inBattle = true;
+  MP_GUEST.bid = init.bid;
+  MP_GUEST.pendingBattle = null;
+  MP_GUEST.input = { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: ++MP_GUEST.inputSeq };
+  mpGuestQueueCtrl('battle_ready', { bid: init.bid });
+  mpGuestFlush(true);
+  touchUiSig = '';
+  updateHud();
+  updateTouchUI();
+  addToast(`${b.city && b.city.name ? b.city.name : '戰場'} · 連機戰鬥開始`, 'good');
+}
+
+function mpGuestLerpUnit(u, k, dt) {
+  if (!u) return;
+  if (Number.isFinite(u._tx)) u.x += (u._tx - u.x) * k;
+  if (Number.isFinite(u._ty)) u.y += (u._ty - u.y) * k;
+  if (Number.isFinite(u._th)) u.hull = angleLerp(u.hull || 0, u._th, k);
+  if (Number.isFinite(u._tt)) u.turret = angleLerp(u.turret == null ? (u.hull || 0) : u.turret, u._tt, k);
+  if (Number.isFinite(u._tb)) u.bank = (u.bank || 0) + (u._tb - (u.bank || 0)) * k;
+  if (Number.isFinite(u._ta)) u.angle = angleLerp(u.angle == null ? Math.PI / 2 : u.angle, u._ta, k);
+  u.hit = Math.max(0, (u.hit || 0) - dt);
+  u.inv = Math.max(0, (u.inv || 0) - dt);
+}
+
+function mpGuestSendInput(b, force) {
+  if (!MP_GUEST.active || !MP_GUEST.joined || !b || !b.netGuest) return;
+  const now = Date.now();
+  if (!force && now - (MP_GUEST.lastInputAt || 0) < 55) return;
+  MP_GUEST.lastInputAt = now;
+  const mv = readMoveInput();
+  let aim = null;
+  const own = mpGuestOwnUnit(b);
+  if (b.type === 'tank' && own && b.pointer && b.pointer.active && !b.pointer.touch) {
+    aim = Math.atan2(
+      (b.pointer.y + (b.cam ? b.cam.y : 0)) - own.y,
+      (b.pointer.x + (b.cam ? b.cam.x : 0)) - own.x
+    );
+  }
+  MP_GUEST.input = {
+    mx: clamp(Number(mv.dx) || 0, -1, 1),
+    my: clamp(Number(mv.dy) || 0, -1, 1),
+    fire: (keys[' '] || keys['j'] || b.netTapFire) ? 1 : 0,
+    boost: keys['shift'] ? 1 : 0,
+    spec: Math.max(0, Math.floor(b.netSpecialSeq || 0)),
+    aim: Number.isFinite(aim) ? Math.round(aim * 1000) / 1000 : null,
+    seq: ++MP_GUEST.inputSeq
+  };
+  b.netTapFire = false;
+  mpGuestFlush(force);
+}
+
+function updateNetGuestBattle(b, dt) {
+  if (!b || !b.netGuest) return;
+  b.t += dt;
+  b.shake = SETTINGS.motion ? Math.max(0, (b.shake || 0) - dt * 22) : 0;
+  b.hitFlash = Math.max(0, (b.hitFlash || 0) - dt * 2.4);
+  b.flash = Math.max(0, (b.flash || 0) - dt * 3.2);
+  b.smoke = Math.max(0, (b.smoke || 0) - dt);
+  b.smokeCd = Math.max(0, (b.smokeCd || 0) - dt);
+  updateBattleEffects(b, dt);
+  updateBattleFloats(b, dt);
+
+  const k = Math.min(1, dt * 16);
+  mpGuestLerpUnit(b.player, k, dt);
+  if (b.ally) mpGuestLerpUnit(b.ally, k, dt);
+  (b.enemies || []).forEach(e => mpGuestLerpUnit(e, k, dt));
+
+  const stepBullets = arr => {
+    if (!Array.isArray(arr)) return;
+    for (let i = arr.length - 1; i >= 0; i--) {
+      const s = arr[i];
+      s.x += (s.vx || 0) * dt;
+      s.y += (s.vy || 0) * dt;
+      s.life = (s.life || 0) - dt;
+      if (s.life <= 0 || s.x < -60 || s.y < -60 || s.x > b.world.w + 60 || s.y > b.world.h + 60) {
+        arr.splice(i, 1);
+      }
+    }
+  };
+  stepBullets(b.bullets);
+  stepBullets(b.ebullets);
+
+  if (Array.isArray(b.pickups)) {
+    b.pickups.forEach(it => {
+      it.t = (it.t || 0) + dt;
+      if (b.type === 'plane') it.y += (it.vy || 0) * dt;
+    });
+    if (b.pickups.length > 40) b.pickups.splice(0, b.pickups.length - 40);
+  }
+  if (b.type === 'plane') {
+    b.scroll += dt * 72;
+    if (Array.isArray(b.clouds)) {
+      b.clouds.forEach(c => {
+        c.y += (c.speed || 0) * dt;
+        if (c.y > 640) { c.y = -80; c.x = Math.random() * 1060 - 50; }
+      });
+    }
+  } else {
+    const own = mpGuestOwnUnit(b);
+    if (own) {
+      const tx = clamp(own.x - 480, 0, Math.max(0, b.world.w - 960));
+      const ty = clamp(own.y - 270, 0, Math.max(0, b.world.h - 540));
+      const ck = Math.min(1, dt * 8);
+      b.cam.x += (tx - b.cam.x) * ck;
+      b.cam.y += (ty - b.cam.y) * ck;
+    }
+  }
+  if (!b.netEnded) mpGuestSendInput(b, false);
+}
+
+function mpGuestShowResult(data) {
+  if (!MP_GUEST.active || !MP_GUEST.joined) return;
+  const b = S.battle;
+  if (!b || !b.netGuest) return;
+  const bid = Number(data && data.bid) || b.netBid;
+  if (b.netResultShown && Number(b.netBid) === Number(bid)) return;
+  b.netResultShown = true;
+  b.netEnded = true;
+  MP_GUEST.stage = 'result';
+  MP_GUEST.inBattle = false;
+  const card = data && data.card && typeof data.card === 'object' ? data.card : {};
+  const text = String(card.text || '').slice(0, 600);
+  const opts = {
+    kicker: String(card.kicker || '連機作戰 · 戰果').slice(0, 48),
+    title: String(card.title || '戰鬥結束').slice(0, 64),
+    date: String(card.date || '').slice(0, 48),
+    text: text + '\n\n你的戰果已記入房主的存檔，你自己的存檔沒有變動。',
+    report: mpGuestSafeReport(card.report),
+    button: '離開戰場',
+    onContinue: () => {
+      const bb = S.battle;
+      const oldBid = bb && bb.netGuest ? bb.netBid : bid;
+      const pending = MP_GUEST.pendingBattle;
+      MP_GUEST.pendingBattle = null;
+      S.battle = null;
+      S.mode = MP_GUEST.prevMode || 'title';
+      S.dialogue = null;
+      S.card = null;
+      S.battleSelect = null;
+      document.body.classList.remove('battle-open');
+      const title = mpEl('titleScreen');
+      if (title) title.classList.remove('hidden');
+      const lobby = mpEl('mpGuestLobby');
+      if (lobby) lobby.classList.remove('hidden');
+      MP_GUEST.stage = 'lobby';
+      MP_GUEST.inBattle = false;
+      MP_GUEST.bid = 0;
+      mpGuestQueueCtrl('battle_ack', { bid: oldBid });
+      mpGuestFlush(true);
+      keys[' '] = false; keys['e'] = false; keys['j'] = false;
+      touchUiSig = '';
+      updateHud();
+      updateTouchUI();
+      addToast('已回到連機大廳，等待房主下一場戰鬥', 'good');
+      if (pending) mpGuestEnterBattle(pending);
+    }
+  };
+  showCard(opts);
+  mpUpdateUi();
+}
+
+function drawNetGuestHud(b) {
+  if (!b || !b.netGuest) return;
+  const own = mpGuestOwnUnit(b);
+  const role = b.netRole === 'enemy' ? '敵軍' : '隊友';
+  const tr = MP_GUEST.transport === 'rtc' ? '直連' : '中繼';
+  const x = 24;
+  const y = 444;
+  const w = 258;
+  const h = 76;
+  ctx.save();
+  ctx.fillStyle = 'rgba(5,9,13,.62)';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = 'rgba(216,185,95,.28)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#d8b95f';
+  ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+  ctx.fillText(T(`連機 · ${role} · ${tr} · 房主 ${b.netHostName || ''}`), x + 10, y + 16);
+  ctx.fillStyle = '#f2e7c8';
+  ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+  if (own) {
+    const pct = clamp((own.hp || 0) / (own.maxHp || 1), 0, 1);
+    ctx.fillText(T(`你的${b.type === 'plane' ? '機體' : '車體'} ${Math.round(pct * 100)}%`), x + 10, y + 38);
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    ctx.fillRect(x + 10, y + 46, w - 20, 7);
+    ctx.fillStyle = pct > 0.5 ? '#8fc06a' : pct > 0.25 ? '#d8b95f' : '#e06a5c';
+    ctx.fillRect(x + 10, y + 46, (w - 20) * pct, 7);
+    ctx.fillStyle = 'rgba(240,220,154,.82)';
+    ctx.font = '10px "Noto Sans TC", sans-serif';
+    const extra = b.type === 'plane'
+      ? (b.netRole === 'ally' ? `炸彈 ×${b.netAllyBombs || 0}` : '自動機砲')
+      : (b.netRole === 'ally' ? `煙幕 ${Math.ceil(b.netAllySmokeCd || 0)}s` : '指揮車');
+    ctx.fillText(T(`${extra} · Esc 離開房間`), x + 10, y + 68);
+  } else {
+    const resp = b.netRole === 'ally' && b.ally ? (b.ally.respawn || 0) : (b.netRespawn || 0);
+    ctx.fillText(T(`載具重組中 · ${Math.ceil(resp)} 秒`), x + 10, y + 38);
+    ctx.fillStyle = 'rgba(240,220,154,.82)';
+    ctx.font = '10px "Noto Sans TC", sans-serif';
+    ctx.fillText(T('Esc 離開房間'), x + 10, y + 68);
+  }
+  ctx.restore();
+
+  if (own) {
+    const sx = b.type === 'tank' ? own.x - (b.cam ? b.cam.x : 0) : own.x;
+    const sy = b.type === 'tank' ? own.y - (b.cam ? b.cam.y : 0) : own.y;
+    if (sx > -40 && sx < 1000 && sy > -40 && sy < 580) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(240,220,154,.9)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(sx, sy - 34, 10, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 46);
+      ctx.lineTo(sx, sy - 24);
+      ctx.moveTo(sx - 11, sy - 35);
+      ctx.lineTo(sx + 11, sy - 35);
+      ctx.stroke();
+      ctx.fillStyle = '#f0dc9a';
+      ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(T('你'), sx, sy - 52);
+      ctx.restore();
+    }
+  }
+}
+
+/* ===== mp_part06.js ===== */
+/* ---------------- 連機 UI 綁定與離頁通知 ---------------- */
+function mpBindUi() {
+  const on = (id, ev, fn) => {
+    const el = mpEl(id);
+    if (el) el.addEventListener(ev, fn);
+  };
+  on('hudNetBtn', 'click', openMultiplayer);
+  on('netChip', 'click', openMultiplayer);
+  on('btnMpHost', 'click', () => { mpHostStart(); });
+  on('btnMpJoin', 'click', () => { mpGuestJoin(); });
+  on('btnMpCopy', 'click', () => { mpHostCopyCode(); });
+  on('btnMpHostResume', 'click', closeMultiplayerModal);
+  on('btnMpHostClose', 'click', () => {
+    if (!MP_HOST.active) { closeMultiplayerModal(); return; }
+    mpHostStop('你已關閉連機房間');
+  });
+  on('btnMpGuestLeave', 'click', () => {
+    mpGuestLeaveRoom('已離開連機房間');
+  });
+  on('btnMpLobbyLeave', 'click', () => {
+    mpGuestLeaveRoom('已離開連機房間');
+  });
+  on('btnMpClose', 'click', closeMultiplayerModal);
+
+  document.querySelectorAll('.mp-role').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mpJoinRole = btn.dataset.mprole === 'enemy' ? 'enemy' : 'ally';
+      document.querySelectorAll('.mp-role').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+    });
+  });
+
+  const joinCode = mpEl('mpJoinCode');
+  if (joinCode) {
+    joinCode.addEventListener('input', () => {
+      const next = mpNormalizeCode(joinCode.value);
+      if (joinCode.value !== next) joinCode.value = next;
+    });
+    joinCode.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        mpGuestJoin();
+      }
+    });
+  }
+  const joinName = mpEl('mpJoinName');
+  if (joinName) {
+    joinName.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        mpGuestJoin();
+      }
+    });
+  }
+  const hostName = mpEl('mpHostName');
+  if (hostName) {
+    hostName.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        mpHostStart();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const modal = mpEl('mpModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMultiplayerModal();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    try {
+      if (MP_GUEST.active && MP_GUEST.joined && MP_GUEST.gid) {
+        const id = ++MP_GUEST.ctrlSeq;
+        const env = {
+          v: 1, from: 'g', ts: Date.now(), gid: MP_GUEST.gid, seq: ++MP_GUEST.outSeq,
+          ctrlAck: MP_GUEST.ctrlAck.slice(-30),
+          ctrl: [{ id, kind: 'leave', data: { reason: '關閉頁面' } }],
+          input: MP_GUEST.input
+        };
+        mpHttpPost(mpGuestKey(MP_GUEST.gid), JSON.stringify(env), 1500, true);
+      }
+      if (MP_HOST.active) {
+        const slots = mpHostSlotsArray();
+        const code = MP_HOST.code;
+        const env = JSON.stringify({
+          v: 1, from: 'h', ts: Date.now(), closed: true,
+          ctrl: [{ id: 1, kind: 'room_closed', data: { reason: '房主已離線' } }]
+        });
+        slots.forEach(slot => {
+          mpHttpPost(mpHostKey(slot.gid), env, 1500, true);
+        });
+        mpHttpPost(mpRoomKey(code), JSON.stringify({ v: 1, closed: true, ts: Date.now(), code }), 1500, true);
+      }
+    } catch (_) {}
+  });
+}
+
 
 /* ---------------- 開場畫面自適應 ---------------- */
 function fitTitleScreen() {
@@ -18628,6 +21825,7 @@ function boot() {
   applySettings();
   buildWorldMap();
   bindUI();
+  mpBindUi();
   initAccount();
   updateOrientationGate();
   fitTitleScreen();
