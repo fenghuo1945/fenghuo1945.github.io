@@ -2127,6 +2127,9 @@ html.reduce-motion *::after {
 }
 .mp-x:hover { color: #fff1bd; border-color: rgba(240, 220, 154, .8); background: rgba(34, 28, 14, .7); }
 
+/* 開場畫面的 #titleScreen 在 DOM 中位於 #mpModal 之後，兩者同為 .overlay（z-index 40）；
+   #mpModal 必須高於標題畫面（40）與加入者大廳（55），才不會被標題內容蓋住。 */
+#mpModal { z-index: 60; }
 #mpGuestLobby { z-index: 55; }
 .mp-lobby-card { width: min(520px, 94%); padding: 26px 28px 24px; }
 .mp-lobby-role {
@@ -21150,7 +21153,7 @@ function mpGuestSafeReport(v) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
-    .replace(/&lt;(\/?)b&gt;/gi, '<?v=20261223ab>');
+    .replace(/&lt;(\/?)b&gt;/gi, '<?v=20261223bb>');
 }
 function mpGuestApplyEvent(b, ev) {
   if (!b || !Array.isArray(ev) || !ev.length) return;
