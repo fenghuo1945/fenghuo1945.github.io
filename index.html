@@ -2937,9 +2937,9 @@ html.reduce-motion *::after {
           <button id="btnFriendAdd" class="btn primary" type="button">加為好友</button>
         </div>
         <p id="friendMsg" class="account-msg"></p>
-        <div id="friendInvites" class="friend-invites"></div>
+        <div id="friendRequests" class="friend-invites"></div>
         <div id="friendsList" class="friends-list"></div>
-        <p class="mp-note">好友名單保存在這個帳號的本機裝置；好友只要登入並保持頁面開啟，就會收到邀請。邀請只帶房間代碼與暱稱，不含帳密或存檔內容。當你開著連機房（主線或戰車／戰機模式）時，好友名單會出現「邀請」按鈕。</p>
+        <p class="mp-note">加好友需要對方同意：輸入名稱送出邀請後，對方會在好友名單看到你的邀請，按「同意」才會成為好友，之後雙方名單都會看到彼此。成為好友後，只要你開著連機房或戰車／戰機房間，好友列就會出現「邀請」按鈕，一鍵邀請對方加入。邀請只帶房間代碼與暱稱，不含帳密或存檔內容。</p>
         <button id="btnFriendsClose" class="btn ghost" type="button">關閉</button>
       </div>
     </div>
@@ -19496,7 +19496,7 @@ const MP_HOST = {
   slots: {}, seenJoinRids: {}, battleSeq: 0,
   signalTimer: null, tickTimer: null, roomTimer: null,
   signalBusy: false, roomBusy: false, uiSig: '',
-  lastRoomPostAt: 0, createdAt: 0
+  lastRoomPostAt: 0, createdAt: 0, lastSpecBuildAt: 0
 };
 const MP_GUEST = {
   active: false, busy: false, stage: '', code: '', gid: '', name: '', role: 'ally',
@@ -19831,11 +19831,14 @@ function mpHostSpectatePayload() {
   let img = '';
   try {
     let cv = mpHostSpectatePayload._cv;
-    if (!cv) { cv = document.createElement('canvas'); cv.width = 480; cv.height = 270; mpHostSpectatePayload._cv = cv; }
+    if (!cv || cv.width !== 400 || cv.height !== 225) {
+      cv = document.createElement('canvas'); cv.width = 400; cv.height = 225;
+      mpHostSpectatePayload._cv = cv;
+    }
     const g = cv.getContext('2d');
-    g.clearRect(0, 0, 480, 270);
-    g.drawImage(canvas, 0, 0, 480, 270);
-    img = cv.toDataURL('image/jpeg', 0.55);
+    g.clearRect(0, 0, 400, 225);
+    g.drawImage(canvas, 0, 0, 400, 225);
+    img = cv.toDataURL('image/jpeg', 0.5);
   } catch (_) { img = ''; }
   const status = [c.activity || '', c.place ? `位置：${c.place}` : ''].filter(Boolean).join(' · ');
   return {
@@ -19935,7 +19938,7 @@ function mpRenderLobby() {
   if (sp) {
     if (img) {
       if (sp.img) {
-        if (img.dataset.sig !== sp.img) { img.dataset.sig = sp.img; img.src = sp.img; }
+        if (MP_GUEST.imgSig !== sp.img) { MP_GUEST.imgSig = sp.img; img.src = sp.img; }
         img.classList.remove('hidden');
       } else {
         img.classList.add('hidden');
@@ -19978,12 +19981,20 @@ function mpRenderLobby() {
       mpSetText('mpCapCardDate', card.date || '');
       mpSetText('mpCapCardText', card.text || '');
       const rep = mpEl('mpCapCardReport');
-      if (rep) rep.innerHTML = card.report ? mpGuestSafeReport(card.report) : '';
+      if (rep) {
+        const rs = card.report || '';
+        if (MP_GUEST.cardRepSig !== rs) {
+          MP_GUEST.cardRepSig = rs;
+          rep.innerHTML = rs ? mpGuestSafeReport(rs) : '';
+        }
+      }
     }
     if (img) img.classList.toggle('hidden', !hasFrame);
     const phaseLabel = sp.phase === 'battle' ? '戰鬥中' : sp.phase === 'result' ? '結算中' : sp.phase === 'title' ? '開場畫面' : '主線進行中';
     mpSetText('mpLobbyCapLine', `即時觀戰 · ${sp.chapter || '主線'} · ${phaseLabel}`);
   } else {
+    MP_GUEST.imgSig = '';
+    MP_GUEST.cardRepSig = '';
     if (img) img.classList.add('hidden');
     if (capBox) capBox.classList.add('hidden');
     if (waitEl) {
@@ -20369,16 +20380,6 @@ async function mpHostRoomLoop() {
           slot.lastAttachAt = Date.now();
           mpHostCtrl(slot, 'battle_start', mpHostBattleInit(b, slot));
         }
-      } else if (!live) {
-        const sp = mpHostSpectatePayload();
-        if (sp) {
-          const last = slot.lastSpectateSentAt || 0;
-          if (Date.now() - last > 1500) {
-            slot.lastSpectateSentAt = Date.now();
-            mpHostCtrl(slot, 'spectate', sp);
-          }
-        }
-        slot.spectateSig = '';
       }
       mpHostCtrl(slot, 'room_info', { campaign, phase, kind: 'campaign', roster });
       if (Date.now() - (slot.lastRelayPostAt || 0) > 1800) mpHostFlushSlot(slot);
@@ -20515,18 +20516,21 @@ function mpHostCtrl(slot, kind, data) {
     mpHostRelayKick(slot);
   }
 }
-function mpHostBuildEnvelope(slot, snap) {
+function mpHostBuildEnvelope(slot, snap, sp) {
   return {
     v: 1, from: 'h', ts: Date.now(), seq: ++slot.outSeq,
     ctrlAck: slot.ackGuest.slice(-30),
     ctrl: slot.ctrl,
-    snap: snap || null
+    snap: snap || null,
+    sp: sp || null
   };
 }
 function mpHostSendDc(slot, snap) {
   if (!slot || slot.removed || !slot.dc || slot.dc.readyState !== 'open') return false;
   try {
-    slot.dc.send(JSON.stringify(mpHostBuildEnvelope(slot, snap)));
+    const sp = slot.outSp || null;
+    slot.dc.send(JSON.stringify(mpHostBuildEnvelope(slot, snap, sp)));
+    slot.outSp = null;
     slot.lastDcSendAt = Date.now();
     return true;
   } catch (_) {
@@ -20549,23 +20553,34 @@ function mpHostRelayKick(slot) {
   slot.needFlush = false;
   const snap = slot.pendingSnap || null;
   slot.pendingSnap = null;
-  const json = JSON.stringify(mpHostBuildEnvelope(slot, snap));
+  const sp = slot.outSp || null;
+  if (sp) slot.outSp = null;
+  let json = '';
+  try {
+    json = JSON.stringify(mpHostBuildEnvelope(slot, snap, sp));
+  } catch (_) {
+    slot.relayBusy = false;
+    if (sp && !slot.outSp) slot.outSp = sp;
+    return;
+  }
   mpHttpPost(mpHostKey(slot.gid), json, 3200).then(res => {
     slot.relayBusy = false;
     slot.lastRelayPostAt = Date.now();
     if (!res.ok) {
+      if (sp && !slot.outSp) slot.outSp = sp;
       slot.relayDirty = true;
       if (MP_HOST.active && !slot.removed) {
         setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 700);
       }
       return;
     }
-    if (MP_HOST.active && !slot.removed && (slot.relayDirty || slot.needFlush)) {
+    if (MP_HOST.active && !slot.removed && (slot.relayDirty || slot.needFlush || slot.outSp)) {
       slot.relayDirty = false;
       setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 30);
     }
   }).catch(() => {
     slot.relayBusy = false;
+    if (sp && !slot.outSp) slot.outSp = sp;
     slot.relayDirty = true;
     if (MP_HOST.active && !slot.removed) {
       setTimeout(() => { if (MP_HOST.active && !slot.removed) mpHostRelayKick(slot); }, 800);
@@ -20903,6 +20918,7 @@ function mpHostNewNetAce(b, slot) {
       wobble: Math.random() * 6, vx: 0, vy: 0
     };
     b.enemies.push(e);
+    e.isNetAce = true;
     if (slot) e.netOwner = slot.gid;
     addBattleFloat(b, '敵軍指揮車登場', pt.x, pt.y - 34, '#ff9a82');
     return e;
@@ -20916,6 +20932,7 @@ function mpHostNewNetAce(b, slot) {
     phase: 0, sway: 0, elite: true, duoBuff: duo, skin, angle: Math.PI / 2
   };
   b.enemies.push(e);
+  e.isNetAce = true;
   if (slot) e.netOwner = slot.gid;
   addBattleFloat(b, '敵軍王牌登場', 480, 170, '#ff9a82');
   return e;
@@ -21137,6 +21154,29 @@ function mpBuildSnapForSlot(b, slot, evs) {
   return snap;
 }
 
+function mpHostSpectateTick(now) {
+  if (!MP_HOST.active || MP_HOST.kind === 'arena') return;
+  const b = S.battle;
+  const live = !!(b && b.netHost && b.net && b.state === 'fight' && !b.resultShown);
+  if (live) return;
+  const waiting = mpHostSlotsArray().filter(s => s && !s.removed && !s.inBattle);
+  if (!waiting.length) return;
+  const due = waiting.filter(s => {
+    const rtc = !!(s.dc && s.dc.readyState === 'open');
+    const iv = rtc ? 95 : 240;
+    return now - (s.lastSpectateSentAt || 0) >= iv;
+  });
+  if (!due.length) return;
+  const sp = mpHostSpectatePayload();
+  if (!sp) return;
+  MP_HOST.lastSpecBuildAt = now;
+  due.forEach(slot => {
+    slot.lastSpectateSentAt = now;
+    slot.outSp = sp;
+    if (slot.dc && slot.dc.readyState === 'open') mpHostSendDc(slot, null);
+    else mpHostRelayKick(slot);
+  });
+}
 function mpHostTick() {
   if (!MP_HOST.active) return;
   const slots = mpHostSlotsArray();
@@ -21151,7 +21191,7 @@ function mpHostTick() {
   const evs = (liveBattle && anyInBattle && b.net.events) ? b.net.events.slice(0) : [];
   if (liveBattle && anyInBattle && b.net.events && b.net.events.length) b.net.events.length = 0;
   MP_HOST.tickCount = (MP_HOST.tickCount || 0) + 1;
-  const relayTick = MP_HOST.tickCount % 4 === 0;
+  const relayTick = MP_HOST.tickCount % 5 === 0;
   slots.forEach(slot => {
     if (!slot || slot.removed) return;
     if (liveBattle && slot.inBattle && Number(slot.battleId) === Number(b.net.bid)) {
@@ -21173,10 +21213,11 @@ function mpHostTick() {
     if (snap) slot.pendingSnap = snap;
     if (snap && relayTick) {
       mpHostRelayKick(slot);
-    } else if (slot.needFlush || slot.ctrl.length) {
+    } else if (slot.needFlush || slot.ctrl.length || slot.outSp) {
       mpHostRelayKick(slot);
     }
   });
+  mpHostSpectateTick(Date.now());
 }
 
 function mpHostTickEnemyRespawn(b, slot) {
@@ -21529,7 +21570,7 @@ function mpGuestResetState() {
     active: false, busy: false, stage: '', code: '', gid: '', name: '', role: 'ally',
     joinRid: '', joined: false, hostName: '', campaign: {}, lobbyPhase: 'lobby', hostSide: '',
     kind: 'campaign', arena: null, arenaPid: '', arenaTeam: 'blue', roster: null,
-    skins: { tank: 'default', plane: 'default' }, spectate: null,
+    skins: { tank: 'default', plane: 'default' }, spectate: null, imgSig: '', cardRepSig: '',
     pendingBattle: null, pendingArena: null, joinOnMsg: null, resultClosedBid: 0, arenaRoster: null,
     loopTimer: null, ctrlSeq: 0, ctrl: [], ctrlAck: [], seenCtrl: {},
     outSeq: 0, inputSeq: 0, lastJoinPostAt: 0, lastRelayPostAt: 0, lastOutPostAt: 0,
@@ -21670,7 +21711,7 @@ function mpGuestFlush(force) {
     if (force) MP_GUEST.relayDirty = true;
     return;
   }
-  if (!force && now - (MP_GUEST.lastRelayPostAt || 0) < 120) return;
+  if (!force && now - (MP_GUEST.lastRelayPostAt || 0) < 180) return;
   MP_GUEST.relayBusy = true;
   MP_GUEST.relayDirty = false;
   MP_GUEST.lastRelayPostAt = now;
@@ -21742,11 +21783,16 @@ function mpGuestHandleEnvelope(env, via) {
       mpGuestOnCtrl(msg);
     });
   }
+  let hadFrame = false;
+  if (env.sp && typeof env.sp === 'object' && MP_GUEST.joined) {
+    MP_GUEST.spectate = env.sp;
+    hadFrame = true;
+  }
   if (env.snap && MP_GUEST.active && MP_GUEST.joined && S.battle && S.battle.netGuest && !S.card) {
     if (S.battle.isArena) mpGuestApplyArenaSnap(S.battle, env.snap);
     else mpGuestApplySnap(S.battle, env.snap);
   }
-  if (hadCtrl) mpUpdateUi();
+  if (hadCtrl || hadFrame) mpUpdateUi();
 }
 
 function mpGuestOnCtrl(msg) {
@@ -22050,7 +22096,7 @@ function mpGuestSafeReport(v) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
-    .replace(/&lt;(\/?)b&gt;/gi, '<?v=20261228ab>');
+    .replace(/&lt;(\/?)b&gt;/gi, '<$1b>');
 }
 function mpGuestApplyEvent(b, ev) {
   if (!b || !Array.isArray(ev) || !ev.length) return;
@@ -22377,6 +22423,8 @@ function mpGuestEnterBattle(init) {
   MP_GUEST.stage = 'battle';
   MP_GUEST.inBattle = true;
   MP_GUEST.bid = init.bid;
+  MP_GUEST.spectate = null;
+  MP_GUEST.imgSig = '';
   MP_GUEST.pendingBattle = null;
   MP_GUEST.input = { mx: 0, my: 0, fire: 0, boost: 0, spec: 0, aim: null, seq: ++MP_GUEST.inputSeq };
   mpGuestQueueCtrl('battle_ready', { bid: init.bid });
@@ -22722,12 +22770,16 @@ function mpBindUi() {
 
 /* ============================================================
    好友名單、線上狀態與直接邀請（本機帳號層級，不寫入遠端存檔）
+   好友需對方同意：送出邀請 -> 對方按「同意」 -> 雙方名單都出現彼此
    ============================================================ */
 const FRIENDS_KEY = 'fenghuo_friends_v1';
 const FRIEND_POLL_MS = 5000;
+const FRIEND_FAST_MS = 1500;
+const FRIEND_REQ_APP = 'fenghuo1945freq';
 const FRIENDS = {
-  timer: null, busy: false, myUid: '',
-  presence: {}, invite: null, inviteSeenTs: 0, lastTickAt: 0
+  timer: null, fastTimer: null, busy: false, myUid: '',
+  presence: {}, invite: null, inviteSeenTs: 0, lastTickAt: 0,
+  incomingReqs: {}, inboxInit: false
 };
 
 function friendOwnerKey() {
@@ -22749,6 +22801,7 @@ function friendNameKey(name) {
 function friendCardKey(name) { return 'fh1945mp-fcard-' + friendNameKey(name); }
 function friendPresenceKey(name) { return 'fh1945mp-fpres-' + friendNameKey(name); }
 function friendInviteKey(name) { return 'fh1945mp-finvt-' + friendNameKey(name); }
+function friendInboxKey(name) { return 'fh1945mp-freq-' + friendNameKey(name); }
 function friendLoadAll() {
   const v = readJSON(FRIENDS_KEY, {});
   return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
@@ -22763,9 +22816,16 @@ function friendList() {
     const name = it && friendNormalizeName(it.name);
     if (!name) return;
     if (out.some(f => f.name.toLowerCase() === name.toLowerCase())) return;
-    out.push({ name, addedAt: Number(it.addedAt) || Date.now() });
+    out.push({
+      name,
+      addedAt: Number(it.addedAt) || Date.now(),
+      status: it.status === 'out' ? 'out' : 'accepted'
+    });
   });
   return out;
+}
+function friendAcceptedList() {
+  return friendList().filter(f => f.status !== 'out');
 }
 function friendSetList(list) {
   const all = friendLoadAll();
@@ -22786,6 +22846,35 @@ function friendMyUid() {
   }
   FRIENDS.myUid = uid;
   return uid;
+}
+function friendInboxEmpty() {
+  return { v: 1, app: FRIEND_REQ_APP, reqs: {}, accepts: {}, declines: {} };
+}
+function friendInboxParse(text) {
+  const o = mpParseJson(text);
+  const ib = friendInboxEmpty();
+  if (!o || typeof o !== 'object') return ib;
+  ['reqs', 'accepts', 'declines'].forEach(k => {
+    const m = o[k];
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return;
+    Object.keys(m).forEach(kk => {
+      const v = m[kk];
+      if (!v || typeof v !== 'object') return;
+      const from = friendNormalizeName(v.from);
+      if (!from) return;
+      ib[k][kk] = { from, uid: String(v.uid || '').slice(0, 24), ts: Number(v.ts) || 0 };
+    });
+  });
+  return ib;
+}
+async function friendInboxRead(name) {
+  const res = await mpHttpGet(friendInboxKey(name), 2500).catch(() => null);
+  if (!res || !res.ok || !res.text) return null;
+  return friendInboxParse(res.text);
+}
+async function friendInboxWrite(name, inbox) {
+  const res = await mpHttpPost(friendInboxKey(name), JSON.stringify(inbox), 2500).catch(() => null);
+  return !!(res && res.ok);
 }
 function friendPresencePayload() {
   const name = friendMyName();
@@ -22815,6 +22904,13 @@ function friendModalOpen() {
   const el = mpEl('friendsModal');
   return !!(el && !el.classList.contains('hidden'));
 }
+function friendUpdateTitleBadge() {
+  const btn = mpEl('btnFriendsTitle');
+  if (!btn) return;
+  const n = Object.keys(FRIENDS.incomingReqs || {}).length;
+  const txt = n > 0 ? ('好友 (' + n + ')') : '好友';
+  if (btn.textContent !== txt) btn.textContent = txt;
+}
 function renderFriendsModal() {
   const me = friendMyName();
   const meEl = mpEl('friendMe');
@@ -22823,19 +22919,47 @@ function renderFriendsModal() {
       ? '我的名稱：' + me + ' · ' + (ACCOUNT.user ? '已登入（好友名單存在這個帳號的本機裝置）' : '訪客模式（好友名單只存在此裝置）')
       : '尚未登入或設定名字：請先登入帳號，好友才能用名稱找到你。';
   }
+  const reqBox = mpEl('friendRequests');
+  if (reqBox) {
+    reqBox.textContent = '';
+    const reqs = Object.keys(FRIENDS.incomingReqs || {}).map(k => FRIENDS.incomingReqs[k]).filter(r => r && r.from);
+    reqs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    reqs.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'friend-invite-row';
+      const txt = document.createElement('span');
+      txt.textContent = '「' + r.from + '」想加你為好友';
+      const ok = document.createElement('button');
+      ok.type = 'button';
+      ok.className = 'mini-btn primary';
+      ok.dataset.friendAccept = r.from;
+      ok.textContent = '同意';
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'mini-btn';
+      no.dataset.friendDecline = r.from;
+      no.textContent = '拒絕';
+      row.appendChild(txt);
+      row.appendChild(ok);
+      row.appendChild(no);
+      reqBox.appendChild(row);
+    });
+  }
   const box = mpEl('friendsList');
   if (!box) return;
   const list = friendList();
+  const accepted = list.filter(f => f.status !== 'out');
+  const outPending = list.filter(f => f.status === 'out');
   const hosting = !!MP_HOST.active;
   box.textContent = '';
-  if (!list.length) {
+  if (!accepted.length && !outPending.length) {
     const p = document.createElement('p');
     p.className = 'mp-note';
-    p.textContent = '還沒有好友。輸入對方登入時使用的玩家名稱（2 到 12 個字），按「加為好友」。';
+    p.textContent = '還沒有好友。輸入對方登入時使用的玩家名稱（2 到 12 個字），按「加為好友」送出邀請；對方按「同意」後，雙方好友名單都會看到彼此。';
     box.appendChild(p);
     return;
   }
-  list.forEach(f => {
+  accepted.forEach(f => {
     const p = FRIENDS.presence[f.name.toLowerCase()] || null;
     const row = document.createElement('div');
     row.className = 'friend-row';
@@ -22863,7 +22987,7 @@ function renderFriendsModal() {
     } else {
       const hint = document.createElement('small');
       hint.style.cssText = 'color:rgba(236,226,200,.4);font-size:10px';
-      hint.textContent = '開房後可邀請';
+      hint.textContent = '開房後可一鍵邀請';
       row.appendChild(hint);
     }
     const del = document.createElement('button');
@@ -22872,6 +22996,26 @@ function renderFriendsModal() {
     del.dataset.friendDelete = f.name;
     del.textContent = '刪除';
     row.appendChild(del);
+    box.appendChild(row);
+  });
+  outPending.forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'friend-row pending';
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;border:1px dashed rgba(216,185,95,.28);background:rgba(255,255,255,.02);flex-wrap:wrap';
+    const name = document.createElement('b');
+    name.style.cssText = 'color:rgba(242,231,200,.72);font-size:13px;min-width:70px';
+    name.textContent = f.name;
+    const st = document.createElement('small');
+    st.style.cssText = 'flex:1;color:rgba(236,226,200,.5);font-size:11px;min-width:120px';
+    st.textContent = '已送出邀請，等待對方同意…';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'mini-btn';
+    cancel.dataset.friendCancel = f.name;
+    cancel.textContent = '取消邀請';
+    row.appendChild(name);
+    row.appendChild(st);
+    row.appendChild(cancel);
     box.appendChild(row);
   });
 }
@@ -22897,13 +23041,25 @@ function closeFriendsModal() {
 }
 async function friendAddFromInput() {
   const inp = mpEl('friendAddName');
-  const name = friendNormalizeName(inp && inp.value);
+  const rawName = inp && inp.value ? String(inp.value).replace(/\s+/g, ' ').trim() : '';
+  const name = friendNormalizeName(rawName);
   if (name.length < 2) { friendModalMsg('請輸入 2 到 12 個字的玩家名稱。', 'bad'); return; }
   const me = friendMyName();
-  if (me && name.toLowerCase() === me.toLowerCase()) { friendModalMsg('不能把自己加為好友。', 'bad'); return; }
+  if (!me) { friendModalMsg('請先登入帳號或設定玩家名稱，才能加好友。', 'bad'); return; }
+  if (me.toLowerCase() === name.toLowerCase()) { friendModalMsg('不能把自己加為好友。', 'bad'); return; }
   const list = friendList();
-  if (list.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+  const existing = list.find(f => f.name.toLowerCase() === name.toLowerCase());
+  if (existing && existing.status !== 'out') {
     friendModalMsg('「' + name + '」已經在好友名單中。', 'bad');
+    return;
+  }
+  if (existing && existing.status === 'out') {
+    friendModalMsg('已經送出邀請給「' + name + '」，正在等對方同意。', 'bad');
+    return;
+  }
+  const inc = Object.keys(FRIENDS.incomingReqs || {}).map(k => FRIENDS.incomingReqs[k]).find(r => r && r.from && r.from.toLowerCase() === name.toLowerCase());
+  if (inc) {
+    friendModalMsg('「' + name + '」已經先向你送出好友邀請，請直接在上方按「同意」。', 'bad');
     return;
   }
   friendModalMsg('正在查詢玩家名稱…');
@@ -22921,22 +23077,116 @@ async function friendAddFromInput() {
     friendModalMsg('找不到「' + name + '」：請確認對方已登入並開啟過遊戲頁面，名稱須完全相同。', 'bad');
     return;
   }
-  list.push({ name: friendNormalizeName(found.name) || name, addedAt: Date.now() });
-  friendSetList(list);
+  const targetName = friendNormalizeName(found.name) || name;
+  const ib = (await friendInboxRead(targetName)) || friendInboxEmpty();
+  ib.reqs[me.toLowerCase()] = { from: me, uid: friendMyUid(), ts: Date.now() };
+  const ok = await friendInboxWrite(targetName, ib);
+  if (!ok) {
+    friendModalMsg('好友邀請送出失敗，請檢查網路後再試一次。', 'bad');
+    return;
+  }
+  const cur = friendList();
+  if (!cur.some(f => f.name.toLowerCase() === targetName.toLowerCase())) {
+    cur.push({ name: targetName, addedAt: Date.now(), status: 'out' });
+    friendSetList(cur);
+  }
   if (inp) inp.value = '';
-  friendModalMsg('已把「' + name + '」加入好友。', 'ok');
+  friendModalMsg('已送出好友邀請給「' + targetName + '」，對方按「同意」後，雙方好友名單就會看到彼此。', 'ok');
   renderFriendsModal();
-  friendsTick();
+  addToast('已送出好友邀請給「' + targetName + '」', 'good');
+  setTimeout(() => { try { friendsTick(); } catch (_) {} }, 500);
+}
+async function friendAcceptRequest(name) {
+  const me = friendMyName();
+  const from = friendNormalizeName(name);
+  if (!me || !from) return;
+  friendModalMsg('正在處理好友邀請…');
+  const myInbox = (await friendInboxRead(me)) || friendInboxEmpty();
+  const key = Object.keys(myInbox.reqs).find(k => myInbox.reqs[k] && myInbox.reqs[k].from.toLowerCase() === from.toLowerCase());
+  if (!key) {
+    delete FRIENDS.incomingReqs[from.toLowerCase()];
+    friendUpdateTitleBadge();
+    renderFriendsModal();
+    friendModalMsg('這則好友邀請已失效。', 'bad');
+    return;
+  }
+  const req = myInbox.reqs[key];
+  delete myInbox.reqs[key];
+  await friendInboxWrite(me, myInbox);
+  const fnl = req.from.toLowerCase();
+  let list = friendList();
+  const had = list.find(f => f.name.toLowerCase() === fnl);
+  if (had && had.status !== 'out') {
+    /* 已是好友 */
+  } else if (had) {
+    list = list.map(f => f.name.toLowerCase() === fnl ? { name: req.from, addedAt: f.addedAt || Date.now(), status: 'accepted' } : f);
+    friendSetList(list);
+  } else {
+    list.push({ name: req.from, addedAt: Date.now(), status: 'accepted' });
+    friendSetList(list);
+  }
+  delete FRIENDS.incomingReqs[fnl];
+  friendUpdateTitleBadge();
+  const targetInbox = (await friendInboxRead(req.from)) || friendInboxEmpty();
+  targetInbox.accepts[me.toLowerCase()] = { from: me, uid: friendMyUid(), ts: Date.now() };
+  const okNotify = await friendInboxWrite(req.from, targetInbox);
+  friendModalMsg(okNotify ? ('你與「' + req.from + '」已成為好友。') : ('已同意「' + req.from + '」，但通知對方失敗，請檢查網路。'), okNotify ? 'ok' : 'bad');
+  addToast(okNotify ? ('你與「' + req.from + '」成為好友了') : ('已同意「' + req.from + '」'), okNotify ? 'good' : 'bad');
+  renderFriendsModal();
+  setTimeout(() => { try { friendsTick(); } catch (_) {} }, 300);
+}
+async function friendDeclineRequest(name) {
+  const me = friendMyName();
+  const from = friendNormalizeName(name);
+  if (!me || !from) return;
+  const myInbox = (await friendInboxRead(me)) || friendInboxEmpty();
+  const key = Object.keys(myInbox.reqs).find(k => myInbox.reqs[k] && myInbox.reqs[k].from.toLowerCase() === from.toLowerCase());
+  if (key) {
+    delete myInbox.reqs[key];
+    await friendInboxWrite(me, myInbox);
+  }
+  delete FRIENDS.incomingReqs[from.toLowerCase()];
+  friendUpdateTitleBadge();
+  const targetInbox = (await friendInboxRead(from)) || friendInboxEmpty();
+  targetInbox.declines[me.toLowerCase()] = { from: me, ts: Date.now() };
+  await friendInboxWrite(from, targetInbox);
+  friendModalMsg('已拒絕「' + from + '」的好友邀請。', 'ok');
+  renderFriendsModal();
+}
+async function friendCancelOutgoing(name) {
+  const me = friendMyName();
+  const target = friendNormalizeName(name);
+  if (!target) return;
+  const list = friendList().filter(f => !(f.name.toLowerCase() === target.toLowerCase() && f.status === 'out'));
+  friendSetList(list);
+  if (me) {
+    const ib = await friendInboxRead(target);
+    if (ib && ib.reqs && ib.reqs[me.toLowerCase()]) {
+      delete ib.reqs[me.toLowerCase()];
+      await friendInboxWrite(target, ib);
+    }
+  }
+  friendModalMsg('已取消給「' + target + '」的好友邀請。', 'ok');
+  renderFriendsModal();
 }
 function friendDeleteName(name) {
-  const list = friendList().filter(f => f.name.toLowerCase() !== name.toLowerCase());
+  const target = friendNormalizeName(name);
+  if (!target) return;
+  const entry = friendList().find(f => f.name.toLowerCase() === target.toLowerCase());
+  if (entry && entry.status === 'out') { friendCancelOutgoing(target); return; }
+  const list = friendList().filter(f => f.name.toLowerCase() !== target.toLowerCase());
   friendSetList(list);
-  delete FRIENDS.presence[name.toLowerCase()];
-  friendModalMsg('已從好友名單移除「' + name + '」。', 'ok');
+  delete FRIENDS.presence[target.toLowerCase()];
+  friendModalMsg('已從好友名單移除「' + target + '」。', 'ok');
   renderFriendsModal();
 }
 async function friendInviteName(name) {
   if (!MP_HOST.active) { addToast('請先開啟連機房間或競技房，再邀請好友。', 'bad'); return; }
+  const target = friendNormalizeName(name);
+  if (!friendAcceptedList().some(f => f.name.toLowerCase() === target.toLowerCase())) {
+    addToast('只有已成為好友的玩家才能邀請。', 'bad');
+    return;
+  }
   const my = friendMyName();
   if (!my) { addToast('請先登入帳號或填寫名字。', 'bad'); return; }
   const payload = {
@@ -22945,8 +23195,8 @@ async function friendInviteName(name) {
     veh: (MP_HOST.arena && MP_HOST.arena.veh) || '', mode: (MP_HOST.arena && MP_HOST.arena.mode) || '',
     ts: Date.now()
   };
-  const res = await mpHttpPost(friendInviteKey(name), JSON.stringify(payload), 3000).catch(() => null);
-  addToast(res && res.ok ? '已邀請「' + name + '」加入房間 ' + MP_HOST.code : '邀請送出失敗，請檢查網路。', res && res.ok ? 'good' : 'bad');
+  const res = await mpHttpPost(friendInviteKey(target), JSON.stringify(payload), 3000).catch(() => null);
+  addToast(res && res.ok ? '已邀請「' + target + '」加入房間 ' + MP_HOST.code : '邀請送出失敗，請檢查網路。', res && res.ok ? 'good' : 'bad');
 }
 function hideFriendInviteBar() {
   const bar = mpEl('friendInviteBar');
@@ -22969,6 +23219,12 @@ function friendDismissInvite() {
 async function friendAcceptInvite() {
   const inv = FRIENDS.invite;
   if (!inv) return;
+  const invFrom = friendNormalizeName(inv.from);
+  if (!friendAcceptedList().some(f => f.name.toLowerCase() === invFrom.toLowerCase())) {
+    friendDismissInvite();
+    addToast('只有好友的邀請可以接受。', 'bad');
+    return;
+  }
   const fresh = Date.now() - (Number(inv.ts) || 0) < 45000;
   friendDismissInvite();
   if (!fresh) { addToast('邀請已過期，請好友再邀請一次。', 'bad'); return; }
@@ -22996,6 +23252,7 @@ async function friendsTick() {
     const name = friendMyName();
     if (!name) return;
     const uid = friendMyUid();
+    const nameLower = name.toLowerCase();
     const pres = friendPresencePayload();
     if (pres) {
       const card = { v: 1, app: 'fenghuo1945fr-card', name, uid, ts: now };
@@ -23004,14 +23261,87 @@ async function friendsTick() {
         mpHttpPost(friendCardKey(name), JSON.stringify(card), 2500).catch(() => null)
       ]);
     }
+    /* 1) 自己的好友邀請匣：待同意邀請、對方已同意、對方婉拒 */
+    const ownInbox = await friendInboxRead(name);
+    const ib = ownInbox || friendInboxEmpty();
+    const reqs = {};
+    Object.keys(ib.reqs).forEach(k => {
+      const r = ib.reqs[k];
+      if (!r || !r.from) return;
+      const fn = friendNormalizeName(r.from);
+      if (!fn || fn.toLowerCase() === nameLower) return;
+      if (now - (Number(r.ts) || 0) > 30 * 24 * 3600 * 1000) return;
+      reqs[fn.toLowerCase()] = { from: fn, uid: r.uid || '', ts: Number(r.ts) || 0 };
+    });
+    const prevReqs = FRIENDS.incomingReqs || {};
+    if (FRIENDS.inboxInit) {
+      Object.keys(reqs).forEach(k => {
+        if (!prevReqs[k]) addToast('「' + reqs[k].from + '」想加你為好友，請到好友名單按「同意」。', 'good');
+      });
+    }
+    FRIENDS.incomingReqs = reqs;
+    FRIENDS.inboxInit = true;
+    friendUpdateTitleBadge();
+    const handledReqKeys = [];
+    if (ownInbox) {
+      Object.keys(ib.reqs).forEach(k => {
+        const r = ib.reqs[k];
+        const fn = r && friendNormalizeName(r.from);
+        if (!fn || fn.toLowerCase() === nameLower || now - (Number(r.ts) || 0) > 30 * 24 * 3600 * 1000) {
+          handledReqKeys.push(k);
+        }
+      });
+    }
+    let list = friendList();
+    let listChanged = false;
+    const added = [], declined = [];
+    const handledAccKeys = Object.keys(ib.accepts);
+    handledAccKeys.forEach(k => {
+      const a = ib.accepts[k];
+      const fn = a && friendNormalizeName(a.from);
+      if (!fn || fn.toLowerCase() === nameLower) return;
+      const fnl = fn.toLowerCase();
+      if (!list.some(f => f.name.toLowerCase() === fnl && f.status !== 'out')) {
+        if (list.some(f => f.name.toLowerCase() === fnl)) {
+          list = list.map(f => f.name.toLowerCase() === fnl ? { name: fn, addedAt: f.addedAt || now, status: 'accepted' } : f);
+        } else {
+          list.push({ name: fn, addedAt: now, status: 'accepted' });
+        }
+        listChanged = true;
+        added.push(fn);
+      }
+    });
+    const handledDecKeys = Object.keys(ib.declines);
+    handledDecKeys.forEach(k => {
+      const d = ib.declines[k];
+      const fn = d && friendNormalizeName(d.from);
+      if (!fn) return;
+      const fnl = fn.toLowerCase();
+      if (list.some(f => f.name.toLowerCase() === fnl && f.status === 'out')) {
+        list = list.filter(f => !(f.name.toLowerCase() === fnl && f.status === 'out'));
+        listChanged = true;
+        declined.push(fn);
+      }
+    });
+    if (listChanged) friendSetList(list);
+    if (handledReqKeys.length || handledAccKeys.length || handledDecKeys.length) {
+      const fresh = (await friendInboxRead(name)) || friendInboxEmpty();
+      handledReqKeys.forEach(k => { delete fresh.reqs[k]; });
+      handledAccKeys.forEach(k => { delete fresh.accepts[k]; });
+      handledDecKeys.forEach(k => { delete fresh.declines[k]; });
+      await friendInboxWrite(name, fresh);
+    }
+    added.forEach(fn => addToast('「' + fn + '」同意了你的好友邀請，你們現在是好友了。', 'good'));
+    declined.forEach(fn => addToast('「' + fn + '」婉拒了你的好友邀請。', 'bad'));
+    /* 2) 好友房間邀請（只接受已成為好友的玩家送來的邀請） */
     const invRes = await mpHttpGet(friendInviteKey(name), 2500).catch(() => null);
     if (invRes && invRes.ok && invRes.text) {
       const inv = mpParseJson(invRes.text);
       if (inv && inv.app === 'fenghuo1945fi' && inv.room && inv.ts) {
         const ts = Number(inv.ts) || 0;
-        if (now - ts < 45000 && ts > (FRIENDS.inviteSeenTs || 0) && String(inv.from || '').toLowerCase() !== name.toLowerCase()) {
+        if (now - ts < 45000 && ts > (FRIENDS.inviteSeenTs || 0) && String(inv.from || '').toLowerCase() !== nameLower) {
           FRIENDS.inviteSeenTs = ts;
-          const isFriend = friendList().some(f => f.name.toLowerCase() === friendNormalizeName(inv.from).toLowerCase());
+          const isFriend = friendAcceptedList().some(f => f.name.toLowerCase() === friendNormalizeName(inv.from).toLowerCase());
           if (isFriend) {
             FRIENDS.invite = inv;
             showFriendInviteBar(inv);
@@ -23020,10 +23350,11 @@ async function friendsTick() {
       }
     }
     if (FRIENDS.invite && now - (Number(FRIENDS.invite.ts) || 0) > 45000) friendDismissInvite();
-    const list = friendList();
-    if (list.length) {
-      const rows = await Promise.all(list.map(f => mpHttpGet(friendPresenceKey(f.name), 2500).catch(() => null)));
-      list.forEach((f, i) => {
+    /* 3) 已成為好友的上線狀態 */
+    const accepted = friendAcceptedList();
+    if (accepted.length) {
+      const rows = await Promise.all(accepted.map(f => mpHttpGet(friendPresenceKey(f.name), 2500).catch(() => null)));
+      accepted.forEach((f, i) => {
         const res = rows[i];
         let info = null;
         if (res && res.ok && res.text) {
@@ -23033,15 +23364,21 @@ async function friendsTick() {
         }
         FRIENDS.presence[f.name.toLowerCase()] = info;
       });
-      if (friendModalOpen()) renderFriendsModal();
     }
+    if (friendModalOpen()) renderFriendsModal();
   } finally {
     FRIENDS.busy = false;
   }
 }
 function friendsInit() {
   if (FRIENDS.timer) clearInterval(FRIENDS.timer);
+  if (FRIENDS.fastTimer) clearInterval(FRIENDS.fastTimer);
   FRIENDS.timer = setInterval(() => { try { friendsTick(); } catch (_) {} }, FRIEND_POLL_MS);
+  FRIENDS.fastTimer = setInterval(() => {
+    if (FRIENDS.busy) return;
+    const hasOut = friendList().some(f => f.status === 'out');
+    if (friendModalOpen() || hasOut) { try { friendsTick(); } catch (_) {} }
+  }, FRIEND_FAST_MS);
   setTimeout(() => { try { friendsTick(); } catch (_) {} }, 2600);
   window.addEventListener('pagehide', () => {
     try {
@@ -23052,12 +23389,20 @@ function friendsInit() {
   window.addEventListener('storage', e => {
     if (e.key === FRIENDS_KEY && friendModalOpen()) renderFriendsModal();
   });
-  const listBox = mpEl('friendsList');
-  if (listBox) {
-    listBox.addEventListener('click', e => {
-      const invBtn = e.target && e.target.closest ? e.target.closest('[data-friend-invite]') : null;
+  const modal = mpEl('friendsModal');
+  if (modal) {
+    modal.addEventListener('click', e => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const accBtn = t.closest('[data-friend-accept]');
+      if (accBtn) { friendAcceptRequest(accBtn.dataset.friendAccept); return; }
+      const decBtn = t.closest('[data-friend-decline]');
+      if (decBtn) { friendDeclineRequest(decBtn.dataset.friendDecline); return; }
+      const canBtn = t.closest('[data-friend-cancel]');
+      if (canBtn) { friendCancelOutgoing(canBtn.dataset.friendCancel); return; }
+      const invBtn = t.closest('[data-friend-invite]');
       if (invBtn) { friendInviteName(invBtn.dataset.friendInvite); return; }
-      const delBtn = e.target && e.target.closest ? e.target.closest('[data-friend-delete]') : null;
+      const delBtn = t.closest('[data-friend-delete]');
       if (delBtn) { friendDeleteName(delBtn.dataset.friendDelete); }
     });
   }
