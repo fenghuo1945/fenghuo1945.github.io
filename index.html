@@ -7300,7 +7300,7 @@ function scenePalette(sc) {
     p.woodDark = mixHex('#3f2c1c', '#0e1622', 0.35);
   } else if (themeName === 'dusk') {
     p.dusk = true;
-    ['g1','g2','gd','fieldA','fieldB','p1','p2','wall','wallB','roof','roofB','roof2','tree','treeHi','treeLo','rock','rockHi','rockLo','pave','paveHi','stone','stoneHi','wallCity','wallCity2','tent','tentLo'].forEach(k => {
+    ['g1','g2','gd','fieldA','fieldB','crop','stubble','p1','p2','wall','wallB','roof','roofB','roof2','tree','treeHi','treeLo','rock','rockHi','rockLo','pave','paveHi','stone','stoneHi','wallCity','wallCity2','tent','tentLo'].forEach(k => {
       p[k] = mixHex(scaleHex(p[k], 0.84), '#b86a32', 0.20);
     });
     p.w1 = mixHex(p.w1, '#7a4a3a', 0.16);
@@ -7317,6 +7317,10 @@ function scenePalette(sc) {
   p.cropHi = mixHex(p.crop, '#fff6c8', 0.35);
   p.fieldTones = [0.14, 0.37, 0.60, 0.83].map(t => mixHex(p.fieldA, p.fieldB, t));
   p.cropTones = [0, 0.34, 0.67, 1].map(t => mixHex(p.crop, p.cropHi, 0.12 + t * 0.62));
+  /* 田面融入當地草色的柔和版本：降低田塊與草地的色差，遠看不再像貼上的色紙 */
+  p.fieldSoft = p.fieldTones.map(t => mixHex(t, p.g1, 0.54));
+  p.stubbleSoft = mixHex(p.stubble, p.g1, 0.56);
+  p.paddySoft = mixHex(p.paddy, p.g1, 0.42);
 
   if (sc) sc._pal = p;
   return p;
@@ -8147,14 +8151,74 @@ function nearestLand(x, y) {
   return { x, y };
 }
 
-/* 冷戰機率外援：每章首次進入擲一次並記錄，續玩／重進同一章不會重擲或重複領取。 */
+/* 冷戰外援：每章首次進入時擲一次（45%）；觸發時由玩家選擇接受或婉拒，不再自動發放。
+   同一章只擲一次、只決定一次；續玩／重進只讀取既有結果。
+   舊存檔中 triggered=true 但沒有 choice 的紀錄代表當年已自動領取，沿用為「已接受」。 */
+function coldWarAidOfferText(entry) {
+  if (!entry || !entry.triggered) return '';
+  const info = COLD_WAR_AID[entry.side] || COLD_WAR_AID[S.side];
+  if (!info) return '';
+  if (entry.choice === 'pending') {
+    const acceptLabel = entry.side === 'roc' ? '接受美援' : '接受蘇聯軍援';
+    return `冷戰外援：<b>${info.title}</b> 已送達。<br>${info.text}<br>請選擇：<b>${acceptLabel}</b>（兵力 +${info.troops}、民心 +${info.morale}），或<b>婉拒外援</b>（不領取）。`;
+  }
+  if (entry.choice === 'decline') {
+    return `冷戰外援：<b>${info.title}</b>——你婉拒了這批外援，部隊依靠現有補給繼續作戰。`;
+  }
+  return entry.report || '';
+}
+
+function resolveColdWarAid(entry, accept) {
+  if (!entry || !entry.triggered) return entry;
+  if (entry.choice && entry.choice !== 'pending') return entry;
+  const info = COLD_WAR_AID[entry.side] || COLD_WAR_AID[S.side];
+  if (!info) return entry;
+  const key = entry.key;
+  const side = entry.side;
+  entry.decidedAt = Date.now();
+  entry.pending = false;
+  if (accept) {
+    entry.choice = 'accept';
+    entry.troops = info.troops;
+    entry.morale = info.morale;
+    entry.title = info.title;
+    entry.source = info.source;
+    S.troops = clamp(S.troops + info.troops, 0, 12);
+    S.morale = clamp(S.morale + info.morale, 0, 100);
+    entry.report = `冷戰外援：<b>${info.title}</b>（兵力 +${info.troops}、民心 +${info.morale}）——${info.text}`;
+    addToast(`${info.title}：兵力 +${info.troops} · 民心 +${info.morale}`, 'good');
+  } else {
+    entry.choice = 'decline';
+    entry.troops = 0;
+    entry.morale = 0;
+    entry.report = `冷戰外援：<b>${info.title}</b>——你婉拒了這批外援，部隊依靠現有補給繼續作戰。`;
+    addToast(`婉拒${side === 'roc' ? '美援' : '蘇聯軍援'}，未領取物資`, '');
+  }
+  if (key && S.aidChapters) S.aidChapters[key] = entry;
+  S.aidReport = entry.report;
+  if (typeof updateHud === 'function') updateHud();
+  return entry;
+}
+
 function rollColdWarAid(chapter, opts = {}) {
   if (!S.side || !chapter) return null;
   if (!S.aidChapters || typeof S.aidChapters !== 'object') S.aidChapters = {};
   const key = chapter.id || chapter.title || 'chapter';
   const existing = S.aidChapters[key];
   if (existing && existing.rolled !== false) {
-    S.aidReport = existing.triggered ? (existing.report || '') : '';
+    if (existing.triggered && !existing.choice) {
+      /* 舊存檔相容：已自動領取者視為已接受，不重複發放、也不再詢問 */
+      existing.choice = 'accept';
+      existing.pending = false;
+    } else if (!existing.triggered && !existing.choice) {
+      existing.choice = 'none';
+      existing.pending = false;
+    } else if (existing.choice !== 'pending') {
+      existing.pending = false;
+    }
+    S.aidReport = existing.triggered && existing.choice !== 'decline'
+      ? (existing.report || coldWarAidOfferText(existing))
+      : '';
     return existing;
   }
   const info = COLD_WAR_AID[S.side];
@@ -8169,21 +8233,31 @@ function rollColdWarAid(chapter, opts = {}) {
     rolledAt: Date.now(),
     rolled: true,
     triggered,
+    choice: triggered ? 'pending' : 'none',
+    pending: triggered,
     troops: 0,
     morale: 0,
     report: ''
   };
-  if (triggered) {
-    entry.troops = info.troops;
-    entry.morale = info.morale;
-    S.troops = clamp(S.troops + info.troops, 0, 12);
-    S.morale = clamp(S.morale + info.morale, 0, 100);
-    entry.report = `冷戰外援：<b>${info.title}</b>（兵力 +${info.troops}、民心 +${info.morale}）——${info.text}`;
-    addToast(`${info.title}：兵力 +${info.troops} · 民心 +${info.morale}`, 'good');
-  }
+  if (triggered) entry.report = coldWarAidOfferText(entry);
   S.aidChapters[key] = entry;
   S.aidReport = entry.report;
   return entry;
+}
+
+/* 章節卡上的冷戰外援選項：觸發時主按鈕＝接受、副按鈕＝婉拒；已決定則只顯示結果。 */
+function coldWarAidCard(aid, done) {
+  const pending = !!(aid && aid.triggered && aid.choice === 'pending');
+  if (!pending) return {};
+  const side = aid.side || S.side;
+  const info = COLD_WAR_AID[side] || COLD_WAR_AID[S.side] || { title: '外援', troops: 0, morale: 0 };
+  const label = side === 'roc' ? '接受美援' : '接受蘇聯軍援';
+  return {
+    button: `${label}（兵力 +${info.troops}、民心 +${info.morale}）`,
+    altLabel: '婉拒外援',
+    onContinue: () => { resolveColdWarAid(aid, true); if (done) done(); },
+    onAlt: () => { resolveColdWarAid(aid, false); if (done) done(); }
+  };
 }
 
 function startPrologue() {
@@ -8421,11 +8495,13 @@ function startChapter(index) {
   setObjective(chapter.objective);
   updateFastTravel(false);
 
-  /* 每章首次進入時擲冷戰外援機率；同章重進／續玩只讀取既有結果。 */
+  /* 每章首次進入時擲冷戰外援機率；觸發時在章節卡給玩家選擇接受或婉拒。
+     同章重進／續玩只讀取既有結果；改變選擇後立即寫入存檔快照。 */
   S.chapter = chapter;
   const aid = rollColdWarAid(chapter);
-  const aidReport = aid && aid.triggered ? aid.report : '';
+  const aidReport = coldWarAidOfferText(aid);
   const cardReport = [S.frontReport || '', aidReport].filter(Boolean).join('<br>');
+  const aidCard = coldWarAidCard(aid, () => snapshotRun(index));
 
   const isFirst = index === 0;
   const pos = planPos(index);
@@ -8436,7 +8512,7 @@ function startChapter(index) {
       : '延安的黃土高原上，窯洞的燈亮到深夜。這裡沒有南京的繁華，卻有一種你從未見過的認真。')
     : '戰局又往前推了一步。新的任務等著你，新的選擇也一樣。';
 
-  showCard({
+  showCard(Object.assign({
     kicker: `${SIDE_NAME[S.side]} · 第 ${pos + 1} 章 / 共 ${total} 章`,
     title: chapter.title.replace(/^第 \d+ 章 · /, ''),
     date: chapter.date,
@@ -8444,7 +8520,7 @@ function startChapter(index) {
     report: cardReport,
     objective: chapter.objective,
     button: '開始'
-  });
+  }, aidCard));
   addToast(`本章攻勢上限 ${chapterAttackLimit()} 次（中立進駐不計）`, 'good');
 
   snapshotRun(index);
@@ -11420,15 +11496,19 @@ function startTaiwanBranch(side, mode) {
   }
 
   const aid = rollColdWarAid(ch);
+  const finishTaiwan = () => { S.mode = 'scene'; snapshotRun(-1); };
+  const aidCard = coldWarAidCard(aid, finishTaiwan);
   showCard({
     kicker: '隱藏章節 · 台灣',
     title: ch.title,
     date: ch.date,
     text: intro,
-    report: aid && aid.triggered ? aid.report : '',
+    report: coldWarAidOfferText(aid),
     objective: ch.objective,
-    button: '開始',
-    onContinue: () => { S.mode = 'scene'; }
+    button: aidCard.button || '開始',
+    altLabel: aidCard.altLabel,
+    onContinue: () => { if (aidCard.onContinue) aidCard.onContinue(); else finishTaiwan(); },
+    onAlt: aidCard.onAlt
   });
 
   snapshotRun(-1);
@@ -11908,8 +11988,8 @@ function fieldPlotAt(sc, tx, ty) {
     return -1;
   }
   const r = tileNoise(gx, gy, 17);
-  const limit = sc.base === 'village' ? 0.20 : 0.34;
-  if (r < limit * 0.30) return 0;
+  const limit = sc.base === 'village' ? 0.18 : 0.30;
+  if (r < limit * 0.32) return 0;
   if (r < limit) return 1;
   return -1;
 }
@@ -12072,151 +12152,182 @@ function drawSandPatch(sc, c, tx, ty, px, py, h) {
   }
 }
 
-/* 單格田地：田壟、作物、雪覆或水光。 */
+/* 單格田地：淡彩田面＋成排的小株作物（不用細線或長條色帶，避免縮放後出現木紋／條紋雜訊）。
+   方向、相位與色調以 8×6 格的大田區為單位，相鄰田塊不會拼成花崗岩似的拼布。 */
 function drawFieldTile(sc, c, tx, ty, px, py, plot) {
   const gx = Math.floor(tx / 4), gy = Math.floor(ty / 3);
-  const hue = tileNoise(gx, gy, 41);
-  const horiz = tileNoise(gx, gy, 53) > 0.5;
-  const phase = Math.floor(tileNoise(gx, gy, 67) * 4);
+  const sx = gx >> 1, sy = gy >> 1;
+  const hue = tileNoise(sx, sy, 41);
+  const horiz = tileNoise(sx, sy, 53) > 0.5;
+  const phase = Math.floor(tileNoise(sx, sy, 67) * 3);
   const h = tileHash(tx, ty);
-
-  /* 水田：淺水反射天空，秧苗一列列插在水裡 */
-  if (plot === 2) {
-    ctx.fillStyle = c.paddy;
-    ctx.fillRect(px, py, TILE, TILE);
-    if (c.snow) {
-      ctx.fillStyle = 'rgba(236,244,246,.50)';
-      ctx.fillRect(px, py, TILE, TILE);
-      ctx.fillStyle = 'rgba(110,134,140,.30)';
-      for (let i = 0; i < 3; i++) {
-        if (horiz) ctx.fillRect(px, py + ((i * 5 + phase) % TILE), TILE, 1);
-        else ctx.fillRect(px + ((i * 5 + phase) % TILE), py, 1, TILE);
-      }
-      return;
-    }
-    for (let i = 0; i < 3; i++) {
-      const off = (i * 5 + phase + 1) % TILE;
-      ctx.globalAlpha = 0.82;
-      for (let j = 0; j < 3; j++) {
-        const along = 2 + j * 6 + ((h >> (i + 1)) & 1);
-        ctx.fillStyle = (j + i) % 2 ? c.cropTones[1] : c.cropTones[2];
-        if (horiz) {
-          ctx.fillRect(px + along, py + off, 1, 2);
-          if (j === 1) ctx.fillRect(px + along + 1, py + off - 1, 1, 1);
-        } else {
-          ctx.fillRect(px + off, py + along, 2, 1);
-          if (j === 1) ctx.fillRect(px + off - 1, py + along + 1, 1, 1);
-        }
-      }
-    }
-    ctx.globalAlpha = 1;
-    const shim = Math.sin(S.time * 1.1 + tx * 0.8 + ty * 1.3) * 1.6;
-    ctx.fillStyle = 'rgba(226,246,250,.20)';
-    if (horiz) {
-      ctx.fillRect(px + 2 + shim, py + (phase * 4 + 2) % TILE, 9, 1);
-      ctx.fillRect(px + 5 - shim, py + (phase * 4 + 10) % TILE, 7, 1);
-    } else {
-      ctx.fillRect(px + (phase * 4 + 3) % TILE, py + 2 + shim, 1, 9);
-      ctx.fillRect(px + (phase * 4 + 11) % TILE, py + 5 - shim, 1, 7);
-    }
-    return;
-  }
-
-  const baseCol = plot === 0 ? c.stubble : c.fieldTones[(hue * 4) | 0];
-  ctx.fillStyle = baseCol;
-  ctx.fillRect(px, py, TILE, TILE);
-  /* 罩一層當地草地色，讓田塊融進周邊地色、不至於像貼上的色紙 */
-  ctx.fillStyle = c.g1;
-  ctx.globalAlpha = 0.14;
-  ctx.fillRect(px, py, TILE, TILE);
-  ctx.globalAlpha = 1;
-  /* 田面深淺斑塊：讓整片田不再是一格一格的同色方塊 */
-  ctx.fillStyle = plot === 0 ? 'rgba(60,44,24,.10)' : 'rgba(30,44,18,.08)';
-  ctx.fillRect(px + (h % 7), py + ((h >> 4) % 7), 5 + (h % 4), 3);
-  ctx.fillStyle = plot === 0 ? 'rgba(255,240,200,.06)' : 'rgba(255,250,220,.07)';
-  ctx.fillRect(px + ((h >> 7) % 8), py + ((h >> 10) % 9), 4, 2);
-
-  if (c.snow) {
-    /* 雪田：與四周雪地同色系（先罩一層雪地色），再畫薄雪下的田壟與枯稈 */
-    ctx.fillStyle = c.g1;
-    ctx.globalAlpha = 0.60;
-    ctx.fillRect(px, py, TILE, TILE);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(255,255,255,.24)';
-    for (let i = 0; i < 2; i++) {
-      const off = (i * 8 + phase * 4) % TILE;
-      if (horiz) ctx.fillRect(px, py + off, TILE, 3);
-      else ctx.fillRect(px + off, py, 3, TILE);
-    }
-    ctx.fillStyle = 'rgba(78,84,80,.20)';
-    for (let i = 0; i < 4; i++) {
-      const off = (i * 4 + phase) % TILE;
-      if (horiz) ctx.fillRect(px, py + off, TILE, 1);
-      else ctx.fillRect(px + off, py, 1, TILE);
-    }
-    if (h % 5 === 0) {
-      ctx.fillStyle = 'rgba(92,78,56,.46)';
-      ctx.fillRect(px + 4 + (h % 8), py + 8, 1, 4);
-      ctx.fillRect(px + 6 + (h % 7), py + 9, 1, 3);
-    }
-    return;
-  }
-
-  /* 田壟：極淡的陰影溝與向光面，方向一致、跨格連續 */
-  for (let i = 0; i < 4; i++) {
-    const off = (i * 4 + phase) % TILE;
-    if (horiz) {
-      ctx.fillStyle = 'rgba(26,30,14,.075)';
-      ctx.fillRect(px, py + off, TILE, 1);
-      ctx.fillStyle = 'rgba(255,248,214,.045)';
-      ctx.fillRect(px, py + off + 1, TILE, 1);
-    } else {
-      ctx.fillStyle = 'rgba(26,30,14,.07)';
-      ctx.fillRect(px + off, py, 1, TILE);
-      ctx.fillStyle = 'rgba(255,248,214,.04)';
-      ctx.fillRect(px + off + 1, py, 1, TILE);
-    }
-  }
-
-  /* 作物：沿田壟疏落長出的小株，低對比、交錯著色 */
-  for (let i = 0; i < 4; i++) {
-    const off = ((i + 1) * 4 + phase) % TILE + 1;
-    const rowTone = plot === 0 ? c.cropTones[1 + ((hue * 2 + i) | 0) % 2] : c.cropTones[Math.min(3, 1 + ((hue * 3 + i) | 0) % 3)];
-    for (let j = 0; j < 2; j++) {
-      const r = tileNoise(tx * 4 + j, ty * 4 + i, 131);
-      if (r < 0.34) continue;
-      const along = 3 + j * 7 + ((h >> ((i + j) & 7)) & 3);
-      ctx.fillStyle = rowTone;
-      ctx.globalAlpha = 0.24 + r * 0.30;
-      if (horiz) {
-        ctx.fillRect(px + along, py + off, 1, 1);
-        if (r > 0.70) ctx.fillRect(px + along + 1, py + off, 1, 1);
-      } else {
-        ctx.fillRect(px + off, py + along, 1, 1);
-        if (r > 0.70) ctx.fillRect(px + off, py + along + 1, 1, 1);
-      }
-    }
-  }
-  ctx.globalAlpha = 1;
-
-  /* 田埂雜草：田塊邊界長出幾叢草，把方正邊緣咬碎 */
   const plotOf = (x, y) => {
     if (tileAt(sc, x, y) !== '.') return -99;
     return fieldPlotAt(sc, x, y);
   };
-  ctx.fillStyle = c.g1;
-  if (plotOf(tx, ty - 1) !== plot) {
-    for (let i = 0; i < 3; i++) ctx.fillRect(px + ((h >> (i + 1)) % 13), py + 1, 2 + (i % 2), 1 + (i % 2));
+
+  /* 田埂草邊：在外圍格子邊緣長出深淺不一的小草缺角，把方正邊界咬碎、融進周圍地色 */
+  const fringe = side => {
+    for (let i = 0; i < 8; i++) {
+      const n = tileNoise(tx * 9 + i, ty * 9 + side, 211);
+      if (n < 0.20) continue;
+      const depth = n > 0.72 ? 3 : (n > 0.42 ? 2 : 1);
+      ctx.globalAlpha = 0.50 + Math.min(0.34, n * 0.34);
+      if (side === 0) ctx.fillRect(px + i * 2, py, 2, depth);
+      else if (side === 1) ctx.fillRect(px + i * 2, py + TILE - depth, 2, depth);
+      else if (side === 2) ctx.fillRect(px, py + i * 2, depth, 2);
+      else ctx.fillRect(px + TILE - depth, py + i * 2, depth, 2);
+    }
+    ctx.globalAlpha = 1;
+  };
+  const drawFringe = () => {
+    ctx.fillStyle = c.g1;
+    if (plotOf(tx, ty - 1) !== plot) fringe(0);
+    if (plotOf(tx, ty + 1) !== plot) fringe(1);
+    if (plotOf(tx - 1, ty) !== plot) fringe(2);
+    if (plotOf(tx + 1, ty) !== plot) fringe(3);
+  };
+
+  /* 水田：淺水色＋成排秧苗（每格四列，每列四叢，疏密交錯） */
+  if (plot === 2) {
+    ctx.fillStyle = c.paddySoft || c.paddy;
+    ctx.fillRect(px, py, TILE, TILE);
+    if (c.snow) {
+      ctx.fillStyle = c.g1;
+      ctx.globalAlpha = 0.45;
+      ctx.fillRect(px, py, TILE, TILE);
+      ctx.globalAlpha = 1;
+    }
+    for (let r = 0; r < 4; r++) {
+      const line = (r * 4 + phase) % TILE;
+      for (let k = 0; k < 5; k++) {
+        const rnd = tileNoise(tx * 7 + k, ty * 7 + r, 131 + phase);
+        if (c.snow ? rnd < 0.56 : rnd < 0.24) continue;
+        const along = k * 3 + ((h >> ((r * 5 + k) & 7)) & 1);
+        ctx.globalAlpha = c.snow ? 0.22 + rnd * 0.16 : 0.48 + rnd * 0.26;
+        ctx.fillStyle = c.snow ? c.gd : ((r + k) & 1 ? c.cropTones[2] : c.cropTones[3]);
+        if (horiz) ctx.fillRect(px + along, py + line, 2, 1);
+        else ctx.fillRect(px + line, py + along, 1, 2);
+        if (!c.snow && rnd > 0.80) {
+          ctx.globalAlpha = 0.30;
+          ctx.fillStyle = c.cropHi;
+          if (horiz) ctx.fillRect(px + along + 1, py + line, 1, 1);
+          else ctx.fillRect(px + line, py + along + 1, 1, 1);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (!c.snow) {
+      ctx.fillStyle = 'rgba(226,246,250,.12)';
+      const gx0 = px + 3 + (h % 5), gy0 = py + 2 + ((h >> 4) % 11);
+      if (horiz) ctx.fillRect(gx0, gy0, 4, 1); else ctx.fillRect(gx0, gy0, 1, 4);
+    }
+    drawFringe();
+    return;
   }
-  if (plotOf(tx, ty + 1) !== plot) {
-    for (let i = 0; i < 3; i++) ctx.fillRect(px + ((h >> (i + 3)) % 13), py + TILE - 2, 2 + (i % 2), 1 + (i % 2));
+
+  const baseCol = plot === 0
+    ? (c.stubbleSoft || c.stubble)
+    : ((c.fieldSoft && c.fieldSoft[(hue * 4) | 0]) || c.fieldTones[(hue * 4) | 0]);
+  ctx.fillStyle = baseCol;
+  ctx.fillRect(px, py, TILE, TILE);
+
+  /* 雪田：先罩一層雪地色，只留淡淡作物行列與零星雪帽，不做深色條紋 */
+  if (c.snow) {
+    ctx.fillStyle = c.g1;
+    ctx.globalAlpha = plot === 0 ? 0.42 : 0.56;
+    ctx.fillRect(px, py, TILE, TILE);
+    ctx.globalAlpha = 1;
+    for (let r = 0; r < 4; r++) {
+      const line = (r * 4 + phase) % TILE;
+      for (let k = 0; k < 5; k++) {
+        const rnd = tileNoise(tx * 7 + k, ty * 7 + r, 139 + phase);
+        if (rnd < (plot === 0 ? 0.56 : 0.36)) continue;
+        const along = k * 3 + ((h >> ((r * 5 + k) & 7)) & 1);
+        if (plot === 0) {
+          ctx.globalAlpha = 0.20 + rnd * 0.18;
+          ctx.fillStyle = c.treeLo || '#7c7566';
+          if (horiz) ctx.fillRect(px + along, py + line, 2, 1);
+          else ctx.fillRect(px + line, py + along, 1, 2);
+        } else {
+          ctx.globalAlpha = 0.28 + rnd * 0.20;
+          ctx.fillStyle = ((r + k) & 1) ? c.cropTones[1] : c.cropTones[2];
+          if (horiz) ctx.fillRect(px + along, py + line, 2, 1);
+          else ctx.fillRect(px + line, py + along, 1, 2);
+          if (rnd > 0.76) {
+            ctx.globalAlpha = 0.36;
+            ctx.fillStyle = c.gd;
+            if (horiz) ctx.fillRect(px + along, py + line - (line > 0 ? 1 : 0), 2, 1);
+            else ctx.fillRect(px + line - (line > 0 ? 1 : 0), py + along, 1, 2);
+          }
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    drawFringe();
+    return;
   }
-  if (plotOf(tx - 1, ty) !== plot) {
-    for (let i = 0; i < 3; i++) ctx.fillRect(px + 1, py + ((h >> (i + 5)) % 13), 1 + (i % 2), 2 + (i % 2));
+
+  /* 田面低對比明暗：每格一小塊，讓整片田有深有淺，但不形成方格棋盤 */
+  ctx.fillStyle = plot === 0 ? 'rgba(60,44,24,.07)' : 'rgba(34,46,20,.06)';
+  ctx.fillRect(px + (h % 8), py + ((h >> 4) % 8), 5 + (h % 3), 3 + ((h >> 6) & 1));
+  ctx.fillStyle = plot === 0 ? 'rgba(255,240,200,.05)' : 'rgba(255,250,220,.06)';
+  ctx.fillRect(px + ((h >> 7) % 8), py + ((h >> 10) % 9), 4, 2);
+
+  if (plot === 0) {
+    /* 休耕菜圃：翻過的土塊與零星小芽 */
+    for (let r = 0; r < 4; r++) {
+      const line = (r * 4 + phase) % TILE;
+      for (let k = 0; k < 4; k++) {
+        const rnd = tileNoise(tx * 5 + k, ty * 5 + r, 149 + phase);
+        if (rnd < 0.44) continue;
+        const along = k * 4 + 1 + ((h >> ((r * 4 + k) & 7)) & 1);
+        ctx.globalAlpha = 0.20 + rnd * 0.16;
+        ctx.fillStyle = 'rgba(52,38,20,1)';
+        if (horiz) ctx.fillRect(px + along, py + line, 2, 1);
+        else ctx.fillRect(px + line, py + along, 1, 2);
+        if (rnd > 0.80) {
+          ctx.globalAlpha = 0.48;
+          ctx.fillStyle = c.cropTones[1];
+          if (horiz) ctx.fillRect(px + Math.min(14, along + 1), py + line - 1, 1, 2);
+          else ctx.fillRect(px + line - 1, py + Math.min(14, along + 1), 2, 1);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  } else {
+    /* 旱田：沿田壟方向排成一行行短株（每格四列，每列最多五叢 2×1 小株）。
+       株距 3、行距 4，方向清楚；沒有貫穿的長線，縮放後不會糊成條紋或木紋。 */
+    for (let r = 0; r < 4; r++) {
+      const line = (r * 4 + phase) % TILE;
+      for (let k = 0; k < 5; k++) {
+        const rnd = tileNoise(tx * 7 + k, ty * 7 + r, 137 + phase);
+        if (rnd < 0.28) continue;
+        const along = k * 3 + ((h >> ((r * 5 + k) & 7)) & 1);
+        const toneIdx = 1 + (((hue * 5 + r * 2 + k + ((h >> 3) & 1)) | 0) % 3);
+        ctx.globalAlpha = 0.38 + rnd * 0.28;
+        ctx.fillStyle = c.cropTones[toneIdx];
+        if (horiz) {
+          ctx.fillRect(px + along, py + line, 2, 1);
+          if (rnd > 0.74 && line > 0) {
+            ctx.globalAlpha = 0.26 + rnd * 0.14;
+            ctx.fillStyle = c.cropHi;
+            ctx.fillRect(px + along + (k & 1), py + line - 1, 1, 1);
+          }
+        } else {
+          ctx.fillRect(px + line, py + along, 1, 2);
+          if (rnd > 0.74 && line > 0) {
+            ctx.globalAlpha = 0.26 + rnd * 0.14;
+            ctx.fillStyle = c.cropHi;
+            ctx.fillRect(px + line - 1, py + along + (k & 1), 1, 1);
+          }
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
   }
-  if (plotOf(tx + 1, ty) !== plot) {
-    for (let i = 0; i < 3; i++) ctx.fillRect(px + TILE - 2, py + ((h >> (i + 7)) % 13), 1 + (i % 2), 2 + (i % 2));
-  }
+
+  drawFringe();
 }
 
 
