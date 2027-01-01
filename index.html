@@ -2259,6 +2259,9 @@ html.reduce-motion *::after {
 .arena-opt small { display: block; margin-top: 2px; font-size: 9.5px; color: rgba(236, 226, 200, .48); line-height: 1.4; }
 .arena-opt.active { color: #1d1607; border-color: #f0dfa9; background: linear-gradient(180deg, #e7cd82, #c9a74f); }
 .arena-opt.active small { color: rgba(29, 22, 7, .68); }
+.arena-opt[data-arena-mode="soccer"].active { background: linear-gradient(180deg, #c3e690, #86b85c); border-color: #e0f4b8; }
+.arena-opt[data-arena-mode="tag"].active { background: linear-gradient(180deg, #d2b2f4, #9a77cf); border-color: #ead8ff; color: #170d24; }
+.arena-opt[data-arena-mode="tag"].active small { color: rgba(23, 13, 36, .72); }
 #arenaName, #arenaJoinCode, #arenaJoinName {
   flex: 1 1 auto; min-width: 0; padding: 7px 9px; font-family: inherit; font-size: 13px; letter-spacing: .06em;
   color: #f2e7c8; background: rgba(4, 8, 12, .72); border: 1px solid rgba(216, 185, 95, .36); outline: none;
@@ -2625,7 +2628,9 @@ html.reduce-motion *::after {
           <li><b>簡化戰爭：</b>在大地圖走到自己的城市可按 E 徵兵；走到敵方城市可按 E 進攻。勝負會直接改變控制區。每章主動進攻敵城有次數上限（國軍 2 次、共軍 4 次）；失敗或撤退算 1 次，取消不算，中立進駐不計次數，章節切換時重置。</li>
           <li><b>親自出擊：</b>進攻敵方城市時，可選擇親自駕駛戰機或坦克。戰機要擊落敵機與王牌；坦克要擊毀敵軍裝甲排與指揮車。操作取勝可拿下城市，撤退或戰敗會打擊民心。</li>
           <li><b>連機作戰：</b>在開場畫面按「連機作戰」，可建立房間或輸入 5 碼房間代碼加入。房主照常玩原本的主線戰役；每當房主親自駕駛坦克或戰機，連上的「隊友」會以第二輛我方載具一起作戰，「敵軍」玩家（最多 2 人）則操控敵方指揮車或王牌戰機加入同一場戰鬥，兩名敵軍同時在場時敵方會整體強化（耐久、火力、射速與增援更快）。房主跑劇情、對話與地圖時，加入者可以在大廳即時看到房主的畫面與字幕。戰鬥結果、領土、民心與獎勵都照原本規則計入房主的存檔，加入者不會改動自己的存檔。房間連線優先以 WebRTC 直連，若網路受限會自動改走中繼。</li>
-          <li><b>戰車／戰機模式：</b>開場畫面按「戰車／戰機模式」可不走主線直接開打。可選坦克或戰機、「紅藍對抗 2v2」（先 10 擊毀或 90 秒）或「組隊合作」（所有人同隊打 AI 波次，30 擊毀或 75 秒）；可單人開始，也可開 5 碼競技房邀朋友加入。每回合都會結算並累計系列賽與個人擊毀，按「下一回合」可一直比下去，主線存檔不受影響。</li>
+          <li><b>戰車／戰機模式：</b>開場畫面按「戰車／戰機模式」可不走主線直接開打。可選坦克或戰機，四種規則：<b>紅藍對抗 2v2</b>（先 10 擊毀或 90 秒）、<b>組隊合作</b>（所有人同隊打 AI 波次，30 擊毀或 75 秒）、<b>前線足球</b>（2v2 射門大戰，用砲彈與車身把球撞進對手球門，先 5 球或 120 秒）與<b>夜哨鬼抓人</b>（2v2 碰觸傳鬼，75 秒倒數結束時鬼在哪一隊，哪一隊就落敗）。可單人開始，也可開 5 碼競技房邀朋友加入。每回合都會結算並累計系列賽與個人戰績，按「下一回合」可一直比下去，主線存檔不受影響。</li>
+          <li><b>派對模式小記（虛構）：</b>前線足球的靈感來自內戰前線難得的休戰午後——兩軍隔著戰壕，用汽油桶當球、沙包堆當門，踢一場沒有硝煙的球賽，藍隊代表國軍、紅隊代表共軍；夜哨鬼抓人則是夜行軍營區裡的哨兵遊戲，熄燈後「鬼」在兩隊之間傳來傳去，收哨時鬼停在誰那一隊，誰就認輸。兩者都是戰地小記式的趣味玩法，不是真實史實。</li>
+          <li><b>派對模式操作：</b>前線足球的空白鍵／點擊是射門，夜哨鬼抓人的空白鍵／點擊是衝刺（短時間加速，有冷卻）；兩種派對模式按 <b>E</b> 都會冒出表情對話嘲諷對手（手機版由右下「表情」按鈕發送），按 <b>Shift</b> 加速、按 <b>F</b> 無效（競技場固定節奏）。場地與球門左右對稱，被擊中不會扣血，專心耍鬧。</li>
           <li><b>好友：</b>登入帳號後可在開場畫面按「好友」，輸入對方的玩家名稱加為好友。好友在線上且開著房間時可直接按「加入房間」；你開著連機房或競技房時，也能按「邀請」讓好友收到通知並一鍵加入。</li>
           <li><b>造型加成：</b>坦克與戰機造型除了更換外型與特效，還附帶小幅加成：虎嘯重甲（耐久 +14、傷害 +8%）、龍鱗攻城車（耐久 +6、傷害 +14%、射速 +6%、煙幕冷卻 −10%）、幽靈磁浮（耐久 +4、速度 +12%、煙幕冷卻 −15%）；浴火鳳凰（耐久 +4、傷害 +12%）、夜梟匿蹤（耐久 +6、速度 +10%、射速 +8%）、雷霆戰鷹（傷害 +8%、炸彈 +1、速度 +6%）。加成同時套用到你的載具、連機隊友與敵軍玩家操控的載具。</li>
           <li class="desktop-only"><b>戰鬥操作：</b>WASD／方向鍵移動，<b>空白鍵</b>射擊，<b>E</b> 使用炸彈或煙幕，<b>F</b> 切換 1×／2×／3× 戰鬥速度，<b>Esc</b> 撤退。坦克的砲塔會跟著滑鼠瞄準；戰機需按住射擊鍵開火。</li>
@@ -2865,8 +2870,8 @@ html.reduce-motion *::after {
     <div id="arenaModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
       <div class="card arena-card">
         <div class="card-kicker">戰車／戰機模式 · 獨立競技場</div>
-        <h2 id="arenaTitle">單獨開打，也能跟朋友組隊</h2>
-        <p class="mp-lede">不用走主線劇情，直接開坦克或戰機對戰：<b>紅藍對抗</b>是 2 對 2（人少時 AI 補位，先擊毀 10 輛／架或時間到領先者勝）；<b>組隊合作</b>是所有人同一隊打 AI 波次（30 擊毀或 75 秒）。每回合都會結算，並累計回合比分、系列賽與個人擊毀；主線存檔完全不受影響。</p>
+        <h2 id="arenaTitle">單獨開打，也能跟朋友組隊耍鬧</h2>
+        <p class="mp-lede">不用走主線劇情，直接開坦克或戰機對戰：<b>紅藍對抗</b>是 2 對 2（人少時 AI 補位，先擊毀 10 輛／架或時間到領先者勝）；<b>組隊合作</b>是所有人同一隊打 AI 波次（30 擊毀或 75 秒）；<b>前線足球</b>與<b>夜哨鬼抓人</b>是兩則「戰地小記」式的虛構派對玩法：前者把休戰午後的汽油桶球賽搬進球場，把球撞進對手球門搶分（先 5 球或 120 秒）；後者是營區熄燈後的哨兵遊戲，碰觸對手把鬼傳出去，倒數 75 秒結束時鬼在哪隊，哪隊就輸。每回合都會結算，並累計回合比分、系列賽與個人戰績；主線存檔完全不受影響。</p>
 
         <div id="arenaHome" class="mp-pane">
           <div class="mp-grid">
@@ -2880,6 +2885,8 @@ html.reduce-motion *::after {
               <div class="arena-opts" id="arenaModeOpts">
                 <button type="button" class="arena-opt active" data-arena-mode="pvp"><b>紅藍對抗 2v2</b><small>先 10 擊毀或 90 秒 · 回合入系列賽</small></button>
                 <button type="button" class="arena-opt" data-arena-mode="coop"><b>組隊合作</b><small>同隊打 AI 波次 · 30 擊毀或 75 秒</small></button>
+                <button type="button" class="arena-opt" data-arena-mode="soccer"><b>前線足球 ⚽</b><small>停火開踢 · 先 5 球或 120 秒 · 不會扣血</small></button>
+                <button type="button" class="arena-opt" data-arena-mode="tag"><b>夜哨鬼抓人 👻</b><small>營區傳鬼 · 75 秒後鬼所在隊伍落敗</small></button>
               </div>
               <label class="mp-field"><span>你的暱稱</span><input id="arenaName" type="text" maxlength="10" placeholder="玩家" autocomplete="off" /></label>
               <div class="mp-actions">
@@ -2893,11 +2900,11 @@ html.reduce-motion *::after {
               <label class="mp-field"><span>房間代碼</span><input id="arenaJoinCode" type="text" maxlength="6" placeholder="例如 K7M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label>
               <label class="mp-field"><span>你的暱稱</span><input id="arenaJoinName" type="text" maxlength="10" placeholder="隊友" autocomplete="off" /></label>
               <div class="mp-roles">
-                <button type="button" class="mp-role active" data-mprole="ally"><b>藍隊／隊友</b><small>紅藍對抗的藍隊；合作模式同隊</small></button>
-                <button type="button" class="mp-role" data-mprole="enemy"><b>紅隊／敵軍</b><small>紅藍對抗的紅隊；合作模式同隊</small></button>
+                <button type="button" class="mp-role active" data-mprole="ally"><b>藍隊／隊友</b><small>對抗、前線足球與夜哨鬼抓人的國軍藍隊；合作模式同隊</small></button>
+                <button type="button" class="mp-role" data-mprole="enemy"><b>紅隊／敵軍</b><small>對抗、前線足球與夜哨鬼抓人的共軍紅隊；合作模式同隊</small></button>
               </div>
               <button id="btnArenaJoin" class="btn primary" type="button">加入競技房</button>
-              <p class="mp-note">加入後在大廳等待房主開始回合；每回合自動結算並累計系列賽，主線存檔不受影響。</p>
+              <p class="mp-note">加入後在大廳等待房主開始回合；每回合自動結算並累計系列賽，主線存檔不受影響。派對模式按 <b>E</b> 發表情，前線足球按空白鍵射門、夜哨鬼抓人按空白鍵衝刺。</p>
             </div>
           </div>
           <p id="arenaMsg" class="account-msg"></p>
@@ -9603,6 +9610,26 @@ function battleSfx(kind) {
       setTimeout(() => { try { tone('sine', 659, 988, 0.55, 0.08); } catch (_) {} }, 180);
     } else if (kind === 'lose') {
       tone('sawtooth', 180, 55, 0.8, 0.1);
+    } else if (kind === 'kick') {
+      tone('sine', 130, 55, 0.12, 0.16);
+      tone('triangle', 420, 240, 0.05, 0.05);
+    } else if (kind === 'bounce') {
+      tone('triangle', 240, 140, 0.08, 0.07);
+    } else if (kind === 'taunt') {
+      tone('square', 520, 780, 0.07, 0.045);
+      setTimeout(() => { try { tone('square', 640, 920, 0.08, 0.04); } catch (_) {} }, 80);
+    } else if (kind === 'dash') {
+      tone('sawtooth', 220, 620, 0.16, 0.05);
+    } else if (kind === 'tag') {
+      tone('sine', 760, 300, 0.22, 0.1);
+      tone('triangle', 380, 900, 0.18, 0.06);
+    } else if (kind === 'goal') {
+      tone('sine', 523, 660, 0.16, 0.1);
+      setTimeout(() => { try { tone('sine', 660, 784, 0.18, 0.09); } catch (_) {} }, 120);
+      setTimeout(() => { try { tone('sine', 784, 1046, 0.34, 0.1); } catch (_) {} }, 260);
+    } else if (kind === 'whistle') {
+      tone('sine', 1900, 2100, 0.1, 0.06);
+      setTimeout(() => { try { tone('sine', 2050, 1750, 0.2, 0.06); } catch (_) {} }, 130);
     }
   } catch (_) { /* 音效失敗不影響戰鬥 */ }
 }
@@ -10533,7 +10560,10 @@ function makeTankObstacles(b) {
 }
 
 function tankBlocked(b, x, y, r = 15) {
-  if (x < 34 || y < 34 || x > b.world.w - 34 || y > b.world.h - 34) return true;
+  if (b && b.arena && b.arena.mode === 'tag') {
+    const f = arenaPartyField(b);
+    if (x < f.left + 10 || y < f.top + 10 || x > f.right - 10 || y > f.bottom - 10) return true;
+  } else if (x < 34 || y < 34 || x > b.world.w - 34 || y > b.world.h - 34) return true;
   return b.obstacles.some(o => Math.hypot(o.x - x, o.y - y) < o.r + r * 0.86);
 }
 
@@ -15440,6 +15470,18 @@ function drawBattleEffects(b) {
       ctx.lineTo(e.r * 1.8, e.r * 0.35);
       ctx.closePath();
       ctx.fill();
+    } else if (e.kind === 'ring') {
+      ctx.strokeStyle = e.color;
+      ctx.lineWidth = Math.max(1.5, 4.5 * (1 - p));
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, Math.max(2, e.r * (0.35 + p * 1.05)), 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (e.kind === 'confetti') {
+      ctx.translate(e.x, e.y);
+      ctx.rotate((e.rot || 0) + p * 6.5);
+      ctx.fillStyle = e.color;
+      const w = Math.max(2, e.r * 1.35), h = Math.max(1.5, e.r * 0.62);
+      ctx.fillRect(-w / 2, -h / 2, w, h);
     } else {
       ctx.fillStyle = e.color;
       ctx.beginPath();
@@ -16015,7 +16057,8 @@ function updateTouchUI() {
   document.body.classList.toggle('battle-open', inBattle);
   if (!show) resetTouchMove();
 
-  const sig = `${mobile}|${show}|${S.mode}|${S.side || ''}|${!!S.dialogue}|${!!S.battleSelect}|${S.battle ? S.battle.type : ''}`;
+  const arenaMode = (S.battle && S.battle.isArena && S.battle.arena) ? S.battle.arena.mode : '';
+  const sig = `${mobile}|${show}|${S.mode}|${S.side || ''}|${!!S.dialogue}|${!!S.battleSelect}|${S.battle ? S.battle.type : ''}|${arenaMode}`;
   if (sig === touchUiSig) return;
   touchUiSig = sig;
 
@@ -16026,14 +16069,28 @@ function updateTouchUI() {
   const mapSmall = $('#touchMap small');
   if (inBattle) {
     const plane = S.battle && S.battle.type === 'plane';
+    const partyMode = arenaMode;
     if (actKey) actKey.textContent = '◎';
     if (mapKey) mapKey.textContent = plane ? '✹' : '☁';
-    if (actSmall) actSmall.textContent = T('射擊');
-    if (mapSmall) mapSmall.textContent = T(plane ? '炸彈' : '煙幕');
+    let actTxt = '射擊', mapTxt = T(plane ? '炸彈' : '煙幕');
+    let actAria = '射擊', mapAria = plane ? '投擲炸彈' : '施放煙幕';
+    if (partyMode === 'soccer') {
+      if (actKey) actKey.textContent = '◉';
+      if (mapKey) mapKey.textContent = '☺';
+      actTxt = '射門'; mapTxt = '表情';
+      actAria = '射門推球'; mapAria = '發送表情';
+    } else if (partyMode === 'tag') {
+      if (actKey) actKey.textContent = '»';
+      if (mapKey) mapKey.textContent = '☺';
+      actTxt = '衝刺'; mapTxt = '表情';
+      actAria = '衝刺'; mapAria = '發送表情';
+    }
+    if (actSmall) actSmall.textContent = T(actTxt);
+    if (mapSmall) mapSmall.textContent = T(mapTxt);
     const act = $('#touchAct');
     const map = $('#touchMap');
-    if (act) act.setAttribute('aria-label', '射擊');
-    if (map) map.setAttribute('aria-label', plane ? '投擲炸彈' : '施放煙幕');
+    if (act) act.setAttribute('aria-label', actAria);
+    if (map) map.setAttribute('aria-label', mapAria);
   } else {
     if (actKey) actKey.textContent = 'E';
     if (mapKey) mapKey.textContent = 'M';
@@ -20137,7 +20194,7 @@ function mpUpdateChip() {
     if (MP_HOST.kind === 'arena') {
       const a = MP_HOST.arena || {};
       const phase = (b && b.isArena && b.arena && !b.arena.over) ? '戰鬥中' : '大廳';
-      text = `競 · ${a.veh === 'plane' ? '戰機' : '坦克'} · ${a.mode === 'coop' ? '組隊合作' : '紅藍對抗'} · ${phase} · 房間 ${MP_HOST.code}`;
+      text = `競 · ${a.veh === 'plane' ? '戰機' : '坦克'} · ${arenaModeName(a.mode)} · ${phase} · 房間 ${MP_HOST.code}`;
     } else if (b && b.netHost && b.net && b.state === 'fight') {
       text = `聯 · 戰鬥中 ${b.kills}／${b.goal}${b.netEnemyDuo ? ' · 雙敵軍強化' : ''} · 房間 ${MP_HOST.code}`;
     } else {
@@ -20253,15 +20310,15 @@ function mpHostArenaLobbyInfo() {
   slots.forEach(slot => {
     if (slot.removed) return;
     if (a.mode === 'coop') blue.push(`${MP_ROLE_LABEL[slot.role]} ${slot.name}`);
-    else if (slot.role === 'ally') blue.push(`隊友 ${slot.name}`);
-    else red.push(`敵軍 ${slot.name}`);
+    else if (slot.role === 'ally') blue.push(`${arenaIsPartyMode(a.mode) ? arenaTeamName('blue') : '隊友'} ${slot.name}`);
+    else red.push(`${arenaIsPartyMode(a.mode) ? arenaTeamName('red') : '敵軍'} ${slot.name}`);
   });
   const b = S.battle;
   const live = !!(b && b.isArena && b.arena && !b.arena.over);
   return {
     veh: a.veh, mode: a.mode,
     vehName: a.veh === 'plane' ? '戰機' : '坦克',
-    modeName: a.mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2',
+    modeName: arenaModeName(a.mode),
     phase: live ? 'battle' : 'lobby',
     seriesA: a.seriesA || 0, seriesB: a.seriesB || 0, round: a.round || 0,
     blue, red
@@ -23318,7 +23375,7 @@ function showFriendInviteBar(inv) {
   const txt = mpEl('friendInviteText');
   if (!bar || !txt) return;
   const what = inv.kind === 'arena'
-    ? ('競技房（' + (inv.veh === 'plane' ? '戰機' : '坦克') + ' · ' + (inv.mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2') + '）')
+    ? ('競技房（' + (inv.veh === 'plane' ? '戰機' : '坦克') + ' · ' + arenaModeName(inv.mode) + '）')
     : '連機作戰房間';
   txt.textContent = '「' + String(inv.from || '好友') + '」邀請你加入' + what + ' · 代碼 ' + String(inv.room || '') + '（45 秒內有效）';
   bar.classList.remove('hidden');
@@ -23520,6 +23577,37 @@ function friendsInit() {
 }
 
 /* ---------------- 戰車／戰機模式：競技場外框與 UI ---------------- */
+/* 四種規則：pvp 紅藍對抗、coop 組隊合作、soccer 鋼鐵足球（派對）、tag 鬼抓人（派對）。 */
+function arenaModeNorm(mode) {
+  return mode === 'coop' ? 'coop' : mode === 'soccer' ? 'soccer' : mode === 'tag' ? 'tag' : 'pvp';
+}
+function arenaIsPartyMode(mode) { return mode === 'soccer' || mode === 'tag'; }
+function arenaModeName(mode) {
+  return mode === 'coop' ? '組隊合作' : mode === 'soccer' ? '前線足球' : mode === 'tag' ? '夜哨鬼抓人' : '紅藍對抗 2v2';
+}
+function arenaModeTagline(mode) {
+  return mode === 'coop' ? '組隊合作'
+    : mode === 'soccer' ? '前線足球 · 停火開踢'
+    : mode === 'tag' ? '夜哨鬼抓人 · 碰觸傳鬼'
+    : '紅藍對抗 2v2';
+}
+/* 派對模式是動盪年代裡的一點苦中作樂：兩軍在休戰午後踢球、夜行軍營區裡玩鬼抓人。
+   規則與主線戰事完全分開，只是借用同一段烽火歲月當背景。 */
+function arenaModeLore(mode) {
+  return mode === 'soccer'
+    ? '戰火間隙的休戰午後，兩軍用汽油桶當球、沙包當門，踢一場沒有硝煙的球賽。'
+    : mode === 'tag'
+      ? '夜行軍的營區裡，哨兵交接玩起了鬼抓人——只是今晚的鬼，會在兩隊之間傳來傳去。'
+      : '';
+}
+function arenaTeamName(team) { return team === 'blue' ? '國軍藍隊' : '共軍紅隊'; }
+function arenaTeamShort(team) { return team === 'blue' ? '國軍' : '共軍'; }
+function arenaPartyFieldName(b) {
+  const a = b && b.arena;
+  if (!a) return '';
+  if (a.mode === 'soccer') return b.type === 'plane' ? '空投球場' : '停火球場';
+  return b.type === 'plane' ? '夜航空域' : '夜哨營區';
+}
 const ARENA = {
   veh: 'tank', mode: 'pvp', name: '',
   seriesA: 0, seriesB: 0, round: 0, totals: {},
@@ -23565,7 +23653,7 @@ function openArenaModal() {
   syncArenaOpts();
   modal.classList.remove('hidden');
   keys[' '] = false; keys['e'] = false; keys['j'] = false;
-  if (hosting) { ARENA.veh = (MP_HOST.arena && MP_HOST.arena.veh) || ARENA.veh; ARENA.mode = (MP_HOST.arena && MP_HOST.arena.mode) || ARENA.mode; syncArenaOpts(); mpRenderArenaHostPane(); }
+  if (hosting) { ARENA.veh = (MP_HOST.arena && MP_HOST.arena.veh) || ARENA.veh; ARENA.mode = arenaModeNorm((MP_HOST.arena && MP_HOST.arena.mode) || ARENA.mode); syncArenaOpts(); mpRenderArenaHostPane(); }
   touchUiSig = '';
   updateTouchUI();
 }
@@ -23598,7 +23686,7 @@ function mpBindExtraUi() {
   });
   document.querySelectorAll('.arena-opt[data-arena-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-      ARENA.mode = btn.dataset.arenaMode === 'coop' ? 'coop' : 'pvp';
+      ARENA.mode = arenaModeNorm(btn.dataset.arenaMode);
       syncArenaOpts();
     });
   });
@@ -23659,7 +23747,19 @@ function arenaCity(type) {
     ? { id: 'arena-plane', name: '赤空競技場', region: '華東', terrain: 'plain', tier: 1, vp: 1 }
     : { id: 'arena-tank', name: '鐵原競技場', region: '中原', terrain: 'city', tier: 1, vp: 1 };
 }
+/* 派對模式（鋼鐵足球／鬼抓人）：左右對稱的球場，藍隊在左、紅隊在右。 */
+function arenaPartySpawns(type, team) {
+  if (type === 'plane') {
+    return team === 'blue'
+      ? [{ x: 165, y: 270 }, { x: 175, y: 360 }, { x: 112, y: 182 }, { x: 112, y: 448 }]
+      : [{ x: 795, y: 270 }, { x: 785, y: 360 }, { x: 848, y: 182 }, { x: 848, y: 448 }];
+  }
+  return team === 'blue'
+    ? [{ x: 285, y: 480 }, { x: 285, y: 620 }, { x: 365, y: 350 }, { x: 365, y: 740 }]
+    : [{ x: 1155, y: 480 }, { x: 1155, y: 620 }, { x: 1075, y: 350 }, { x: 1075, y: 740 }];
+}
 function arenaSpawns(type, team, mode) {
+  if (arenaIsPartyMode(mode)) return arenaPartySpawns(type, team);
   if (type === 'plane') {
     return team === 'blue'
       ? [{ x: 200, y: 450 }, { x: 330, y: 470 }, { x: 130, y: 485 }, { x: 390, y: 440 }]
@@ -23670,13 +23770,43 @@ function arenaSpawns(type, team, mode) {
   return [{ x: 1250, y: 190 }, { x: 1150, y: 110 }, { x: 1300, y: 330 }, { x: 1080, y: 230 }];
 }
 function arenaAllSpawns(type) {
-  return arenaSpawns(type, 'blue', 'pvp').concat(arenaSpawns(type, 'red', 'pvp'), arenaSpawns(type, 'red', 'coop'));
+  return arenaSpawns(type, 'blue', 'pvp').concat(arenaSpawns(type, 'red', 'pvp'), arenaSpawns(type, 'red', 'coop'))
+    .concat(arenaPartySpawns(type, 'blue'), arenaPartySpawns(type, 'red'));
 }
 function arenaSpawnAt(type, team, mode, index) {
   const list = arenaSpawns(type, team, mode);
   return list[Math.abs(index | 0) % list.length];
 }
+/* 派對模式障礙物：左右鏡像、避開中央圓圈、兩側球門口與出生點，確保公平。 */
+function arenaMakePartyObstacles(b) {
+  const w = b.world.w, h = b.world.h, cy = h / 2;
+  const out = [];
+  const pairs = b.arena.mode === 'soccer' ? 4 : 7;
+  const types = ['ruin', 'rock', 'sand', 'ruin', 'rock'];
+  const banned = arenaAllSpawns('tank');
+  let guard = 0;
+  while (out.length < pairs * 2 && guard++ < 900) {
+    const x = 100 + Math.random() * (w / 2 - 160);
+    const y = 100 + Math.random() * (h - 200);
+    const type = types[Math.floor(Math.random() * types.length)];
+    const r = type === 'rock' ? 20 : type === 'sand' ? 19 : 24;
+    const mx = w - x;
+    if (Math.hypot(x - w / 2, y - cy) < 205 + r) continue;
+    if (Math.hypot(mx - w / 2, y - cy) < 205 + r) continue;
+    if (Math.abs(x - w / 2) < 110 + r) continue;
+    if (x < 250 + r && Math.abs(y - cy) < 210 + r) continue;
+    if (x > w - 250 - r && Math.abs(y - cy) < 210 + r) continue;
+    if (banned.some(sp => Math.hypot(sp.x - x, sp.y - y) < 96 + r)) continue;
+    if (banned.some(sp => Math.hypot(sp.x - mx, sp.y - y) < 96 + r)) continue;
+    if (out.some(o => Math.hypot(o.x - x, o.y - y) < o.r + r + 74)) continue;
+    if (out.some(o => Math.hypot(o.x - mx, o.y - y) < o.r + r + 74)) continue;
+    out.push({ x, y, r, type, seed: Math.random() * 1000 });
+    out.push({ x: mx, y, r, type, seed: Math.random() * 1000 });
+  }
+  return out;
+}
 function arenaMakeObstacles(b) {
+  if (arenaIsPartyMode(b.arena.mode)) return arenaMakePartyObstacles(b);
   const out = [];
   const types = ['ruin', 'ruin', 'ruin', 'rock', 'sand', 'ruin', 'rock'];
   const spawns = arenaAllSpawns('tank');
@@ -23711,13 +23841,18 @@ function arenaMakeUnit(b, o) {
     bombs: type === 'plane' ? skinMaxBombs('plane', skin) : 0,
     maxBombs: type === 'plane' ? skinMaxBombs('plane', skin) : 0,
     kills: 0, moveT: 0, moveX: 0, moveY: 0, strafe: Math.random() < 0.5 ? 1 : -1,
-    slotGid: o.slotGid || '', wave: !!o.wave, spawnIdx: o.index || 0
+    slotGid: o.slotGid || '', wave: !!o.wave, spawnIdx: o.index || 0,
+    /* 派對模式狀態：進球／抓人次數、當鬼、當鬼累計時間、嘲諷泡泡、衝刺、傳鬼保護 */
+    score: 0, ghost: false, ghostTime: 0, taunt: '', tauntT: 0, tauntCd: 0, tauntIdx: (o.index || 0) * 2,
+    dashT: 0, dashCd: 0, dashX: 0, dashY: 0, fireHeld: false, tagImmune: 0, tags: 0, ownGoals: 0
   };
   if (type === 'tank') {
-    const face = red ? (b.arena.mode === 'coop' ? Math.PI * 0.5 : Math.PI * 0.78) : -Math.PI * 0.22;
+    let face;
+    if (arenaIsPartyMode(b.arena.mode)) face = red ? Math.PI : 0;
+    else face = red ? (b.arena.mode === 'coop' ? Math.PI * 0.5 : Math.PI * 0.78) : -Math.PI * 0.22;
     u.hull = face; u.turret = face; u.aim = face;
   } else {
-    u.angle = red ? Math.PI * 0.5 : -Math.PI * 0.5;
+    u.angle = arenaIsPartyMode(b.arena.mode) ? (red ? Math.PI : 0) : (red ? Math.PI * 0.5 : -Math.PI * 0.5);
   }
   return u;
 }
@@ -23741,24 +23876,24 @@ function arenaBuildPlayers(b) {
       });
     });
   }
-  if (a.mode === 'pvp') {
+  if (a.mode !== 'coop') {
     let bi = 1, ri = 0;
     while (blue < 2) {
-      mk({ pid: 'ai-b' + bi, key: 'ai:b' + bi, name: '藍隊 AI', team: 'blue', human: false, index: bi, skin: 'default' });
+      mk({ pid: 'ai-b' + bi, key: 'ai:b' + bi, name: '藍隊 AI ' + bi, team: 'blue', human: false, index: bi, skin: 'default' });
       blue++; bi++;
     }
     while (red < 2) {
-      mk({ pid: 'ai-r' + ri, key: 'ai:r' + ri, name: '紅隊 AI', team: 'red', human: false, index: ri, skin: 'default' });
+      mk({ pid: 'ai-r' + ri, key: 'ai:r' + ri, name: '紅隊 AI ' + (ri + 1), team: 'red', human: false, index: ri, skin: 'default' });
       red++; ri++;
     }
   } else {
     let bi = 1;
     while (blue < 4) {
-      mk({ pid: 'ai-b' + bi, key: 'ai:b' + bi, name: '藍隊 AI', team: 'blue', human: false, index: bi, skin: 'default' });
+      mk({ pid: 'ai-b' + bi, key: 'ai:b' + bi, name: '藍隊 AI ' + bi, team: 'blue', human: false, index: bi, skin: 'default' });
       blue++; bi++;
     }
     for (let i = 0; i < 3; i++) {
-      mk({ pid: 'ai-r' + i, key: 'ai:r' + i, name: '敵軍 AI', team: 'red', human: false, index: i, skin: 'default', wave: true });
+      mk({ pid: 'ai-r' + i, key: 'ai:r' + i, name: '敵軍 AI ' + (i + 1), team: 'red', human: false, index: i, skin: 'default', wave: true });
       red++;
     }
   }
@@ -23767,9 +23902,9 @@ function arenaBuildPlayers(b) {
 function mpArenaCreateBattle(veh, mode, name, host, opts) {
   opts = opts || {};
   const type = veh === 'plane' ? 'plane' : 'tank';
-  const amode = mode === 'coop' ? 'coop' : 'pvp';
-  const target = amode === 'coop' ? 30 : 10;
-  const duration = amode === 'coop' ? 75 : 90;
+  const amode = arenaModeNorm(mode);
+  const target = amode === 'coop' ? 30 : amode === 'soccer' ? 5 : 10;
+  const duration = amode === 'coop' ? 75 : amode === 'soccer' ? 120 : amode === 'tag' ? 75 : 90;
   const b = {
     isArena: true, type, city: arenaCity(type), speed: 1, t: 0, state: 'fight', endTimer: 0,
     shake: 0, hitFlash: 0, flash: 0, kills: 0, goal: target, resultShown: false,
@@ -23783,10 +23918,11 @@ function mpArenaCreateBattle(veh, mode, name, host, opts) {
       players: [], local: null, blue: 0, red: 0,
       kills: { blue: 0, red: 0 }, seriesA: ARENA.seriesA || 0, seriesB: ARENA.seriesB || 0, round: ARENA.round || 0,
       time: 0, target, duration, over: false, winner: '', resultShown: false, endDelay: 0,
-      smoke: { blue: 0, red: 0 }, result: null
+      smoke: { blue: 0, red: 0 }, result: null, party: null
     }
   };
   if (opts.guest) return b;
+  if (arenaIsPartyMode(amode)) b.arena.party = arenaPartyInit(b);
   if (type === 'tank') b.obstacles = arenaMakeObstacles(b);
   else {
     for (let i = 0; i < 8; i++) {
@@ -23798,6 +23934,7 @@ function mpArenaCreateBattle(veh, mode, name, host, opts) {
     b.terrainTheme = planeTerrainTheme(b);
   }
   arenaBuildPlayers(b);
+  if (arenaIsPartyMode(amode)) arenaPartyStart(b);
   return b;
 }
 
@@ -23855,7 +23992,7 @@ function mpArenaStartRound() {
   const veh = host ? ((MP_HOST.arena && MP_HOST.arena.veh) || 'tank') : (ARENA.veh || 'tank');
   const mode = host ? ((MP_HOST.arena && MP_HOST.arena.mode) || 'pvp') : (ARENA.mode || 'pvp');
   ARENA.veh = veh === 'plane' ? 'plane' : 'tank';
-  ARENA.mode = mode === 'coop' ? 'coop' : 'pvp';
+  ARENA.mode = arenaModeNorm(mode);
   ARENA.round = (Number(ARENA.round) || 0) + 1;
   const name = ARENA.name || (host ? MP_HOST.name : '') || '玩家';
   const b = mpArenaCreateBattle(ARENA.veh, ARENA.mode, name, host);
@@ -23895,13 +24032,14 @@ function mpArenaStartRound() {
       mpHostCtrl(slot, 'arena_start', mpArenaGuestInit(b, slot));
     });
     mpUpdateUi();
-  } else {
-    addToast(`競技模式開始 · 第 ${ARENA.round} 回合 · ${ARENA.veh === 'plane' ? '戰機' : '坦克'} · ${ARENA.mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2'}`, 'good');
+  } else if (!arenaIsPartyMode(ARENA.mode)) {
+    /* 派對模式不跳 DOM toast：開場已有畫面上的派對 banner 與計分板，避免 toast 從計分板兩側露出來。 */
+    addToast(`競技模式開始 · 第 ${ARENA.round} 回合 · ${ARENA.veh === 'plane' ? '戰機' : '坦克'} · ${arenaModeName(ARENA.mode)}`, 'good');
   }
 }
 function mpArenaHostStartRound(veh, mode) {
   if (typeof veh === 'string') ARENA.veh = veh === 'plane' ? 'plane' : 'tank';
-  if (typeof mode === 'string') ARENA.mode = mode === 'coop' ? 'coop' : 'pvp';
+  if (typeof mode === 'string') ARENA.mode = arenaModeNorm(mode);
   mpArenaStartRound();
 }
 function mpArenaSoloStart() {
@@ -23911,7 +24049,7 @@ function mpArenaSoloStart() {
   const name = mpSanitizeName((mpEl('arenaName') || {}).value || S.playerName || (ACCOUNT.user && ACCOUNT.user.name), '玩家');
   ARENA.name = name;
   ARENA.veh = ARENA.veh === 'plane' ? 'plane' : 'tank';
-  ARENA.mode = ARENA.mode === 'coop' ? 'coop' : 'pvp';
+  ARENA.mode = arenaModeNorm(ARENA.mode);
   mpArenaResetSeries();
   ARENA.round = 0;
   mpArenaStartRound();
@@ -23924,7 +24062,7 @@ async function mpArenaHostStart() {
   MP_HOST.kind = 'arena';
   MP_HOST.arena = null;
   ARENA.veh = ARENA.veh === 'plane' ? 'plane' : 'tank';
-  ARENA.mode = ARENA.mode === 'coop' ? 'coop' : 'pvp';
+  ARENA.mode = arenaModeNorm(ARENA.mode);
   mpArenaResetSeries();
   ARENA.round = 0;
   await mpHostStart();
@@ -23991,7 +24129,7 @@ function mpRenderArenaHostPane() {
   const live = !!(b && b.isArena && b.arena && !b.arena.over);
   const over = !!(b && b.isArena && b.arena && b.arena.over);
   const vehName = a.veh === 'plane' ? '戰機' : '坦克';
-  const modeName = a.mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2';
+  const modeName = arenaModeName(a.mode);
   let status;
   if (live) status = `第 ${ARENA.round} 回合進行中：${vehName} · ${modeName}`;
   else if (over) status = `第 ${ARENA.round} 回合已結束，等待「下一回合」或「結束模式」。`;
@@ -24007,8 +24145,9 @@ function mpRenderArenaHostPane() {
     if (blueBox) {
       blueBox.textContent = '';
       blueBox.appendChild(arenaPaneRow(`房主 ${roster.host}（坦克／戰機：${vehName}）`, false));
-      roster.ally.forEach(n => blueBox.appendChild(arenaPaneRow(`${a.mode === 'coop' ? '隊友' : '隊友'} ${n}`, false)));
-      if (a.mode === 'pvp' && roster.ally.length + 1 < 2) blueBox.appendChild(arenaPaneRow('AI 自動補位', true));
+      const allyLabel = arenaIsPartyMode(a.mode) ? arenaTeamName('blue') : '隊友';
+      roster.ally.forEach(n => blueBox.appendChild(arenaPaneRow(`${allyLabel} ${n}`, false)));
+      if (a.mode !== 'coop' && roster.ally.length + 1 < 2) blueBox.appendChild(arenaPaneRow('AI 自動補位', true));
       if (a.mode === 'coop' && roster.ally.length + 1 < 4) blueBox.appendChild(arenaPaneRow(`其餘位置由 AI 補位`, true));
     }
     if (redBox) {
@@ -24016,7 +24155,8 @@ function mpRenderArenaHostPane() {
       if (a.mode === 'coop') {
         redBox.appendChild(arenaPaneRow('AI 敵軍波次（持續補充）', true));
       } else {
-        roster.enemy.forEach(n => redBox.appendChild(arenaPaneRow(`敵軍 ${n}`, false)));
+        const enemyLabel = arenaIsPartyMode(a.mode) ? arenaTeamName('red') : '敵軍';
+        roster.enemy.forEach(n => redBox.appendChild(arenaPaneRow(`${enemyLabel} ${n}`, false)));
         if (roster.enemy.length < 2) redBox.appendChild(arenaPaneRow('AI 自動補位', true));
       }
     }
@@ -24030,9 +24170,9 @@ function mpRenderGuestArenaLobby() {
   if (!MP_GUEST.active || !MP_GUEST.joined) return;
   const a = MP_GUEST.arena || {};
   const veh = (a.veh || 'tank') === 'plane' ? 'plane' : 'tank';
-  const mode = a.mode === 'coop' ? 'coop' : 'pvp';
+  const mode = arenaModeNorm(a.mode);
   const vehName = veh === 'plane' ? '戰機' : '坦克';
-  const modeName = mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2';
+  const modeName = arenaModeName(mode);
   mpSetText('mpLobbyKicker', '競技模式 · 競技房大廳');
   mpSetText('mpLobbyTitle', `已加入 ${MP_GUEST.hostName || '房主'} 的競技房`);
   mpSetText('mpLobbyRole', `你的身分：${MP_ROLE_DESC[MP_GUEST.role] || '隊友'} · ${mpTransportLabel(MP_GUEST.transport)} · ${vehName} · ${modeName} · 第 ${Number(a.round) || 0} 回合`);
@@ -24062,6 +24202,482 @@ function mpRenderGuestArenaLobby() {
   mpSetText('mpLobbyNote', '競技場回合結束時會顯示結算卡，按「回到大廳」回到這裡等待下一回合；戰果只計入房間系列賽，主線存檔不受影響。');
 }
 
+/* ---------------- 派對模式：鋼鐵足球／鬼抓人 ---------------- */
+const ARENA_PARTY_DASH_MUL = 2.25;
+const ARENA_PARTY_TAUNTS = {
+  soccer: ['開踢！', '這球穩了！', '看我的世界波！', '球門在另一邊啦！', '伙房加菜就看這球！', '汽油桶也能踢成這樣！', '團長在場邊看著呢！', '傳球啊，別獨吞！'],
+  tagGhost: ['別跑！', '夜哨抓到你囉！', '下一個換你站哨！', '嘿嘿嘿～', '班長來了還跑！'],
+  tagHuman: ['來抓我呀～', '我跑得比通信兵還快！', '抓不到我～', '等等，我鞋帶掉了！', '看不見我～', '媽媽我想回家～']
+};
+function arenaPartyInit(b) {
+  const mode = b.arena.mode;
+  const w = b.world.w, h = b.world.h;
+  const p = {
+    kind: mode === 'soccer' ? 'soccer' : 'tag',
+    banner: null, resetT: 0, kickoff: 'blue', goalFlash: 0, goalSide: '',
+    lastTouchKey: '', lastTouchTeam: '', lastKickSfxAt: 0,
+    ghostPid: '', ghostGrace: 0, tagCount: 0, lastTagAt: 0
+  };
+  if (p.kind === 'soccer') {
+    p.score = { blue: 0, red: 0 };
+    p.ball = { x: w / 2, y: h / 2, vx: 0, vy: 0, r: b.type === 'tank' ? 17 : 13, rot: 0 };
+  }
+  return p;
+}
+function arenaPartySetBanner(b, text, life, color) {
+  const p = b && b.arena && b.arena.party;
+  if (!p) return;
+  p.banner = { text: String(text || '').slice(0, 40), t: 0, life: Math.max(0.4, Number(life) || 1.8), color: color || '#f0dc9a' };
+}
+function arenaPartyStart(b) {
+  const a = b.arena, p = a.party;
+  if (!p) return;
+  if (p.kind === 'soccer') {
+    p.kickoff = 'blue';
+    arenaPartySetBanner(b, '兩軍停火開踢！把球轟進對手球門', 2.2, '#c3e690');
+  } else {
+    const list = (a.players || []).filter(u => u && u.alive);
+    if (list.length) arenaPartyAssignGhost(b, list[Math.floor(Math.random() * list.length)], null, true);
+    arenaPartySetBanner(b, '熄燈號響，夜哨鬼抓人開始！', 2.2, '#d7b3ff');
+  }
+}
+function arenaPartyField(b) {
+  const w = b.world.w, h = b.world.h, tank = b.type === 'tank';
+  const left = tank ? 44 : 34, right = w - left;
+  const top = tank ? 44 : 40, bottom = h - top;
+  return { w, h, left, right, top, bottom, cx: w / 2, cy: h / 2, goalHalf: tank ? 108 : 66, tank };
+}
+function arenaPartySpeedMul(u) {
+  if (!u) return 1;
+  return u.ghost ? 1.16 : 1;
+}
+function arenaPartyTauntList(b, u) {
+  const a = b.arena;
+  if (a.mode === 'soccer') {
+    const p = a.party;
+    if (p && p.kind === 'soccer' && (p.score[u.team] || 0) + 2 <= (p.score[u.team === 'blue' ? 'red' : 'blue'] || 0)) {
+      return ['手下留情啊！', '我們連上只是來湊數的～', '讓一球啦，回去幫你們挑水！', '球門怎麼那麼大…', '班長救命啊～'];
+    }
+    return ARENA_PARTY_TAUNTS.soccer;
+  }
+  return u.ghost ? ARENA_PARTY_TAUNTS.tagGhost : ARENA_PARTY_TAUNTS.tagHuman;
+}
+function arenaPartyTaunt(b, u) {
+  const a = b && b.arena;
+  if (!u || !u.alive || !a || a.over || !arenaIsPartyMode(a.mode)) return;
+  if ((u.tauntCd || 0) > 0) return;
+  const list = arenaPartyTauntList(b, u);
+  u.taunt = list[(u.tauntIdx || 0) % list.length];
+  u.tauntIdx = ((u.tauntIdx || 0) + 1) % 997;
+  u.tauntT = 1.9; u.tauntCd = 1.05;
+  addBattleEffect(b, 'ring', u.x, u.y, { r: 22, life: 0.28, color: u.ghost ? 'rgba(190,140,255,.75)' : 'rgba(240,220,154,.6)' });
+  battleSfx('taunt');
+}
+function arenaPartyDash(b, u, dx, dy) {
+  const a = b && b.arena;
+  if (!u || !u.alive || !a || a.over || a.mode !== 'tag') return false;
+  if ((u.dashCd || 0) > 0) return false;
+  let ax = Number(dx) || 0, ay = Number(dy) || 0;
+  if (Math.hypot(ax, ay) < 0.25) {
+    if (b.type === 'tank') { ax = Math.cos(u.hull || 0); ay = Math.sin(u.hull || 0); }
+    else { ax = Math.cos(u.angle == null ? 0 : u.angle); ay = Math.sin(u.angle == null ? 0 : u.angle); }
+  }
+  const l = Math.hypot(ax, ay) || 1;
+  ax /= l; ay /= l;
+  const base = (b.type === 'tank' ? ARENA_CFG.tank.boost : ARENA_CFG.plane.boost) * arenaPartySpeedMul(u);
+  u.dashT = 0.28; u.dashCd = u.ghost ? 2.1 : 3.0; u.dashX = ax; u.dashY = ay;
+  u.vx = ax * base * 1.75; u.vy = ay * base * 1.75;
+  addBattleEffect(b, 'ring', u.x, u.y, { r: 28, life: 0.34, color: u.ghost ? 'rgba(190,140,255,.85)' : 'rgba(255,235,170,.8)' });
+  for (let i = 0; i < 5; i++) {
+    addBattleEffect(b, 'smoke', u.x - ax * 12 + (Math.random() - 0.5) * 16, u.y - ay * 12 + (Math.random() - 0.5) * 16, {
+      r: 7 + Math.random() * 6, life: 0.32 + Math.random() * 0.18, color: 'rgba(232,224,206,.3)'
+    });
+  }
+  battleSfx('dash');
+  return true;
+}
+function arenaPartyAssignGhost(b, target, from, silent) {
+  const a = b.arena, p = a.party;
+  if (!p || !target) return;
+  (a.players || []).forEach(u => { if (u) u.ghost = false; });
+  target.ghost = true;
+  target.tagImmune = 1.0;
+  p.ghostPid = target.pid;
+  p.ghostGrace = 0.5;
+  target.dashCd = Math.min(target.dashCd || 0, 0.5);
+  if (from) {
+    from.tagImmune = 1.35;
+    from.ghost = false;
+    from.dashT = Math.min(from.dashT || 0, 0.1);
+  }
+  if (!silent) {
+    arenaPartySetBanner(b, `${target.name || '玩家'} 接到鬼了！鬼在${arenaTeamName(target.team)}`, 1.65, '#d7b3ff');
+  }
+}
+function arenaPartyTagFx(b, from, to) {
+  const x = (from.x + to.x) / 2, y = (from.y + to.y) / 2;
+  for (let i = 0; i < 14; i++) {
+    const ang = Math.random() * Math.PI * 2, sp = 40 + Math.random() * 170;
+    addBattleEffect(b, 'spark', x, y, {
+      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 2 + Math.random() * 3,
+      life: 0.3 + Math.random() * 0.4, color: i % 3 ? '#d7b3ff' : '#9fe6ff'
+    });
+  }
+  addBattleEffect(b, 'ring', to.x, to.y, { r: 34, life: 0.42, color: 'rgba(200,150,255,.9)' });
+  addBattleEffect(b, 'ring', from.x, from.y, { r: 24, life: 0.3, color: 'rgba(159,230,255,.75)' });
+  addBattleEffect(b, 'smoke', x, y, { r: 20, life: 0.5, color: 'rgba(120,90,170,.35)' });
+  b.shake = Math.max(b.shake || 0, 6);
+  battleSfx('tag');
+}
+function arenaPartyMoveBallInNet(b, ball, f, dt) {
+  ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+  const drag = Math.exp(-dt * 2.4);
+  ball.vx *= drag; ball.vy *= drag;
+  ball.rot += (ball.vx * dt) / Math.max(8, ball.r * 1.6);
+  const minX = f.left - 30 + ball.r, maxX = f.right + 30 - ball.r;
+  const minY = f.cy - f.goalHalf + ball.r, maxY = f.cy + f.goalHalf - ball.r;
+  if (ball.x < minX) { ball.x = minX; ball.vx = Math.abs(ball.vx) * 0.35; }
+  if (ball.x > maxX) { ball.x = maxX; ball.vx = -Math.abs(ball.vx) * 0.35; }
+  if (ball.y < minY) { ball.y = minY; ball.vy = Math.abs(ball.vy) * 0.35; }
+  if (ball.y > maxY) { ball.y = maxY; ball.vy = -Math.abs(ball.vy) * 0.35; }
+}
+function arenaPartyResetKickoff(b) {
+  const a = b.arena, p = a.party, f = arenaPartyField(b);
+  if (!p || p.kind !== 'soccer') return;
+  const ball = p.ball;
+  ball.x = f.cx; ball.y = f.cy; ball.vx = 0; ball.vy = 0; ball.rot = 0;
+  p.resetT = 0;
+  const spB = arenaPartySpawns(b.type, 'blue'), spR = arenaPartySpawns(b.type, 'red');
+  (a.players || []).forEach(u => {
+    if (!u) return;
+    const blue = u.team === 'blue';
+    const sp = (blue ? spB : spR)[(u.spawnIdx || 0) % 4];
+    u.x = sp.x; u.y = sp.y; u.vx = 0; u.vy = 0;
+    u.dashT = 0; u.tagImmune = 0.6; u.cooldown = 0.25; u.fireCd = 0.4;
+    if (b.type === 'tank') {
+      const face = blue ? 0 : Math.PI;
+      u.hull = face; u.turret = face; u.aim = face;
+    } else {
+      u.angle = blue ? 0 : Math.PI; u.aim = u.angle; u.bank = 0;
+    }
+  });
+}
+function arenaPartyGoal(b, team) {
+  const a = b.arena, p = a.party, f = arenaPartyField(b);
+  if (!p || a.over) return;
+  const ball = p.ball;
+  p.score[team] = (p.score[team] || 0) + 1;
+  p.goalFlash = 1.5;
+  p.goalSide = team === 'blue' ? 'right' : 'left';
+  p.resetT = 1.8;
+  p.kickoff = team === 'blue' ? 'red' : 'blue';
+  const scorer = (a.players || []).find(u => u && u.key === p.lastTouchKey) || null;
+  let own = false;
+  if (scorer && scorer.team === team) scorer.score = (scorer.score || 0) + 1;
+  else if (scorer) { own = true; scorer.ownGoals = (scorer.ownGoals || 0) + 1; }
+  const teamName = arenaTeamName(team);
+  const line = `${p.score.blue} : ${p.score.red}`;
+  arenaPartySetBanner(b, own ? `烏龍球！${teamName}笑納一分  ${line}` : `${teamName}進球！  ${line}`, 1.75, team === 'blue' ? '#9fd4ff' : '#ffb29c');
+  const gx = team === 'blue' ? f.right : f.left, gy = f.cy;
+  const cols = team === 'blue' ? ['#9fd4ff', '#e2f2ff', '#f0dc9a', '#7fb0e8'] : ['#ffb29c', '#ffd9c8', '#f0dc9a', '#e0705a'];
+  for (let i = 0; i < 30; i++) {
+    const ang = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 230;
+    addBattleEffect(b, 'confetti', gx + (Math.random() - 0.5) * 30, gy + (Math.random() - 0.5) * 140, {
+      vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 60, r: 4 + Math.random() * 4,
+      life: 0.8 + Math.random() * 0.7, rot: Math.random() * 6, color: cols[i % cols.length]
+    });
+  }
+  for (let i = 0; i < 3; i++) addBattleEffect(b, 'ring', gx, gy, { r: 40 + i * 26, life: 0.5 + i * 0.12, color: cols[i % cols.length] });
+  addBattleEffect(b, 'ring', ball.x, ball.y, { r: 30, life: 0.4, color: '#fff4d0' });
+  b.shake = Math.max(b.shake || 0, 9);
+  b.flash = Math.max(b.flash || 0, 0.45);
+  battleSfx('goal');
+  if (own && scorer) addBattleFloat(b, '烏龍球！', gx + (team === 'blue' ? -76 : 76), gy - 130, '#ffb29c');
+}
+function arenaPartyUpdateSoccerHost(b, dt) {
+  const a = b.arena, p = a.party, f = arenaPartyField(b);
+  const ball = p.ball;
+  p.goalFlash = Math.max(0, (p.goalFlash || 0) - dt);
+  if (p.resetT > 0) {
+    p.resetT = Math.max(0, p.resetT - dt);
+    arenaPartyMoveBallInNet(b, ball, f, dt);
+    if (p.resetT <= 0) arenaPartyResetKickoff(b);
+    return;
+  }
+  ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+  const drag = Math.exp(-dt * 0.42);
+  ball.vx *= drag; ball.vy *= drag;
+  if (Math.abs(ball.vx) < 2) ball.vx = 0;
+  if (Math.abs(ball.vy) < 2) ball.vy = 0;
+  ball.rot += (Math.hypot(ball.vx, ball.vy) * dt) / Math.max(8, ball.r * 1.6) * (ball.vx >= 0 ? 1 : -1);
+  if (b.type === 'tank') {
+    for (const o of b.obstacles || []) {
+      const dx = ball.x - o.x, dy = ball.y - o.y, d = Math.hypot(dx, dy) || 1, min = o.r * 0.9 + ball.r;
+      if (d < min) {
+        const nx = dx / d, ny = dy / d;
+        ball.x = o.x + nx * min; ball.y = o.y + ny * min;
+        const vn = ball.vx * nx + ball.vy * ny;
+        if (vn < 0) {
+          ball.vx -= 1.7 * vn * nx; ball.vy -= 1.7 * vn * ny; ball.vx *= 0.92; ball.vy *= 0.92;
+          if (-vn > 130 && a.time - (p.lastBounceAt || 0) > 0.09) { p.lastBounceAt = a.time; battleSfx('bounce'); }
+        }
+      }
+    }
+  }
+  const pr = b.type === 'tank' ? 8 : 6;
+  const posts = [
+    { x: f.left, y: f.cy - f.goalHalf }, { x: f.left, y: f.cy + f.goalHalf },
+    { x: f.right, y: f.cy - f.goalHalf }, { x: f.right, y: f.cy + f.goalHalf }
+  ];
+  for (const post of posts) {
+    const dx = ball.x - post.x, dy = ball.y - post.y, d = Math.hypot(dx, dy) || 1, min = pr + ball.r;
+    if (d < min) {
+      const nx = dx / d, ny = dy / d;
+      ball.x = post.x + nx * min; ball.y = post.y + ny * min;
+      const vn = ball.vx * nx + ball.vy * ny;
+      if (vn < 0) {
+        ball.vx -= 1.65 * vn * nx; ball.vy -= 1.65 * vn * ny;
+        if (-vn > 110 && a.time - (p.lastBounceAt || 0) > 0.09) { p.lastBounceAt = a.time; battleSfx('bounce'); }
+      }
+    }
+  }
+  /* 球與載具的碰撞：每幀以隨機順序處理，避免固定順序（藍先紅後）在雙方同時推球時偏袒紅隊。 */
+  const pushers = (a.players || []).filter(u => u && u.alive);
+  for (let i = pushers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pushers[i]; pushers[i] = pushers[j]; pushers[j] = tmp;
+  }
+  pushers.forEach(u => {
+    const dx = ball.x - u.x, dy = ball.y - u.y, d = Math.hypot(dx, dy) || 1;
+    const min = ball.r + u.r + (b.type === 'tank' ? 5 : 2);
+    if (d >= min) return;
+    const nx = dx / d, ny = dy / d;
+    ball.x = u.x + nx * min; ball.y = u.y + ny * min;
+    const rvx = ball.vx - (u.vx || 0), rvy = ball.vy - (u.vy || 0);
+    const vn = rvx * nx + rvy * ny;
+    if (vn < 0) { ball.vx -= 1.68 * vn * nx; ball.vy -= 1.68 * vn * ny; }
+    ball.vx = (ball.vx + (u.vx || 0) * 0.42) * 0.96;
+    ball.vy = (ball.vy + (u.vy || 0) * 0.42) * 0.96;
+    p.lastTouchKey = u.key; p.lastTouchTeam = u.team;
+    const impact = Math.abs(vn) + Math.hypot(u.vx || 0, u.vy || 0) * 0.5;
+    if (impact > 140) {
+      addBattleEffect(b, 'spark', ball.x, ball.y, { r: 5, life: 0.2, color: '#f4f0dc' });
+      if (a.time - (p.lastKickSfxAt || 0) > 0.11) { p.lastKickSfxAt = a.time; battleSfx('kick'); }
+      if (u.local) b.shake = Math.max(b.shake || 0, 2.2);
+    }
+  });
+  const sp = Math.hypot(ball.vx, ball.vy);
+  if (sp > 940) { ball.vx = ball.vx / sp * 940; ball.vy = ball.vy / sp * 940; }
+  const inMouth = Math.abs(ball.y - f.cy) < f.goalHalf - 4;
+  if (inMouth && ball.x + ball.r < f.left + 2) { arenaPartyGoal(b, 'red'); return; }
+  if (inMouth && ball.x - ball.r > f.right - 2) { arenaPartyGoal(b, 'blue'); return; }
+  /* 場邊留出「擋板」厚度：球最多只會停在離邊線 pad 的位置，讓載具還能繞到球後方把它頂回場內。 */
+  const pad = b.type === 'tank' ? 12 : 10;
+  let bumped = false;
+  if (ball.y - ball.r < f.top + pad) { ball.y = f.top + pad + ball.r; if (ball.vy < -110) bumped = true; ball.vy = Math.abs(ball.vy) * 0.72; }
+  if (ball.y + ball.r > f.bottom - pad) { ball.y = f.bottom - pad - ball.r; if (ball.vy > 110) bumped = true; ball.vy = -Math.abs(ball.vy) * 0.72; }
+  if (!inMouth) {
+    if (ball.x - ball.r < f.left + pad) { ball.x = f.left + pad + ball.r; if (ball.vx < -110) bumped = true; ball.vx = Math.abs(ball.vx) * 0.72; }
+    if (ball.x + ball.r > f.right - pad) { ball.x = f.right - pad - ball.r; if (ball.vx > 110) bumped = true; ball.vx = -Math.abs(ball.vx) * 0.72; }
+  }
+  if (bumped && a.time - (p.lastBounceAt || 0) > 0.09) { p.lastBounceAt = a.time; battleSfx('bounce'); }
+}
+function arenaPartySeparate(b) {
+  const list = (b.arena.players || []).filter(u => u && u.alive);
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const u1 = list[i], u2 = list[j];
+      if (u1.ghost || u2.ghost) continue;
+      const dx = u2.x - u1.x, dy = u2.y - u1.y, d = Math.hypot(dx, dy) || 1;
+      const min = u1.r + u2.r + 2;
+      if (d >= min) continue;
+      const push = (min - d) * 0.5, nx = dx / d, ny = dy / d;
+      const ax = u1.x - nx * push, ay = u1.y - ny * push;
+      const bx = u2.x + nx * push, by = u2.y + ny * push;
+      if (b.type !== 'tank' || !tankBlocked(b, ax, ay, u1.r)) { u1.x = ax; u1.y = ay; }
+      if (b.type !== 'tank' || !tankBlocked(b, bx, by, u2.r)) { u2.x = bx; u2.y = by; }
+    }
+  }
+}
+function arenaUpdatePartyHost(b, dt) {
+  const a = b.arena, p = a.party;
+  if (!p) return;
+  if (p.banner) { p.banner.t += dt; if (p.banner.t >= p.banner.life) p.banner = null; }
+  if (p.kind === 'soccer') {
+    arenaPartyUpdateSoccerHost(b, dt);
+  } else if (p.kind === 'tag') {
+    p.ghostGrace = Math.max(0, (p.ghostGrace || 0) - dt);
+    const ghost = (a.players || []).find(u => u && u.ghost);
+    if (!ghost) {
+      const list = (a.players || []).filter(u => u && u.alive);
+      if (list.length) arenaPartyAssignGhost(b, list[0], null, true);
+    } else if (p.ghostGrace <= 0) {
+      for (const t of a.players || []) {
+        if (!t || t === ghost || t.ghost || t.team === ghost.team) continue;
+        if ((t.tagImmune || 0) > 0) continue;
+        const rr = ghost.r + t.r + (b.type === 'tank' ? 12 : 10);
+        if (Math.hypot(t.x - ghost.x, t.y - ghost.y) < rr) {
+          ghost.score = (ghost.score || 0) + 1;
+          t.tags = (t.tags || 0) + 1;
+          const from = ghost;
+          arenaPartyAssignGhost(b, t, from, false);
+          p.tagCount = (p.tagCount || 0) + 1;
+          p.lastTagAt = a.time;
+          p.ghostGrace = 0.6;
+          arenaPartyTagFx(b, from, t);
+          if (t.local) addBattleFloat(b, '鬼在你身上！快傳出去', t.x, t.y - 38, '#d7b3ff');
+          else if (from.local) addBattleFloat(b, '傳鬼成功 +1', from.x, from.y - 34, '#bfe6ff');
+          break;
+        }
+      }
+    }
+  }
+  arenaPartySeparate(b);
+}
+function arenaPartyTagAim(b, u) {
+  const ghost = (b.arena.players || []).find(o => o && o.ghost);
+  const tgt = u.ghost ? arenaNearestEnemy(b, u) : (ghost && ghost !== u ? ghost : arenaNearestEnemy(b, u));
+  if (!tgt) return u.turret == null ? 0 : u.turret;
+  return Math.atan2(tgt.y - u.y, tgt.x - u.x);
+}
+function arenaPartyAi(b, u, dt) {
+  const a = b.arena, p = a.party;
+  const tank = b.type === 'tank';
+  const cf = tank ? ARENA_CFG.tank : ARENA_CFG.plane;
+  let mx = 0, my = 0, speed = tank ? 130 : 235, wantDash = false, wantFire = false, hasAim = false;
+  if (a.mode === 'soccer' && p && p.kind === 'soccer') {
+    const ball = p.ball, f = arenaPartyField(b);
+    const attackX = u.team === 'blue' ? f.right : f.left;
+    const lean = 0.22;
+    const bvx = ball.vx || 0, bvy = ball.vy || 0;
+    const px = ball.x + bvx * lean, py = ball.y + bvy * lean;
+    const gdx = attackX - ball.x, gdy = f.cy - ball.y, gl = Math.hypot(gdx, gdy) || 1;
+    const dirx = gdx / gl, diry = gdy / gl;
+    const reach = u.r + ball.r + (tank ? 5 : 2);
+    const offX = u.x - ball.x, offY = u.y - ball.y;
+    const distBall = Math.hypot(offX, offY) || 1;
+    /* along > 0：載具在球與對手球門連線的「後方」（球在載具前方、往球門方向），可以直接推球。 */
+    const along = -(offX * dirx + offY * diry);
+    const sideX = -diry, sideY = dirx;
+    const lat = offX * sideX + offY * sideY;
+    /* 足球模式載具可踏出邊線到場邊，目標點以世界邊界為準（與 arenaClampWorld 一致）。 */
+    const mX = tank ? 34 : 16, mY = tank ? 34 : 16;
+    const wx = b.world.w, wy = b.world.h;
+    const bsp = Math.hypot(bvx, bvy);
+    /* 角色分工：隊上有真人時，AI 隊友退後補防（真人負責進攻，AI 幫忙守門）；
+       全 AI 隊伍則兩人照常一起追球，維持開放對攻的節奏。
+       補防者守在自家球門前，球逼近禁區時再上前解圍。 */
+    const hasHuman = (a.players || []).some(o => o && o.alive && o.team === u.team && o.human);
+    const defender = hasHuman;
+    const ownGx = u.team === 'blue' ? f.left : f.right;
+    const dOwnGoal = Math.hypot(ball.x - ownGx, ball.y - f.cy);
+    if (defender && dOwnGoal > (tank ? 430 : 285)) {
+      /* 補防站位：站在自家球門與球之間；球隊進攻時跟著壓上到中場附近。 */
+      const toward = u.team === 'blue' ? 1 : -1;
+      const prog = clamp(toward > 0 ? (ball.x - f.cx) / (f.right - f.cx) : (f.cx - ball.x) / (f.cx - f.left), 0, 1);
+      const homeX = ownGx + toward * (f.right - f.left) * ((tank ? 0.15 : 0.14) + 0.2 * prog);
+      const ratio = clamp((ball.y - f.cy) / (f.h * 0.5), -1, 1);
+      const homeY = clamp(f.cy + ratio * f.h * 0.2, f.top + (tank ? 70 : 54), f.bottom - (tank ? 70 : 54));
+      const dx = homeX - u.x, dy = homeY - u.y, d = Math.hypot(dx, dy) || 1;
+      if (d > 10) { mx = dx / d; my = dy / d; }
+      speed = (tank ? 150 : 262) * (d > 220 ? 1.1 : 1);
+      hasAim = true;
+    } else {
+      let tx, ty;
+      if (along > 0) {
+        /* 已在球後方（含側後方）：朝球的預判位置推進，把球往球門方向撞／射。 */
+        tx = px + dirx * 12; ty = py + diry * 12;
+        wantFire = tank && distBall < 470 && (bsp < 560 || along > reach * 0.8);
+      } else {
+        /* 站在球前方或正側面：先繞到球後方再推進，避免把球頂向自家球門；球貼邊時自動換側。 */
+        const side0 = lat >= 0 ? 1 : -1;
+        let side = side0;
+        const stage = s => {
+          const ox = ball.x - dirx * (reach + 30) + sideX * s * (reach + 26);
+          const oy = ball.y - diry * (reach + 30) + sideY * s * (reach + 26);
+          return [ox, oy, clamp(ox, mX, wx - mX), clamp(oy, mY, wy - mY)];
+        };
+        let st = stage(side);
+        if (Math.hypot(st[2] - st[0], st[3] - st[1]) > 22) st = stage(-side);
+        tx = st[2]; ty = st[3];
+      }
+      tx = clamp(tx, mX, wx - mX);
+      ty = clamp(ty, mY, wy - mY);
+      const dx = tx - u.x, dy = ty - u.y, d = Math.hypot(dx, dy) || 1;
+      if (d > 8) { mx = dx / d; my = dy / d; }
+      speed = (tank ? 152 : 270) * (d > 320 ? 1.14 : 1);
+      if (distBall < reach + 46) speed *= 1.08;
+      hasAim = true;
+      if (wantFire && tank && !tankLineClear(b, u.x, u.y, ball.x, ball.y)) wantFire = false;
+    }
+  } else if (a.mode === 'tag' && p) {
+    const ghost = (a.players || []).find(o => o && o.ghost);
+    const cx = b.world.w / 2, cy = b.world.h / 2;
+    if (u.ghost) {
+      const tgt = arenaNearestEnemy(b, u);
+      if (tgt) {
+        const dx = tgt.x + (tgt.vx || 0) * 0.15 - u.x, dy = tgt.y + (tgt.vy || 0) * 0.15 - u.y;
+        const d = Math.hypot(dx, dy) || 1;
+        mx = dx / d; my = dy / d; hasAim = true;
+        speed = tank ? 146 : 262;
+        if (d < 155 && (u.dashCd || 0) <= 0) wantDash = true;
+        else if (d > 390 && (u.dashCd || 0) <= 0) wantDash = true;
+      }
+    } else if (ghost && ghost.team !== u.team) {
+      const dx = u.x - ghost.x, dy = u.y - ghost.y, d = Math.hypot(dx, dy) || 1;
+      const tangent = ((u.spawnIdx || 0) % 2 ? 1 : -1) * (d > 210 ? 0.62 : 0.28);
+      let fx = dx / d + (-dy / d) * tangent + ((cx - u.x) / (b.world.w / 2)) * 0.45;
+      let fy = dy / d + (dx / d) * tangent + ((cy - u.y) / (b.world.h / 2)) * 0.45;
+      const l = Math.hypot(fx, fy) || 1;
+      mx = fx / l; my = fy / l; hasAim = true;
+      speed = tank ? 140 : 252;
+      if (d < 185 && (u.dashCd || 0) <= 0) wantDash = true;
+    } else {
+      mx = (cx - u.x) / (b.world.w / 2); my = (cy - u.y) / (b.world.h / 2);
+      const l = Math.hypot(mx, my) || 1; mx /= l; my /= l;
+      speed = tank ? 110 : 200;
+    }
+  }
+  if (wantDash) arenaPartyDash(b, u, mx, my);
+  speed *= arenaPartySpeedMul(u);
+  if (u.dashT > 0) {
+    mx = u.dashX || mx; my = u.dashY || my;
+    speed = Math.max(speed, cf.boost * ARENA_PARTY_DASH_MUL * arenaPartySpeedMul(u));
+  }
+  if (tank) {
+    const nx = u.x + mx * speed * dt, ny = u.y + my * speed * dt;
+    const bx = tankBlocked(b, nx, u.y, u.r), by = tankBlocked(b, u.x, ny, u.r);
+    if (!bx) u.x = nx;
+    if (!by) u.y = ny;
+    if (bx || by) {
+      const sgn = u.strafe || 1;
+      const sx = u.x - my * sgn * speed * dt, sy = u.y + mx * sgn * speed * dt;
+      if (!tankBlocked(b, sx, sy, u.r)) { u.x = sx; u.y = sy; }
+      else u.strafe = -sgn;
+    }
+    arenaClampWorld(b, u);
+    u.vx = mx * speed; u.vy = my * speed;
+    if (Math.hypot(u.vx, u.vy) > 6) u.hull = angleLerp(u.hull, Math.atan2(u.vy, u.vx), Math.min(1, dt * 5));
+    const aim = hasAim ? arenaAutoAim(b, u) : Math.atan2(my, mx);
+    u.turret = angleLerp(u.turret, aim, Math.min(1, dt * (a.mode === 'soccer' ? 7 : 4.5)));
+    u.aim = u.turret;
+    if (wantFire && a.mode === 'soccer' && u.cooldown <= 0) {
+      u.turret = arenaAutoAim(b, u) + (Math.random() - 0.5) * 0.07;
+      arenaFireUnit(b, u);
+    }
+  } else {
+    const k = Math.min(1, dt * 3.2);
+    u.vx += (mx * speed - (u.vx || 0)) * k;
+    u.vy += (my * speed - (u.vy || 0)) * k;
+    u.x += u.vx * dt; u.y += u.vy * dt;
+    arenaClampWorld(b, u);
+    u.angle = Math.atan2(u.vy, u.vx);
+    u.bank = 0;
+    u.aim = hasAim ? arenaAutoAim(b, u) : u.angle;
+    if (wantFire && a.mode === 'soccer' && u.fireCd <= 0) arenaFireUnit(b, u);
+  }
+}
+
 function arenaNearestEnemy(b, u) {
   let best = null, bd = Infinity;
   const list = (b.arena && b.arena.players) || [];
@@ -24073,6 +24689,14 @@ function arenaNearestEnemy(b, u) {
   return best;
 }
 function arenaAutoAim(b, u) {
+  const a = b && b.arena;
+  if (a && a.mode === 'soccer' && a.party && a.party.ball) {
+    const ball = a.party.ball;
+    const dx = ball.x - u.x, dy = ball.y - u.y;
+    const lead = Math.min(0.42, Math.hypot(dx, dy) / 620);
+    return Math.atan2(ball.y + (ball.vy || 0) * lead - u.y, ball.x + (ball.vx || 0) * lead - u.x);
+  }
+  if (a && a.mode === 'tag') return arenaPartyTagAim(b, u);
   const t = arenaNearestEnemy(b, u);
   if (!t) return b.type === 'plane' ? (u.team === 'blue' ? -Math.PI / 2 : Math.PI / 2) : (u.turret == null ? -Math.PI / 2 : u.turret);
   if (b.type === 'tank') {
@@ -24092,13 +24716,14 @@ function arenaLocalAim(b, u) {
 function arenaFireUnit(b, u) {
   if (!u || !u.alive || !b.arena || b.arena.over) return;
   const a = b.arena;
+  if (a.mode === 'tag') return;
   const skin = u.skin || 'default';
   const blue = u.team === 'blue';
   const arr = blue ? b.bullets : b.ebullets;
   if (b.type === 'tank') {
     if (u.cooldown > 0) return;
     const cf = ARENA_CFG.tank;
-    u.cooldown = u.human ? (cf.cd / skinFireMul('tank', skin)) : 1.3;
+    u.cooldown = u.human ? (cf.cd / skinFireMul('tank', skin)) : (arenaIsPartyMode(a.mode) ? 0.95 : 1.3);
     const ang = u.turret == null ? -Math.PI / 2 : u.turret;
     const mx = u.x + Math.cos(ang) * 30, my = u.y + Math.sin(ang) * 30;
     const dmg = u.human ? cf.humanDmg * skinDmgMul('tank', skin) : cf.aiDmg;
@@ -24125,14 +24750,21 @@ function arenaFireUnit(b, u) {
     });
     battleSfx('shot');
   } else {
-    u.fireCd = 1.25 + Math.random() * 0.45;
+    u.fireCd = arenaIsPartyMode(a.mode) ? (0.5 + Math.random() * 0.28) : (1.25 + Math.random() * 0.45);
     arr.push({ x: u.x + dx * 16, y: u.y + dy * 16, vx: dx * 330, vy: dy * 330, life: 2.4, r: 4, damage: cf.aiDmg, ownerKey: u.key, team: u.team });
     addBattleEffect(b, 'muzzle', u.x + dx * 16, u.y + dy * 16, { r: 6, life: 0.12, color: '#ffb080', rot: ang });
     battleSfx('enemyShot');
   }
 }
 function arenaLocalFire(b) {
-  arenaFireUnit(b, arenaLocalUnit(b));
+  const u = arenaLocalUnit(b);
+  if (!u) return;
+  if (b.arena && b.arena.mode === 'tag') {
+    const mv = readMoveInput();
+    arenaPartyDash(b, u, mv.dx, mv.dy);
+    return;
+  }
+  arenaFireUnit(b, u);
 }
 function arenaLocalSpecial(b) {
   arenaUnitSpecial(b, arenaLocalUnit(b));
@@ -24140,6 +24772,7 @@ function arenaLocalSpecial(b) {
 function arenaUnitSpecial(b, u) {
   if (!u || !u.alive || !b.arena || b.arena.over) return;
   const a = b.arena;
+  if (arenaIsPartyMode(a.mode)) { arenaPartyTaunt(b, u); return; }
   const skin = u.skin || 'default';
   if (b.type === 'tank') {
     if (u.smokeCd > 0) {
@@ -24186,18 +24819,22 @@ function arenaUnitSpecial(b, u) {
 }
 function arenaRespawnUnit(b, u) {
   const a = b.arena;
+  const party = arenaIsPartyMode(a.mode);
   const sp = arenaSpawnAt(b.type, u.team, a.mode, u.spawnIdx || 0);
   u.x = sp.x; u.y = sp.y; u.vx = 0; u.vy = 0;
   const baseHp = arenaUnitBase(b.type, u.skin);
   u.hp = baseHp; u.maxHp = baseHp;
   u.alive = true; u.respawn = 0; u.inv = 1.4; u.hit = 0;
   u.cooldown = 0; u.fireCd = 0.6; u.smoke = 0;
+  u.dashT = 0; u.dashCd = 0;
   if (b.type === 'plane') {
     u.bombs = Math.max(1, u.maxBombs || skinMaxBombs('plane', u.skin));
-    u.bank = 0; u.angle = u.team === 'red' ? Math.PI * 0.5 : -Math.PI * 0.5;
+    u.bank = 0;
+    u.angle = party ? (u.team === 'red' ? Math.PI : 0) : (u.team === 'red' ? Math.PI * 0.5 : -Math.PI * 0.5);
     u.aim = u.angle;
   } else {
-    const face = u.team === 'red' ? (a.mode === 'coop' ? Math.PI * 0.5 : Math.PI * 0.78) : -Math.PI * 0.22;
+    const face = party ? (u.team === 'red' ? Math.PI : 0)
+      : (u.team === 'red' ? (a.mode === 'coop' ? Math.PI * 0.5 : Math.PI * 0.78) : -Math.PI * 0.22);
     u.hull = face; u.turret = face; u.aim = face;
   }
   addBattleEffect(b, 'spark', sp.x, sp.y, { r: 16, life: 0.3, color: '#bfe0ff' });
@@ -24205,6 +24842,7 @@ function arenaRespawnUnit(b, u) {
 function arenaDamageUnit(b, target, dmg, fromUnit) {
   const a = b.arena;
   if (!a || a.over || !target || !target.alive) return;
+  if (arenaIsPartyMode(a.mode)) return;
   if ((target.inv || 0) > 0) return;
   const from = fromUnit && fromUnit.team !== target.team ? fromUnit : null;
   target.hp -= Math.max(0, Number(dmg) || 0);
@@ -24233,6 +24871,7 @@ function arenaDamageUnit(b, target, dmg, fromUnit) {
 function arenaUpdateBullets(b, dt) {
   const a = b.arena;
   const w = b.world.w, h = b.world.h;
+  const party = arenaIsPartyMode(a.mode);
   const step = (arr, team) => {
     for (let i = arr.length - 1; i >= 0; i--) {
       const s = arr[i];
@@ -24249,6 +24888,34 @@ function arenaUpdateBullets(b, dt) {
           arr.splice(i, 1);
           continue;
         }
+      }
+      /* 派對模式：子彈只推球、不傷人；鬼抓人沒有子彈。 */
+      if (party) {
+        if (a.mode === 'soccer' && a.party && a.party.ball) {
+          const p = a.party, ball = p.ball;
+          const rr = ball.r + (s.r || 3) + 3;
+          const dx = ball.x - s.x, dy = ball.y - s.y;
+          const d = Math.hypot(dx, dy);
+          if (d < rr) {
+            const nx = dx / (d || 1), ny = dy / (d || 1);
+            const sp = Math.hypot(s.vx || 0, s.vy || 0) || 1;
+            const ux = (s.vx || 0) / sp, uy = (s.vy || 0) / sp;
+            const power = b.type === 'tank' ? 300 : 330;
+            ball.vx = ball.vx * 0.84 + ux * power + nx * 45;
+            ball.vy = ball.vy * 0.84 + uy * power + ny * 45;
+            ball.x = s.x + nx * (rr + 0.6);
+            ball.y = s.y + ny * (rr + 0.6);
+            p.lastTouchKey = s.ownerKey || '';
+            p.lastTouchTeam = team;
+            addBattleEffect(b, 'spark', s.x, s.y, { r: 6, life: 0.2, color: team === 'blue' ? '#bfe8ff' : '#ffc8a8' });
+            addBattleEffect(b, 'ring', ball.x, ball.y, { r: 16, life: 0.22, color: team === 'blue' ? 'rgba(160,215,255,.7)' : 'rgba(255,175,140,.7)' });
+            if (a.time - (p.lastKickSfxAt || 0) > 0.09) { p.lastKickSfxAt = a.time; battleSfx('kick'); }
+            arr.splice(i, 1);
+            continue;
+          }
+        }
+        /* 足球：沒撞到球就繼續飛（子彈不傷人，只推球）；鬼抓人沒有子彈。 */
+        continue;
       }
       let hit = null;
       for (const u of a.players) {
@@ -24269,6 +24936,35 @@ function arenaUpdateBullets(b, dt) {
 function arenaCheckRoundEnd(b) {
   const a = b.arena;
   if (!a || a.over) return;
+  if (arenaIsPartyMode(a.mode)) {
+    if (a.mode === 'soccer') {
+      const p = a.party || {};
+      const sc = p.score || { blue: 0, red: 0 };
+      if (!(sc.blue >= a.target || sc.red >= a.target || a.time >= a.duration)) return;
+      a.over = true;
+      b.state = 'over';
+      keys[' '] = false;
+      a.winner = sc.blue > sc.red ? 'blue' : (sc.red > sc.blue ? 'red' : 'draw');
+      a.endDelay = 1.6;
+      b.shake = Math.max(b.shake || 0, 9);
+      arenaPartySetBanner(b, sc.blue === sc.red ? '終場哨響！兩隊握手言和' : '終場哨響！', 1.5, '#f0dc9a');
+      battleSfx('whistle');
+      return;
+    }
+    if (a.time < a.duration) return;
+    a.over = true;
+    b.state = 'over';
+    keys[' '] = false;
+    const p = a.party || {};
+    const ghost = (a.players || []).find(u => u && u.ghost) || (a.players || []).find(u => u && u.pid === p.ghostPid) || null;
+    const gteam = ghost && ghost.team === 'red' ? 'red' : 'blue';
+    a.winner = gteam === 'blue' ? 'red' : 'blue';
+    a.endDelay = 1.6;
+    b.shake = Math.max(b.shake || 0, 8);
+    arenaPartySetBanner(b, `起床號響！鬼在${arenaTeamName(gteam)}，${arenaTeamName(gteam)}落敗！`, 1.6, '#d7b3ff');
+    battleSfx('whistle');
+    return;
+  }
   let ended = false;
   if (a.mode === 'coop') ended = a.kills.blue >= a.target || a.time >= a.duration;
   else ended = a.kills.blue >= a.target || a.kills.red >= a.target || a.time >= a.duration;
@@ -24283,6 +24979,19 @@ function arenaCheckRoundEnd(b) {
 }
 
 function arenaClampWorld(b, u) {
+  const a = b.arena;
+  if (a && a.mode === 'soccer') {
+    /* 足球：載具可以踏出邊線到場邊（像場邊救球），球仍留在場內；這樣球貼邊或被逼到角落時，才能繞到球後方把它頂回來。 */
+    if (b.type === 'tank') { u.x = clamp(u.x, 34, b.world.w - 34); u.y = clamp(u.y, 34, b.world.h - 34); }
+    else { u.x = clamp(u.x, 16, b.world.w - 16); u.y = clamp(u.y, 16, b.world.h - 16); }
+    return;
+  }
+  if (a && arenaIsPartyMode(a.mode)) {
+    const f = arenaPartyField(b);
+    if (b.type === 'tank') { u.x = clamp(u.x, f.left + 24, f.right - 24); u.y = clamp(u.y, f.top + 24, f.bottom - 24); }
+    else { u.x = clamp(u.x, f.left + 20, f.right - 20); u.y = clamp(u.y, f.top + 18, f.bottom - 18); }
+    return;
+  }
   if (b.type === 'tank') { u.x = clamp(u.x, 38, b.world.w - 38); u.y = clamp(u.y, 38, b.world.h - 38); }
   else { u.x = clamp(u.x, 26, 934); u.y = clamp(u.y, 66, 502); }
 }
@@ -24307,66 +25016,97 @@ function arenaTankMove(b, u, dx, dy, speed, dt, kRate) {
   if (Math.hypot(u.vx, u.vy) > 10) u.hull = angleLerp(u.hull, Math.atan2(u.vy, u.vx), Math.min(1, dt * 7));
 }
 function updateArenaLocalUnit(b, u, dt) {
+  const a = b.arena || {};
+  const mode = a.mode || 'pvp';
+  const tagMode = mode === 'tag';
   const mv = readMoveInput();
   let dx = Number(mv.dx) || 0, dy = Number(mv.dy) || 0;
   const len = Math.hypot(dx, dy);
   if (len > 0) { dx /= len; dy /= len; }
   const skin = u.skin || 'default';
+  const dashing = (u.dashT || 0) > 0;
+  if (dashing) { dx = u.dashX || dx; dy = u.dashY || dy; }
+  const dashMul = dashing ? ARENA_PARTY_DASH_MUL : 1;
+  const partyMul = arenaPartySpeedMul(u);
+  const fireHeld = !!(keys[' '] || keys['j']);
   if (b.type === 'tank') {
     const cf = ARENA_CFG.tank;
-    const speed = (keys['shift'] ? cf.boost : cf.speed) * skinSpeedMul('tank', skin);
-    arenaTankMove(b, u, dx, dy, speed, dt, 7);
+    const boosted = dashing || (keys['shift'] && !dashing);
+    const speed = (boosted ? cf.boost : cf.speed) * skinSpeedMul('tank', skin) * partyMul * dashMul;
+    arenaTankMove(b, u, dx, dy, speed, dt, dashing ? 13 : 7);
     const aim = arenaLocalAim(b, u);
     u.turret = angleLerp(u.turret, aim, Math.min(1, dt * 12));
     u.aim = u.turret;
-    if ((keys[' '] || keys['j']) && u.cooldown <= 0) arenaFireUnit(b, u);
+    if (tagMode) {
+      if (fireHeld && !u.fireHeld) arenaPartyDash(b, u, mv.dx, mv.dy);
+      u.fireHeld = fireHeld;
+    } else if (fireHeld && u.cooldown <= 0) arenaFireUnit(b, u);
   } else {
     const cf = ARENA_CFG.plane;
-    const speed = (keys['shift'] ? cf.boost : cf.speed) * skinSpeedMul('plane', skin);
-    const k = Math.min(1, dt * 10);
+    const boosted = dashing || (keys['shift'] && !dashing);
+    const speed = (boosted ? cf.boost : cf.speed) * skinSpeedMul('plane', skin) * partyMul * dashMul;
+    const k = Math.min(1, dt * (dashing ? 16 : 10));
     u.vx += (dx * speed - u.vx) * k;
     u.vy += (dy * speed - u.vy) * k;
     if (Math.abs(u.vx) < 1) u.vx = 0;
     if (Math.abs(u.vy) < 1) u.vy = 0;
-    u.x = clamp(u.x + u.vx * dt, 26, 934);
-    u.y = clamp(u.y + u.vy * dt, 66, 502);
+    u.x += u.vx * dt; u.y += u.vy * dt;
+    arenaClampWorld(b, u);
     u.bank += ((u.vx / 300) * 0.32 - (u.bank || 0)) * Math.min(1, dt * 8);
     u.aim = arenaLocalAim(b, u);
     u.angle = u.aim;
-    if ((keys[' '] || keys['j']) && u.fireCd <= 0) arenaFireUnit(b, u);
+    if (tagMode) {
+      if (fireHeld && !u.fireHeld) arenaPartyDash(b, u, mv.dx, mv.dy);
+      u.fireHeld = fireHeld;
+    } else if (fireHeld && u.fireCd <= 0) arenaFireUnit(b, u);
   }
 }
 function updateArenaRemoteUnit(b, u, dt) {
+  const a = b.arena || {};
+  const mode = a.mode || 'pvp';
+  const tagMode = mode === 'tag';
   const slot = mpHostSlotByGid(u.slotGid);
   if (!slot || slot.removed) {
     u.slotGid = ''; u.human = false; u.ai = true;
     return;
   }
   const inp = slot.input || {};
-  const dx = clamp(Number(inp.mx) || 0, -1, 1), dy = clamp(Number(inp.my) || 0, -1, 1);
+  const inX = clamp(Number(inp.mx) || 0, -1, 1), inY = clamp(Number(inp.my) || 0, -1, 1);
+  const fireNow = !!inp.fire;
   const skin = u.skin || 'default';
+  const dashing = (u.dashT || 0) > 0;
+  if (tagMode) {
+    if (fireNow && !u.fireHeld) arenaPartyDash(b, u, inX, inY);
+    u.fireHeld = fireNow;
+  }
+  const dx = dashing ? (u.dashX || inX) : inX;
+  const dy = dashing ? (u.dashY || inY) : inY;
+  const dashMul = dashing ? ARENA_PARTY_DASH_MUL : 1;
+  const partyMul = arenaPartySpeedMul(u);
   if (b.type === 'tank') {
     const cf = ARENA_CFG.tank;
-    const speed = (inp.boost ? cf.boost : cf.speed) * skinSpeedMul('tank', skin);
-    arenaTankMove(b, u, dx, dy, speed, dt, 8);
+    const boosted = dashing || (inp.boost && !dashing);
+    const speed = (boosted ? cf.boost : cf.speed) * skinSpeedMul('tank', skin) * partyMul * dashMul;
+    arenaTankMove(b, u, dx, dy, speed, dt, dashing ? 13 : 8);
     const aim = inp.aim == null ? arenaAutoAim(b, u) : Number(inp.aim);
     u.turret = angleLerp(u.turret, aim, Math.min(1, dt * 12));
     u.aim = u.turret;
-    if (inp.fire && u.cooldown <= 0) arenaFireUnit(b, u);
+    if (!tagMode && inp.fire && u.cooldown <= 0) arenaFireUnit(b, u);
   } else {
     const cf = ARENA_CFG.plane;
-    const speed = (inp.boost ? cf.boost : cf.speed) * skinSpeedMul('plane', skin);
-    const k = Math.min(1, dt * 10);
+    const boosted = dashing || (inp.boost && !dashing);
+    const speed = (boosted ? cf.boost : cf.speed) * skinSpeedMul('plane', skin) * partyMul * dashMul;
+    const k = Math.min(1, dt * (dashing ? 16 : 10));
     u.vx += (dx * speed - u.vx) * k;
     u.vy += (dy * speed - u.vy) * k;
     if (Math.abs(u.vx) < 1) u.vx = 0;
     if (Math.abs(u.vy) < 1) u.vy = 0;
-    u.x = clamp(u.x + u.vx * dt, 26, 934);
-    u.y = clamp(u.y + u.vy * dt, 66, 502);
+    u.x += u.vx * dt; u.y += u.vy * dt;
+    arenaClampWorld(b, u);
     u.bank += ((u.vx / 300) * 0.32 - (u.bank || 0)) * Math.min(1, dt * 8);
     u.aim = inp.aim == null ? arenaAutoAim(b, u) : Number(inp.aim);
     u.angle = u.aim;
-    if (inp.fire && u.fireCd <= 0) arenaFireUnit(b, u);
+    if (!tagMode && inp.fire && u.fireCd <= 0) arenaFireUnit(b, u);
   }
   const spec = Math.max(0, Math.floor(Number(inp.spec) || 0));
   if (spec > (u.specSeen || 0)) {
@@ -24375,6 +25115,7 @@ function updateArenaRemoteUnit(b, u, dt) {
   }
 }
 function updateArenaAiUnit(b, u, dt) {
+  if (b.arena && arenaIsPartyMode(b.arena.mode)) { arenaPartyAi(b, u, dt); return; }
   const tgt = arenaNearestEnemy(b, u);
   const smoked = !!(tgt && b.arena.smoke[tgt.team] > 0);
   if (b.type === 'tank') {
@@ -24473,7 +25214,8 @@ function updateArenaHost(b, dt) {
     }
     return;
   }
-  a.time += dt;
+  /* 派對足球：進球後的慶祝／回中場期間停錶，讓 120 秒都是真正在踢球的時間。 */
+  if (!(a.party && a.party.resetT > 0)) a.time += dt;
   (a.players || []).forEach(u => {
     if (!u) return;
     u.inv = Math.max(0, (u.inv || 0) - dt);
@@ -24482,6 +25224,12 @@ function updateArenaHost(b, dt) {
     u.fireCd = Math.max(0, (u.fireCd || 0) - dt);
     u.smoke = Math.max(0, (u.smoke || 0) - dt);
     u.smokeCd = Math.max(0, (u.smokeCd || 0) - dt);
+    u.dashT = Math.max(0, (u.dashT || 0) - dt);
+    u.dashCd = Math.max(0, (u.dashCd || 0) - dt);
+    u.tauntT = Math.max(0, (u.tauntT || 0) - dt);
+    u.tauntCd = Math.max(0, (u.tauntCd || 0) - dt);
+    u.tagImmune = Math.max(0, (u.tagImmune || 0) - dt);
+    if (u.ghost) u.ghostTime = (u.ghostTime || 0) + dt;
     if (!u.alive) {
       u.respawn = Math.max(0, (u.respawn || 0) - dt);
       if (u.respawn <= 0) arenaRespawnUnit(b, u);
@@ -24492,6 +25240,7 @@ function updateArenaHost(b, dt) {
     else if (u.ai) updateArenaAiUnit(b, u, dt);
   });
   arenaUpdateBullets(b, dt);
+  if (a.party) arenaUpdatePartyHost(b, dt);
   if (b.type === 'tank') {
     const own = a.local || arenaLocalUnit(b);
     if (own) {
@@ -24503,6 +25252,30 @@ function updateArenaHost(b, dt) {
     }
   }
   arenaCheckRoundEnd(b);
+}
+/* 派對模式結算的趣味獎項：只用本回合統計，增添朋友互虧的樂趣。 */
+function arenaPartyAwards(a) {
+  const p = (a && a.party) || {};
+  const list = ((a && a.players) || []).filter(Boolean);
+  if (!list.length) return [];
+  const out = [];
+  if (a.mode === 'soccer') {
+    const top = list.slice().sort((x, y) => (y.score || 0) - (x.score || 0))[0];
+    if (top && (top.score || 0) > 0) out.push(`金靴獎：${arenaTeamName(top.team)} ${top.name}（${Math.floor(top.score)} 球）`);
+    const own = list.filter(u => (u.ownGoals || 0) > 0).sort((x, y) => (y.ownGoals || 0) - (x.ownGoals || 0))[0];
+    if (own) out.push(`烏龍球獎：${arenaTeamName(own.team)} ${own.name}（${Math.floor(own.ownGoals)} 球）`);
+    const scored = (p.score && (p.score.blue + p.score.red)) || 0;
+    if (!scored) out.push('和平獎：全場 0 進球，兩隊隔著停火線握手言和');
+    else if (!own) out.push('乾淨俐落獎：今天沒有人擺烏龍');
+  } else {
+    const ghostKing = list.slice().sort((x, y) => (y.score || 0) - (x.score || 0))[0];
+    if (ghostKing && (ghostKing.score || 0) > 0) out.push(`夜哨鬼王：${arenaTeamName(ghostKing.team)} ${ghostKing.name}（傳鬼 ${Math.floor(ghostKing.score)} 次）`);
+    const unlucky = list.slice().sort((x, y) => (y.tags || 0) - (x.tags || 0))[0];
+    if (unlucky && (unlucky.tags || 0) > 0) out.push(`接鬼王：${arenaTeamName(unlucky.team)} ${unlucky.name}（接鬼 ${Math.floor(unlucky.tags)} 次）`);
+    const owl = list.slice().sort((x, y) => (y.ghostTime || 0) - (x.ghostTime || 0))[0];
+    if (owl && (owl.ghostTime || 0) >= 1) out.push(`站哨王：${arenaTeamName(owl.team)} ${owl.name}（當鬼 ${Math.round(owl.ghostTime)} 秒）`);
+  }
+  return out;
 }
 function mpArenaHostShowResult(b) {
   const a = b && b.arena;
@@ -24517,7 +25290,8 @@ function mpArenaHostShowResult(b) {
   else if (!draw) ARENA.seriesB = (ARENA.seriesB || 0) + 1;
   a.players.forEach(u => {
     if (!u) return;
-    ARENA.totals[u.key] = (ARENA.totals[u.key] || 0) + (u.kills || 0);
+    const gain = arenaIsPartyMode(mode) ? (u.score || 0) : (u.kills || 0);
+    ARENA.totals[u.key] = (ARENA.totals[u.key] || 0) + gain;
   });
   a.seriesA = ARENA.seriesA || 0;
   a.seriesB = ARENA.seriesB || 0;
@@ -24527,26 +25301,60 @@ function mpArenaHostShowResult(b) {
     MP_HOST.arena.round = ARENA.round;
   }
   const unitWord = veh === 'plane' ? '架' : '輛';
-  const modeName = mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2';
-  let title, scoreLine;
-  if (mode === 'coop') {
+  const modeName = arenaModeName(mode);
+  const party = arenaIsPartyMode(mode);
+  const teamName = t => t === 'blue' ? '藍隊' : '紅隊';
+  const playerTag = u => u.local ? '（你）' : (u.human ? '（玩家）' : '（AI）');
+  let title, scoreLine, rows, reportHead, flavor = '';
+  let ghostTeam = '';
+  if (party) {
+    const p = a.party || {};
+    if (mode === 'soccer') {
+      const sc = p.score || { blue: 0, red: 0 };
+      title = blueWin ? `${arenaTeamName('blue')}勝出！` : (draw ? '平手收場' : `${arenaTeamName('red')}勝出！`);
+      scoreLine = `${arenaTeamName('blue')} ${sc.blue}：${sc.red} ${arenaTeamName('red')}（先 ${a.target} 球）`;
+      rows = a.players.slice().sort((x, y) => (y.score || 0) - (x.score || 0)).map(u => {
+        return `${arenaTeamName(u.team)} ${String(u.name || '玩家')}${playerTag(u)}：進球 ${Math.max(0, Math.floor(u.score || 0))}`;
+      });
+      reportHead = '回合進球';
+      flavor = '戰地小記（虛構）：' + arenaModeLore('soccer');
+    } else {
+      const ghost = (a.players || []).find(u => u && u.ghost) || (a.players || []).find(u => u && u.pid === p.ghostPid) || null;
+      ghostTeam = ghost && ghost.team === 'red' ? 'red' : 'blue';
+      title = blueWin ? `${arenaTeamName('blue')}勝出！` : (draw ? '平手收場' : `${arenaTeamName('red')}勝出！`);
+      scoreLine = `倒數結束時鬼在${arenaTeamName(ghostTeam)}，${arenaTeamName(ghostTeam)}落敗`;
+      rows = a.players.slice().sort((x, y) => (y.score || 0) - (x.score || 0) || (x.ghostTime || 0) - (y.ghostTime || 0)).map(u => {
+        return `${arenaTeamName(u.team)} ${String(u.name || '玩家')}${playerTag(u)}：傳鬼 ${Math.max(0, Math.floor(u.score || 0))} 次 · 接鬼 ${Math.max(0, Math.floor(u.tags || 0))} 次 · 當鬼 ${Math.round(u.ghostTime || 0)} 秒`;
+      });
+      reportHead = '回合戰績';
+      flavor = '戰地小記（虛構）：' + arenaModeLore('tag');
+    }
+  } else if (mode === 'coop') {
     scoreLine = `合作擊毀 ${a.kills.blue}／${a.target}`;
     title = blueWin ? `合作達標：擊毀 ${a.kills.blue} ${unitWord}` : `時間到：合作擊毀 ${a.kills.blue}／${a.target}`;
+    rows = a.players.slice().sort((x, y) => (y.kills || 0) - (x.kills || 0)).map(u => {
+      return `${teamName(u.team)} ${String(u.name || '玩家')}${playerTag(u)}：擊毀 ${Math.max(0, Math.floor(u.kills || 0))}`;
+    });
+    reportHead = '回合擊毀';
   } else {
     scoreLine = `藍隊 ${a.kills.blue}：${a.kills.red} 紅隊（先 ${a.target} 擊毀）`;
     title = blueWin ? '藍隊勝出' : (draw ? '平手收場' : '紅隊勝出');
+    rows = a.players.slice().sort((x, y) => (y.kills || 0) - (x.kills || 0)).map(u => {
+      return `${teamName(u.team)} ${String(u.name || '玩家')}${playerTag(u)}：擊毀 ${Math.max(0, Math.floor(u.kills || 0))}`;
+    });
+    reportHead = '回合擊毀';
   }
-  const teamName = t => t === 'blue' ? '藍隊' : '紅隊';
-  const rows = a.players.slice().sort((x, y) => (y.kills || 0) - (x.kills || 0)).map(u => {
-    const tag = u.local ? '（你）' : (u.human ? '（玩家）' : '（AI）');
-    return `${teamName(u.team)} ${String(u.name || '玩家')}${tag}：擊毀 ${Math.max(0, Math.floor(u.kills || 0))}`;
-  });
+  const awards = party ? arenaPartyAwards(a) : [];
+  const report = `<b>${reportHead}</b><br>${rows.join('<br>')}`
+    + (awards.length ? `<br><br><b>派對獎項</b><br>${awards.join('<br>')}` : '');
   const card = {
     kicker: `戰車／戰機模式 · 第 ${ARENA.round} 回合 · ${modeName}`,
     title,
-    date: (veh === 'plane' ? '戰機' : '坦克') + ' · ' + (mode === 'coop' ? '同隊打 AI 波次' : '紅藍 2v2'),
-    text: `本回合 ${scoreLine}。\n系列賽：藍隊 ${a.seriesA}：${a.seriesB} 紅隊。主線存檔沒有變動。\n按「下一回合」延續系列賽，或按「結束模式」回開場。`,
-    report: `<b>回合擊毀</b><br>${rows.join('<br>')}`
+    date: (veh === 'plane' ? '戰機' : '坦克') + ' · ' + (party ? arenaModeTagline(mode) : (mode === 'coop' ? '同隊打 AI 波次' : '紅藍 2v2')),
+    text: `本回合 ${scoreLine}。\n系列賽：藍隊 ${a.seriesA}：${a.seriesB} 紅隊。主線存檔沒有變動。`
+      + (flavor ? `\n${flavor}` : '')
+      + `\n按「下一回合」延續系列賽，或按「結束模式」回開場。`,
+    report
   };
   if (b.netHost && b.net) {
     const payload = {
@@ -24554,6 +25362,7 @@ function mpArenaHostShowResult(b) {
       card: { kicker: card.kicker, title: card.title, date: card.date, text: card.text, report: card.report },
       winner: a.winner, mode, veh, round: ARENA.round,
       kills: { blue: a.kills.blue, red: a.kills.red },
+      party: party ? { kind: a.party && a.party.kind, score: (a.party && a.party.score) || null, ghostTeam } : null,
       series: { a: a.seriesA, b: a.seriesB }
     };
     b.net.arenaEnd = payload;
@@ -24602,12 +25411,27 @@ function mpBuildArenaSnap(b, slot) {
       r3(plane ? (u.angle == null ? 0 : u.angle) : 0), r3(u.aim == null ? 0 : u.aim),
       r2(u.inv), r2(u.hit), u.alive ? 1 : 0, r1(u.respawn),
       r2(u.cooldown), r2(u.fireCd), r1(u.smoke), r1(u.smokeCd),
-      u.bombs | 0, u.maxBombs | 0, u.kills | 0, u.skin || 'default', u.wave ? 1 : 0
+      u.bombs | 0, u.maxBombs | 0, u.kills | 0, u.skin || 'default', u.wave ? 1 : 0,
+      /* 派對模式附加欄位（30 起）：當鬼、表情、進球／傳鬼數、當鬼時間、接鬼次數 */
+      u.ghost ? 1 : 0, String(u.taunt || '').slice(0, 24), r2(u.tauntT), u.score | 0, r1(u.ghostTime), u.tags | 0
     ]),
     bl: (b.bullets || []).map(s => [r1(s.x), r1(s.y), r2(s.life), r2(s.r || 3), r1(s.vx), r1(s.vy), r1(s.damage || 1), s.ownerKey || '']),
     eb: (b.ebullets || []).map(s => [r1(s.x), r1(s.y), r2(s.life), r2(s.r || 3), r1(s.vx), r1(s.vy), r1(s.damage || 1), s.ownerKey || '']),
     cl: plane ? (b.clouds || []).map(c => [r1(c.x), r1(c.y), r1(c.r), r1(c.speed), r2(c.alpha)]) : null,
-    fo: (b.floats || []).map(f => [f.text, r1(f.x), r1(f.y), r2(f.t || 0), r2(f.life || 1.1), f.color || '#f0dc9a'])
+    fo: (b.floats || []).map(f => [f.text, r1(f.x), r1(f.y), r2(f.t || 0), r2(f.life || 1.1), f.color || '#f0dc9a']),
+    pt: arenaIsPartyMode(a.mode) && a.party ? (() => {
+      const p = a.party;
+      const bn = p.banner ? [p.banner.text, r2(p.banner.t), r2(p.banner.life), p.banner.color] : null;
+      if (p.kind === 'soccer') {
+        return {
+          k: 'soccer',
+          sc: [p.score.blue | 0, p.score.red | 0],
+          ball: p.ball ? [r1(p.ball.x), r1(p.ball.y), r1(p.ball.vx), r1(p.ball.vy), r3(p.ball.rot)] : null,
+          res: r2(p.resetT || 0), gf: r2(p.goalFlash || 0), gs: p.goalSide || '', ko: p.kickoff || 'blue', bn
+        };
+      }
+      return { k: 'tag', gp: p.ghostPid || '', tc: p.tagCount | 0, bn };
+    })() : null
   };
   return snap;
 }
@@ -24641,7 +25465,7 @@ function mpGuestApplyArenaSnap(b, snap, opts) {
     if (!Array.isArray(row) || row.length < 20) return null;
     const pid = String(row[0] || '');
     let u = old.get(pid);
-    if (!u) u = { pid, key: pid, vx: 0, vy: 0, kills: 0, bombs: 0, maxBombs: 0 };
+    if (!u) u = { pid, key: pid, vx: 0, vy: 0, kills: 0, bombs: 0, maxBombs: 0, ghost: false, taunt: '', tauntT: 0, score: 0, ghostTime: 0, tags: 0 };
     u.key = pid;
     u.team = row[1] === 'red' ? 'red' : 'blue';
     u.human = !!row[2];
@@ -24665,6 +25489,14 @@ function mpGuestApplyArenaSnap(b, snap, opts) {
     u.skin = normalizeSkinChoice(b.type, row[28]);
     u.ai = !u.human;
     u.wave = row[29] === 1 || row[29] === true;
+    if (row.length > 30) {
+      u.ghost = row[30] === 1 || row[30] === true;
+      u.taunt = String(row[31] == null ? '' : row[31]).slice(0, 24);
+      u.tauntT = Math.max(0, Number(row[32]) || 0);
+      u.score = Math.max(0, Math.floor(Number(row[33]) || 0));
+      u.ghostTime = Math.max(0, Number(row[34]) || 0);
+      u.tags = Math.max(0, Math.floor(Number(row[35]) || 0));
+    }
     return u;
   }).filter(Boolean);
   a.players = list;
@@ -24676,6 +25508,35 @@ function mpGuestApplyArenaSnap(b, snap, opts) {
   }
   a.blue = list.filter(u => u.team === 'blue').length;
   a.red = list.filter(u => u.team === 'red').length;
+  if (snap.pt && typeof snap.pt === 'object') {
+    const pt = snap.pt;
+    const p = a.party || (a.party = arenaPartyInit(b));
+    if (pt.bn && Array.isArray(pt.bn)) {
+      p.banner = {
+        text: String(pt.bn[0] == null ? '' : pt.bn[0]).slice(0, 40),
+        t: Math.max(0, Number(pt.bn[1]) || 0),
+        life: Math.max(0.4, Number(pt.bn[2]) || 1.8),
+        color: typeof pt.bn[3] === 'string' ? pt.bn[3].slice(0, 24) : '#f0dc9a'
+      };
+    } else p.banner = null;
+    if (pt.k === 'soccer' && p.ball) {
+      if (Array.isArray(pt.sc)) p.score = { blue: Math.max(0, pt.sc[0] | 0), red: Math.max(0, pt.sc[1] | 0) };
+      if (Array.isArray(pt.ball) && pt.ball.length >= 5) {
+        const bl = p.ball;
+        const bx = Number(pt.ball[0]) || 0, by = Number(pt.ball[1]) || 0;
+        if (!bl._init || Math.hypot((bl.x || 0) - bx, (bl.y || 0) - by) > 180) { bl.x = bx; bl.y = by; bl._init = true; }
+        bl._tx = bx; bl._ty = by;
+        bl.vx = Number(pt.ball[2]) || 0; bl.vy = Number(pt.ball[3]) || 0; bl.rot = Number(pt.ball[4]) || 0;
+      }
+      p.resetT = Math.max(0, Number(pt.res) || 0);
+      p.goalFlash = Math.max(0, Number(pt.gf) || 0);
+      p.goalSide = String(pt.gs || '').slice(0, 8);
+      p.kickoff = pt.ko === 'red' ? 'red' : 'blue';
+    } else if (pt.k === 'tag') {
+      p.ghostPid = String(pt.gp || '').slice(0, 32);
+      p.tagCount = Math.max(0, Math.floor(Number(pt.tc) || 0));
+    }
+  }
   if (Array.isArray(snap.bl)) mpGuestSyncBullets(b, 'bullets', snap.bl, b.type);
   if (Array.isArray(snap.eb)) mpGuestSyncBullets(b, 'ebullets', snap.eb, b.type);
   if (b.type === 'plane' && Array.isArray(snap.cl)) mpGuestSyncClouds(b, snap.cl);
@@ -24707,9 +25568,9 @@ function mpGuestEnterArena(init) {
     MP_GUEST.prevBattleSelect = S.battleSelect || null;
   }
   const type = init.veh === 'plane' ? 'plane' : 'tank';
-  const mode = init.mode === 'coop' ? 'coop' : 'pvp';
-  const target = Math.max(1, Number(init.target) || (mode === 'coop' ? 30 : 10));
-  const duration = Math.max(5, Number(init.duration) || (mode === 'coop' ? 75 : 90));
+  const mode = arenaModeNorm(init.mode);
+  const target = Math.max(1, Number(init.target) || (mode === 'coop' ? 30 : mode === 'soccer' ? 5 : 10));
+  const duration = Math.max(5, Number(init.duration) || (mode === 'coop' ? 75 : mode === 'soccer' ? 120 : mode === 'tag' ? 75 : 90));
   const b = {
     isArena: true, type, city: arenaCity(type), enemySide: '',
     speed: 1, t: 0, state: 'fight', endTimer: 0, resultShown: false,
@@ -24730,9 +25591,10 @@ function mpGuestEnterArena(init) {
       kills: { blue: 0, red: 0 }, seriesA: Number(init.seriesA) || 0, seriesB: Number(init.seriesB) || 0,
       round: Number(init.round) || 0, time: 0, target, duration,
       over: false, winner: '', resultShown: false, endDelay: 0,
-      smoke: { blue: 0, red: 0 }, result: null
+      smoke: { blue: 0, red: 0 }, result: null, party: null
     }
   };
+  if (arenaIsPartyMode(mode)) b.arena.party = arenaPartyInit(b);
   if (type === 'plane') {
     b.terrainTheme = planeTerrainTheme(b);
     if (Array.isArray(init.snap && init.snap.cl)) {
@@ -24776,7 +25638,7 @@ function mpGuestEnterArena(init) {
   touchUiSig = '';
   updateHud();
   updateTouchUI();
-  const modeName = mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2';
+  const modeName = arenaModeName(mode);
   addToast(`競技場 · 第 ${b.arena.round || 1} 回合 · ${type === 'plane' ? '戰機' : '坦克'} · ${modeName}`, 'good');
 }
 function mpGuestArenaShowResult(data) {
@@ -24858,6 +25720,16 @@ function updateArenaGuestBattle(b, dt) {
   if (b.type === 'plane') arenaUpdateSky(b, dt);
   const k = Math.min(1, dt * 16);
   (a.players || []).forEach(u => { if (u) mpGuestLerpUnit(u, k, dt); });
+  if (a.party) {
+    const p = a.party;
+    if (p.banner) p.banner.t += dt;
+    p.goalFlash = Math.max(0, (p.goalFlash || 0) - dt);
+    if (p.ball && p.ball._tx != null) {
+      const bl = p.ball, bk = Math.min(1, dt * 14);
+      bl.x += (bl._tx - bl.x) * bk;
+      bl.y += (bl._ty - bl.y) * bk;
+    }
+  }
   const step = arr => {
     if (!Array.isArray(arr)) return;
     for (let i = arr.length - 1; i >= 0; i--) {
@@ -24885,10 +25757,509 @@ function updateArenaGuestBattle(b, dt) {
   if (!b.netEnded && !a.over) mpGuestSendInput(b, false);
 }
 
+/* ---------------- 派對模式：場地、球、鬼火、表情泡泡與 HUD ---------------- */
+function arenaRoundRectPath(c, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + rr, y);
+  c.arcTo(x + w, y, x + w, y + h, rr);
+  c.arcTo(x + w, y + h, x, y + h, rr);
+  c.arcTo(x, y + h, x, y, rr);
+  c.arcTo(x, y, x + w, y, rr);
+  c.closePath();
+}
+function arenaPartyLamps(b) {
+  const f = arenaPartyField(b);
+  const tank = f.tank;
+  const ix = tank ? 62 : 34, iy = tank ? 62 : 30;
+  const l = f.left + ix, r = f.right - ix, t = f.top + iy, bt = f.bottom - iy;
+  return [
+    { x: l, y: t }, { x: f.cx, y: f.top + (tank ? 34 : 18) }, { x: r, y: t },
+    { x: l, y: bt }, { x: f.cx, y: f.bottom - (tank ? 34 : 18) }, { x: r, y: bt }
+  ];
+}
+/* 球場粉筆線（前線足球）或夜哨營地標線（夜哨鬼抓人），世界座標。 */
+function drawArenaPartyField(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || !arenaIsPartyMode(a.mode) || !p) return;
+  const f = arenaPartyField(b), tank = f.tank;
+  const l = f.left + 5, r = f.right - 5, t = f.top + 5, bt = f.bottom - 5;
+  ctx.save();
+  if (a.mode === 'soccer') {
+    const alpha = tank ? 0.5 : 0.32, lw = tank ? 3.2 : 2;
+    ctx.fillStyle = tank ? 'rgba(128,150,88,.16)' : 'rgba(228,238,214,.08)';
+    ctx.fillRect(l, t, r - l, bt - t);
+    if (tank) {
+      ctx.fillStyle = 'rgba(172,196,120,.075)';
+      const bw = (r - l) / 10;
+      for (let i = 0; i < 10; i += 2) ctx.fillRect(l + i * bw, t, bw, bt - t);
+    }
+    ctx.strokeStyle = `rgba(244,235,208,${alpha})`;
+    ctx.lineWidth = lw; ctx.lineJoin = 'round';
+    ctx.strokeRect(l, t, r - l, bt - t);
+    ctx.beginPath(); ctx.moveTo(f.cx, t); ctx.lineTo(f.cx, bt); ctx.stroke();
+    const cr = tank ? 132 : 84;
+    ctx.beginPath(); ctx.arc(f.cx, f.cy, cr, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = `rgba(244,235,208,${alpha})`;
+    ctx.beginPath(); ctx.arc(f.cx, f.cy, tank ? 7 : 5, 0, Math.PI * 2); ctx.fill();
+    const boxW = tank ? 170 : 104, boxH = f.goalHalf * 2 + (tank ? 130 : 86);
+    ctx.strokeRect(l, f.cy - boxH / 2, boxW, boxH);
+    ctx.strokeRect(r - boxW, f.cy - boxH / 2, boxW, boxH);
+    const smW = tank ? 76 : 46, smH = f.goalHalf * 2 + (tank ? 44 : 28);
+    ctx.strokeRect(l, f.cy - smH / 2, smW, smH);
+    ctx.strokeRect(r - smW, f.cy - smH / 2, smW, smH);
+    const penX = tank ? 44 : 26, penR = tank ? 5 : 3.5;
+    ctx.beginPath(); ctx.arc(l + boxW - penX, f.cy, penR, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(r - boxW + penX, f.cy, penR, 0, Math.PI * 2); ctx.fill();
+    const arcR = tank ? 26 : 16;
+    [[l, t, 0], [r, t, 1], [r, bt, 2], [l, bt, 3]].forEach(([x, y, q]) => {
+      ctx.beginPath(); ctx.arc(x, y, arcR, q * Math.PI / 2, q * Math.PI / 2 + Math.PI / 2); ctx.stroke();
+    });
+    ctx.globalAlpha = tank ? 0.5 : 0.38;
+    ctx.fillStyle = '#f4ebd0';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `bold ${tank ? 22 : 13}px "Noto Serif TC", "Noto Sans TC", serif`;
+    const fy = f.cy - cr - (tank ? 22 : 14);
+    ctx.fillText(T(b.type === 'plane' ? '空 投 球 場' : '停 火 球 場'), f.cx, fy);
+    ctx.font = `bold ${tank ? 11 : 8}px "Noto Sans TC", sans-serif`;
+    ctx.fillText(T('1946 · 前線休戰午後'), f.cx, fy + (tank ? 19 : 12));
+  } else {
+    ctx.fillStyle = tank ? 'rgba(18,22,44,.18)' : 'rgba(18,22,44,.12)';
+    ctx.fillRect(l, t, r - l, bt - t);
+    ctx.strokeStyle = 'rgba(240,220,170,.28)';
+    ctx.lineWidth = tank ? 2 : 1.2;
+    ctx.setLineDash(tank ? [12, 12] : [7, 9]);
+    ctx.strokeRect(f.left + 26, f.top + 26, f.right - f.left - 52, f.bottom - f.top - 52);
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(240,220,170,.16)';
+    ctx.beginPath(); ctx.moveTo(f.cx, f.top + 26); ctx.lineTo(f.cx, f.bottom - 26); ctx.stroke();
+    ctx.beginPath(); ctx.arc(f.cx, f.cy, tank ? 96 : 60, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 0.4;
+    ctx.fillStyle = '#f0dc9a';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `bold ${tank ? 20 : 12}px "Noto Serif TC", "Noto Sans TC", serif`;
+    ctx.fillText(T(b.type === 'plane' ? '夜 航 哨 域' : '夜 哨 營 區'), f.cx, f.cy - (tank ? 112 : 72));
+    ctx.font = `bold ${tank ? 11 : 8}px "Noto Sans TC", sans-serif`;
+    ctx.fillText(T('熄燈號後 · 鬼抓人'), f.cx, f.cy - (tank ? 93 : 60));
+  }
+  ctx.restore();
+}
+/* 世界座標小道具：足球角落旗、夜哨燈籠柱。 */
+function drawArenaPartyWorldProps(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || !arenaIsPartyMode(a.mode) || !p) return;
+  const f = arenaPartyField(b), tank = f.tank;
+  if (a.mode === 'soccer') {
+    const inset = tank ? 20 : 12;
+    const ph = tank ? 26 : 15, fw = tank ? 18 : 10;
+    const wave = Math.sin((b.t || 0) * 5.5) * (tank ? 3 : 2);
+    const corners = [
+      [f.left + inset, f.top + inset, '#8fc8ff'], [f.left + inset, f.bottom - inset, '#8fc8ff'],
+      [f.right - inset, f.top + inset, '#ff9a82'], [f.right - inset, f.bottom - inset, '#ff9a82']
+    ];
+    ctx.save();
+    corners.forEach(([x, y, c]) => {
+      ctx.strokeStyle = '#e8dcc0'; ctx.lineWidth = tank ? 2 : 1.3;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - ph); ctx.stroke();
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.moveTo(x, y - ph);
+      ctx.lineTo(x + fw, y - ph + fw * 0.32 + wave);
+      ctx.lineTo(x, y - ph + fw * 0.66);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.restore();
+    return;
+  }
+  ctx.save();
+  const lamps = arenaPartyLamps(b);
+  const sway = Math.sin((b.t || 0) * 2.2) * 1.6;
+  lamps.forEach((l, i) => {
+    const bob = b.type === 'plane' ? Math.sin((b.t || 0) * 1.7 + i * 1.3) * 4 : 0;
+    const y = l.y + bob;
+    const ly = tank ? y - 24 : y;
+    if (tank) {
+      ctx.strokeStyle = '#6f5a3c'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(l.x, l.y + 6); ctx.lineTo(l.x, y - 20); ctx.stroke();
+      ctx.fillStyle = '#8a7350';
+      ctx.beginPath(); ctx.ellipse(l.x, l.y + 8, 11, 5, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    const lg = ctx.createRadialGradient(l.x, ly, 1, l.x, ly, 18);
+    lg.addColorStop(0, 'rgba(255,230,160,.95)'); lg.addColorStop(0.5, 'rgba(255,170,80,.5)'); lg.addColorStop(1, 'rgba(255,150,60,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x, ly, 18, 0, Math.PI * 2); ctx.fill();
+    const lx = l.x - 5 + sway * 0.4;
+    ctx.fillStyle = '#ffd88a'; ctx.strokeStyle = '#7a4a24'; ctx.lineWidth = 1.2;
+    arenaRoundRectPath(ctx, lx, ly - 7, 10, 14, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(122,74,36,.85)'; ctx.fillRect(lx, ly - 1, 10, 1.6);
+  });
+  ctx.restore();
+}
+/* 球門：坦克場用沙包堆＋木樁，戰機場用發光浮標；左右對稱。 */
+function drawArenaPartyGoals(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || a.mode !== 'soccer' || !p) return;
+  const f = arenaPartyField(b), tank = f.tank;
+  const gh = f.goalHalf, depth = tank ? 34 : 22;
+  const sides = [{ x: f.left, team: 'blue', dir: -1 }, { x: f.right, team: 'red', dir: 1 }];
+  ctx.save();
+  sides.forEach(s => {
+    const col = s.team === 'blue' ? '#8fc8ff' : '#ff9a82';
+    const gx = s.dir < 0 ? s.x - depth : s.x;
+    const gy = f.cy - gh;
+    ctx.fillStyle = 'rgba(235,226,198,.12)';
+    ctx.fillRect(gx, gy, depth, gh * 2);
+    ctx.strokeStyle = 'rgba(235,226,198,.34)';
+    ctx.lineWidth = tank ? 1.2 : 0.9;
+    ctx.beginPath();
+    for (let i = 1; i < 6; i++) { const yy = gy + (gh * 2) * i / 6; ctx.moveTo(gx, yy); ctx.lineTo(gx + depth, yy); }
+    for (let i = 1; i < 3; i++) { const xx = gx + depth * i / 3; ctx.moveTo(xx, gy); ctx.lineTo(xx, gy + gh * 2); }
+    ctx.stroke();
+    const drawPost = (px, py) => {
+      if (tank) {
+        for (let i = 0; i < 3; i++) {
+          const ox = (i - 1) * 7;
+          ctx.fillStyle = i % 2 ? '#d9c69a' : '#c9b184';
+          ctx.strokeStyle = 'rgba(70,52,32,.55)'; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.ellipse(px + ox, py + (i === 1 ? -3 : 3), 6.5, 4.6, (i - 1) * 0.22, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = col; ctx.fillRect(px - 2.5, py - 19, 5, 14);
+      } else {
+        ctx.strokeStyle = 'rgba(240,246,255,.28)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, py - 6); ctx.lineTo(px, py - 28); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py - 30, 4.2, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    drawPost(s.x, f.cy - gh);
+    drawPost(s.x, f.cy + gh);
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.5; ctx.lineWidth = tank ? 4 : 3;
+    ctx.beginPath(); ctx.moveTo(s.x, f.cy - gh + 6); ctx.lineTo(s.x, f.cy + gh - 6); ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+  ctx.restore();
+}
+/* 布球／汽油桶足球：旋轉、拖尾、光暈。 */
+function drawArenaPartyBall(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || a.mode !== 'soccer' || !p || !p.ball) return;
+  const ball = p.ball, tank = b.type === 'tank';
+  const sp = Math.hypot(ball.vx || 0, ball.vy || 0);
+  ctx.save();
+  if (Math.abs(ball.rot || 0) < 1e-6) ball.rot = 0.001;
+  ctx.fillStyle = 'rgba(0,0,0,.25)';
+  ctx.beginPath(); ctx.ellipse(ball.x + (tank ? 4 : 3), ball.y + (tank ? 6 : 5), ball.r * 1.05, ball.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+  if (sp > 180) {
+    const n = Math.min(6, Math.round(sp / 170));
+    ctx.fillStyle = '#ffe6a8';
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + 1);
+      ctx.globalAlpha = 0.28 * (1 - t);
+      ctx.beginPath(); ctx.arc(ball.x - (ball.vx || 0) * 0.026 * i, ball.y - (ball.vy || 0) * 0.026 * i, ball.r * (1 - t * 0.45), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  const glow = ctx.createRadialGradient(ball.x, ball.y, ball.r * 0.4, ball.x, ball.y, ball.r * 2.4);
+  glow.addColorStop(0, 'rgba(255,224,150,.32)'); glow.addColorStop(1, 'rgba(255,224,150,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r * 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.translate(ball.x, ball.y);
+  ctx.rotate(ball.rot || 0);
+  const r = ball.r;
+  const bg = ctx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.15, 0, 0, r * 1.15);
+  bg.addColorStop(0, '#fbf2d8'); bg.addColorStop(0.65, '#e6d3a4'); bg.addColorStop(1, '#b79a66');
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#6f4f2c'; ctx.lineWidth = Math.max(1.6, r * 0.12); ctx.stroke();
+  ctx.fillStyle = '#5e4024';
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a1 = -Math.PI / 2 + i * Math.PI * 2 / 5;
+    const px = Math.cos(a1) * r * 0.36, py = Math.sin(a1) * r * 0.36;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(94,64,36,.72)'; ctx.lineWidth = Math.max(1, r * 0.075);
+  for (let i = 0; i < 5; i++) {
+    const a1 = -Math.PI / 2 + i * Math.PI * 2 / 5;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a1) * r * 0.36, Math.sin(a1) * r * 0.36); ctx.lineTo(Math.cos(a1) * r * 0.92, Math.sin(a1) * r * 0.92); ctx.stroke();
+    const a2 = a1 + Math.PI / 5;
+    ctx.beginPath(); ctx.arc(Math.cos(a2) * r * 0.74, Math.sin(a2) * r * 0.74, r * 0.2, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.42, r * 0.26, r * 0.16, -0.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function drawArenaPartyGhostAura(b, u) {
+  if (!u || !u.ghost) return;
+  const t = b.t || 0, r = u.r + 17 + Math.sin(t * 4 + (u.spawnIdx || 0)) * 3;
+  ctx.save();
+  const g = ctx.createRadialGradient(u.x, u.y, u.r * 0.5, u.x, u.y, r * 1.5);
+  g.addColorStop(0, 'rgba(190,140,255,.42)'); g.addColorStop(0.6, 'rgba(140,90,220,.2)'); g.addColorStop(1, 'rgba(140,90,220,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(u.x, u.y, r * 1.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(214,178,255,.78)'; ctx.lineWidth = 2.2;
+  ctx.setLineDash([7, 6]); ctx.lineDashOffset = -t * 28;
+  ctx.beginPath(); ctx.arc(u.x, u.y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+function drawArenaTauntBubble(u, soccer) {
+  const txt = T(String(u.taunt || ''));
+  if (!txt) return;
+  ctx.save();
+  ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+  const tw = ctx.measureText(txt).width;
+  const w = Math.max(46, tw + 20), h = 22;
+  const pop = u.tauntT > 1.7 ? Math.min(1.12, 1 + (1.9 - u.tauntT) * 1.3) : 1;
+  const alpha = clamp(u.tauntT / 0.35, 0, 1);
+  ctx.globalAlpha = alpha;
+  ctx.translate(u.x, u.y - u.r - (u.ghost ? 52 : 38));
+  ctx.scale(pop, pop);
+  const border = soccer ? '#f0dc9a' : '#d7b3ff';
+  const fill = 'rgba(22,16,32,.9)';
+  ctx.fillStyle = fill; ctx.strokeStyle = border; ctx.lineWidth = 1.4;
+  arenaRoundRectPath(ctx, -w / 2, -h, w, h, 9); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-5, -0.8); ctx.lineTo(0, 6); ctx.lineTo(5, -0.8); ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.strokeStyle = border; ctx.stroke();
+  ctx.fillStyle = fill; ctx.fillRect(-4.2, -2.4, 8.4, 2.6);
+  ctx.fillStyle = soccer ? '#f7edd0' : '#f3e6ff';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, 0, -h / 2 + 0.5);
+  ctx.restore();
+}
+/* 螢幕座標疊加：鬼火標記、傳鬼保護圈、表情泡泡（不受夜色濾鏡壓暗）。 */
+function drawArenaPartyOverhead(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || !arenaIsPartyMode(a.mode) || !p) return;
+  const tank = b.type === 'tank';
+  const soccer = a.mode === 'soccer';
+  const sh = battleShake(b);
+  const camX = tank ? Math.round((b.cam.x || 0) + sh.x) : 0;
+  const camY = tank ? Math.round((b.cam.y || 0) + sh.y) : 0;
+  ctx.save();
+  if (tank) ctx.translate(-camX, -camY);
+  (a.players || []).forEach(u => {
+    if (!u || !u.alive) return;
+    if (u.ghost) {
+      const t = b.t || 0;
+      const yy = u.y - u.r - (tank ? 30 : 22) + Math.sin(t * 5 + (u.spawnIdx || 0)) * 3;
+      ctx.save();
+      ctx.translate(u.x, yy);
+      const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, 13);
+      fg.addColorStop(0, 'rgba(235,210,255,.95)'); fg.addColorStop(0.5, 'rgba(170,110,255,.55)'); fg.addColorStop(1, 'rgba(120,70,220,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f6ecff'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(T('鬼'), 0, 0.5);
+      ctx.restore();
+    } else if (!soccer && (u.tagImmune || 0) > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(159,230,255,.75)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 5]); ctx.lineDashOffset = -(b.t || 0) * 30;
+      ctx.beginPath(); ctx.arc(u.x, u.y, u.r + 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    if (u.taunt && (u.tauntT || 0) > 0) drawArenaTauntBubble(u, soccer);
+  });
+  ctx.restore();
+}
+/* 螢幕座標：夜哨夜色＋燈籠暖光、進球閃光、派對橫幅。 */
+function drawArenaPartyScreen(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || !arenaIsPartyMode(a.mode) || !p) return;
+  const tank = b.type === 'tank';
+  if (a.mode === 'tag') {
+    ctx.save();
+    ctx.fillStyle = tank ? 'rgba(9,13,32,.42)' : 'rgba(9,13,32,.32)';
+    ctx.fillRect(0, 0, 960, 540);
+    const camX = tank ? (b.cam.x || 0) : 0, camY = tank ? (b.cam.y || 0) : 0;
+    const lamps = arenaPartyLamps(b);
+    ctx.globalCompositeOperation = 'lighter';
+    lamps.forEach((l, i) => {
+      const sx = l.x - camX, sy = l.y - camY;
+      const rad = (tank ? 250 : 110) * (1 + Math.sin((b.t || 0) * 2.4 + i * 1.7) * 0.035);
+      const g = ctx.createRadialGradient(sx, sy, 4, sx, sy, rad);
+      g.addColorStop(0, 'rgba(255,190,105,.32)'); g.addColorStop(0.45, 'rgba(255,160,80,.11)'); g.addColorStop(1, 'rgba(255,140,60,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+  if (a.mode === 'soccer' && p.goalFlash > 0) {
+    const g = clamp(p.goalFlash / 0.95, 0, 1);
+    const right = p.goalSide === 'right';
+    const gx = right ? 960 + 140 : -140;
+    const grad = ctx.createRadialGradient(gx, 270, 40, gx, 270, 640);
+    const c = right ? '143,200,255' : '255,154,130';
+    grad.addColorStop(0, `rgba(${c},${0.44 * g})`); grad.addColorStop(1, `rgba(${c},0)`);
+    ctx.save();
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 960, 540);
+    ctx.restore();
+  }
+  if (p.banner) {
+    const bn = p.banner;
+    const t = bn.t || 0, p2 = clamp(t / bn.life, 0, 1);
+    const pop = t < 0.16 ? 0.82 + 0.18 * (t / 0.16) : 1;
+    const fade = p2 > 0.78 ? clamp(1 - (p2 - 0.78) / 0.22, 0, 1) : 1;
+    const txt = T(String(bn.text || ''));
+    ctx.save();
+    ctx.translate(480, 126);
+    ctx.scale(pop, pop);
+    ctx.globalAlpha = fade;
+    ctx.font = 'bold 24px "Noto Serif TC", "Noto Sans TC", serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = Math.min(880, ctx.measureText(txt).width);
+    ctx.fillStyle = 'rgba(10,8,14,.68)';
+    arenaRoundRectPath(ctx, -tw / 2 - 24, -24, tw + 48, 48, 12); ctx.fill();
+    ctx.globalAlpha = fade * 0.7;
+    ctx.strokeStyle = bn.color || '#f0dc9a'; ctx.lineWidth = 1.6;
+    arenaRoundRectPath(ctx, -tw / 2 - 24, -24, tw + 48, 48, 12); ctx.stroke();
+    ctx.globalAlpha = fade;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeText(txt, 0, 1);
+    ctx.fillStyle = bn.color || '#f7edd0'; ctx.fillText(txt, 0, 1);
+    ctx.restore();
+  }
+}
+function drawArenaPartyHud(b) {
+  const a = b.arena, p = a && a.party;
+  if (!a || !p) return;
+  const soccer = a.mode === 'soccer';
+  const vehName = b.type === 'plane' ? '戰機' : '坦克';
+  const modeName = arenaModeName(a.mode);
+  const ghost = soccer ? null : ((a.players || []).find(u => u && u.ghost) || (a.players || []).find(u => u && u.pid === p.ghostPid) || null);
+  const ghostTeam = ghost ? ghost.team : 'blue';
+  ctx.save();
+  const g = ctx.createLinearGradient(0, 0, 0, 130);
+  g.addColorStop(0, 'rgba(4,8,12,.84)'); g.addColorStop(1, 'rgba(4,8,12,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 130);
+
+  const cx = 480, top = 10, w = 384, h = 52;
+  ctx.fillStyle = 'rgba(5,9,13,.68)';
+  arenaRoundRectPath(ctx, cx - w / 2, top, w, h, 10); ctx.fill();
+  ctx.strokeStyle = soccer ? 'rgba(195,230,144,.45)' : 'rgba(215,179,255,.45)';
+  ctx.lineWidth = 1.2; ctx.stroke();
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+  ctx.textAlign = 'left'; ctx.fillStyle = '#9fd4ff';
+  ctx.fillText(T(soccer ? '國軍（藍）' : '國軍藍隊'), cx - w / 2 + 12, top + 16);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#ffb29c';
+  ctx.fillText(T(soccer ? '共軍（紅）' : '共軍紅隊'), cx + w / 2 - 12, top + 16);
+  const remain = Math.max(0, Math.ceil(a.duration - a.time));
+  ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+  if (soccer) {
+    const sc = p.score || { blue: 0, red: 0 };
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f6edd2';
+    ctx.font = 'bold 27px "Noto Serif TC", "Noto Sans TC", serif';
+    ctx.fillText(`${sc.blue | 0} : ${sc.red | 0}`, cx, top + 39);
+    ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = 'rgba(240,220,154,.92)';
+    ctx.textAlign = 'left';
+    ctx.fillText(T(`剩餘 ${remain}s`), cx - w / 2 + 74, top + 37);
+    ctx.textAlign = 'right';
+    ctx.fillText(T(`先 ${a.target} 球`), cx + w / 2 - 74, top + 37);
+  } else {
+    const urgent = remain <= 10;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = urgent ? (Math.floor((b.t || 0) * 4) % 2 ? '#ffb29c' : '#ffe8d2') : '#f6edd2';
+    ctx.font = 'bold 24px "Noto Serif TC", "Noto Sans TC", serif';
+    ctx.fillText(T(`${remain} 秒`), cx, top + 37);
+    ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = 'rgba(240,220,154,.92)';
+    ctx.textAlign = 'left';
+    ctx.fillText(T(`傳鬼 ${p.tagCount | 0} 次`), cx - w / 2 + 12, top + 38);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#d7b3ff';
+    ctx.fillText(T(`鬼在${arenaTeamShort(ghostTeam)}`), cx + w / 2 - 12, top + 38);
+  }
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#d8b95f';
+  ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+  ctx.fillText(T(`第 ${a.round || 1} 回合 · ${vehName} · ${modeName} · ${arenaPartyFieldName(b)} · 系列賽 藍 ${a.seriesA | 0}：${a.seriesB | 0} 紅`), cx, top + h + 15);
+  if (soccer) {
+    if (p.resetT > 0) {
+      ctx.fillStyle = 'rgba(240,220,154,.92)';
+      ctx.fillText(T('進球！準備重新開球…'), cx, top + h + 29);
+    }
+  } else {
+    ctx.fillStyle = 'rgba(222,196,255,.94)';
+    ctx.fillText(ghost
+      ? T(`鬼：${ghost.name || '玩家'}（${arenaTeamShort(ghost.team)}）· 碰到敵隊就把鬼傳出去！`)
+      : T('鬼來了！'), cx, top + h + 29);
+  }
+
+  const own = a.local;
+  const px = 16, py = 452, pw = 398, ph = 76;
+  ctx.fillStyle = 'rgba(5,9,13,.68)';
+  arenaRoundRectPath(ctx, px, py, pw, ph, 8); ctx.fill();
+  ctx.strokeStyle = soccer ? 'rgba(195,230,144,.36)' : 'rgba(215,179,255,.36)';
+  ctx.lineWidth = 1; ctx.stroke();
+  ctx.textAlign = 'left';
+  if (own) {
+    ctx.fillStyle = own.team === 'blue' ? '#9fd4ff' : '#ffb29c';
+    ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    let l1;
+    if (soccer) l1 = `${arenaTeamName(own.team)} · ${own.name || '玩家'}（你）· 造型 ${own.skin || 'default'} · 進球 ${own.score | 0}`;
+    else l1 = `${arenaTeamName(own.team)} · ${own.name || '玩家'}（你）· ${own.ghost ? '你是鬼！' : '快跑！'} · 傳鬼 ${own.score | 0} 次 · 接鬼 ${own.tags | 0} 次`;
+    ctx.fillText(T(l1), px + 10, py + 15);
+    ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = 'rgba(240,220,154,.93)';
+    if (soccer) {
+      ctx.fillText(T('空白鍵／點擊：射門推球 · E：表情 · Shift：加速 · 被砲彈打到不會受傷'), px + 10, py + 34);
+      const bonus = skinBonusLabel(b.type, own.skin || 'default');
+      ctx.fillStyle = 'rgba(216,185,95,.88)';
+      ctx.font = '10px "Noto Sans TC", sans-serif';
+      ctx.fillText(T((bonus ? `造型加成：${bonus} · ` : '無造型加成 · ') + (b.netGuest ? 'Esc 離開房間' : 'Esc 結束模式')), px + 10, py + 54);
+    } else {
+      const dashTxt = (own.dashCd || 0) > 0 ? `冷卻 ${Math.ceil(own.dashCd)} 秒` : '就緒';
+      ctx.fillText(T(`空白鍵／點擊：衝刺（${dashTxt}）· E：表情 · Shift：加速 · 造型 ${own.skin || 'default'}`), px + 10, py + 33);
+      ctx.fillStyle = own.ghost ? 'rgba(222,196,255,.94)' : 'rgba(176,228,196,.92)';
+      ctx.fillText(T(own.ghost ? '你是鬼：碰到對手就把鬼傳給他（剛接鬼有短暫保護）' : '別被鬼碰到！倒數結束時鬼在哪一隊，哪一隊就落敗'), px + 10, py + 48);
+      ctx.fillStyle = 'rgba(216,185,95,.86)';
+      ctx.font = '10px "Noto Sans TC", sans-serif';
+      ctx.fillText(T(b.netGuest ? 'Esc 離開房間' : 'Esc 結束模式'), px + 10, py + 64);
+    }
+  } else {
+    ctx.fillStyle = 'rgba(240,220,154,.85)';
+    ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    ctx.fillText(T(b.netGuest ? '正在同步派對模式… · Esc 離開房間' : '正在同步派對模式… · Esc 結束模式'), px + 10, py + 38);
+  }
+
+  if (soccer && p.ball && b.type === 'tank') {
+    const sx = p.ball.x - (b.cam.x || 0), sy = p.ball.y - (b.cam.y || 0);
+    if (sx < 22 || sx > 938 || sy < 84 || sy > 505) {
+      const ax = clamp(sx, 34, 926), ay = clamp(sy, 116, 492);
+      const ang = Math.atan2(sy - ay, sx - ax);
+      ctx.save();
+      ctx.translate(ax, ay);
+      const pg = ctx.createRadialGradient(0, 0, 1, 0, 0, 20);
+      pg.addColorStop(0, 'rgba(255,230,150,.5)'); pg.addColorStop(1, 'rgba(255,230,150,0)');
+      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.rotate(ang);
+      ctx.fillStyle = 'rgba(255,236,170,.95)';
+      ctx.strokeStyle = 'rgba(60,42,20,.8)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(-6, -8); ctx.lineTo(-2, 0); ctx.lineTo(-6, 8); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,236,170,.92)';
+      ctx.font = 'bold 9px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(T('球'), ax, ay - 16);
+    }
+  }
+
+  const syncLabel = b.netGuest ? (MP_GUEST.transport === 'rtc' ? '直連 WebRTC' : '中繼同步') : '房主模擬';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(240,220,154,.75)';
+  ctx.font = 'bold 10px "Noto Sans TC", sans-serif';
+  ctx.fillText(T(`派對模式 · ${syncLabel}`), 944, 534);
+  ctx.restore();
+}
+
 function drawArenaHud(b) {
   const a = b && b.arena;
   if (!a) return;
-  const modeName = a.mode === 'coop' ? '組隊合作' : '紅藍對抗 2v2';
+  if (arenaIsPartyMode(a.mode)) { drawArenaPartyHud(b); return; }
+  const modeName = arenaModeName(a.mode);
   const vehName = b.type === 'plane' ? '戰機' : '坦克';
   ctx.save();
   const g = ctx.createLinearGradient(0, 0, 0, 112);
@@ -24998,11 +26369,16 @@ function renderArenaBattle(b) {
     ctx.save();
     ctx.translate(-camX, -camY);
     drawTankGround(b, camX, camY);
+    drawArenaPartyField(b);
     drawTankObstacles(b);
     drawTankPickups(b);
+    drawArenaPartyWorldProps(b);
+    drawArenaPartyGoals(b);
+    drawArenaPartyBall(b);
     const bluePal = battlePalette('tank', 'roc', false);
     const redPal = battlePalette('tank', 'prc', false);
     units.forEach(u => {
+      drawArenaPartyGhostAura(b, u);
       drawTankUnit(ctx, u, !!u.local, b, u.team === 'blue' ? bluePal : redPal, u.skin);
     });
     (b.bullets || []).forEach(s => {
@@ -25036,6 +26412,7 @@ function renderArenaBattle(b) {
     drawBattleEffects(b);
     drawBattleFloats(b);
     ctx.restore();
+    drawArenaPartyOverhead(b);
     if (b.pointer.active && !b.pointer.touch) {
       ctx.save();
       ctx.strokeStyle = 'rgba(240,220,154,.65)';
@@ -25059,11 +26436,16 @@ function renderArenaBattle(b) {
     ctx.translate(sh.x, sh.y);
     drawPlaneTerrain(b);
     drawPlaneClouds(b);
+    drawArenaPartyField(b);
     drawPlanePickups(b);
+    drawArenaPartyWorldProps(b);
+    drawArenaPartyGoals(b);
+    drawArenaPartyBall(b);
     const bluePal = battlePalette('plane', 'roc', false);
     const redPal = battlePalette('plane', 'prc', false);
     units.forEach(u => {
       const pal = u.team === 'blue' ? bluePal : redPal;
+      drawArenaPartyGhostAura(b, u);
       if (u.local) {
         const copy = Object.assign({}, u, { bank: (u.angle || 0) + Math.PI / 2 });
         drawPlaneUnit(ctx, copy, true, b, pal, u.skin);
@@ -25102,7 +26484,9 @@ function renderArenaBattle(b) {
     drawBattleEffects(b);
     drawBattleFloats(b);
     ctx.restore();
+    drawArenaPartyOverhead(b);
   }
+  if (arenaIsPartyMode(a.mode)) drawArenaPartyScreen(b);
   drawBattleVignette(b);
   drawArenaHud(b);
 }
